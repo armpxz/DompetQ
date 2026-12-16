@@ -4,7 +4,7 @@ Aplikasi Android pencatatan keuangan pribadi dalam Bahasa Indonesia dan Rupiah.
 Ringan (APK ±53 KB), bekerja sepenuhnya offline, dan data tersimpan lokal di HP —
 tanpa server, tanpa akun, tanpa izin internet.
 
-build with 💕 by Xelivu
+build with 💕 by Aliffatur
 
 ## Fitur
 
