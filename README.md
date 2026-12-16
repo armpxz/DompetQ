@@ -1,19 +1,34 @@
 # DompetQ
 
-Aplikasi Android pencatatan keuangan pribadi dalam Rupiah, tersedia dalam
+Aplikasi Android pencatatan keuangan pribadi dengan pilihan mata uang tampilan, tersedia dalam
 6 bahasa (Indonesia, English, Melayu, Español, 中文， 日本語）. Ringan,
 data keuangan tersimpan lokal di HP dan tetap bisa dipakai offline —
 tanpa server dan tanpa akun. Internet hanya dipakai untuk memeriksa dan mengunduh versi terbaru dari
 GitHub Releases langsung di dalam aplikasi, termasuk pemeriksaan berkala
 untuk notifikasi pembaruan bila kamu mengizinkannya.
 
-build with 💕 by Aliffatur
+build with 💕 by [Aliffatur](https://github.com/armpxz/DompetQ)
 
-**Versi 1.4.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
+**Versi 1.5.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
 
 ## Fitur
 
 - **Saldo saat ini** dari saldo awal + seluruh pemasukan − pengeluaran
+- **Pilihan tema** di Pengaturan → Tampilan dengan pratinjau mini:
+  Sistem, Bawaan Terang, Bawaan Gelap, **Anime** (pastel bintang/awan/garis
+  kecepatan orisinal, tanpa aset franchise), Sakura, Cyberpunk, Samudra,
+  Hutan, Senja, dan Galaksi. Tema berlaku di semua halaman, grafik, dialog,
+  dan widget layar utama; pilihan lama terang/gelap/sistem dipertahankan
+- **Pilihan mata uang** di Pengaturan → Keuangan: IDR (Rp), USD ($), EUR (€),
+  GBP (£), JPY (¥), SGD (S$), MYR (RM), CNY (¥), dan AUD (A$), dengan format
+  simbol/pemisah/desimal mengikuti mata uang dan bahasa aplikasi. Mengganti
+  mata uang **hanya mengubah simbol dan format tampilan** — nominal tersimpan
+  tidak berubah dan **tidak dikonversi dengan kurs** (tidak ada pengambilan
+  kurs dari internet)
+- **Kebijakan Privasi** di Pengaturan → Tentang dan di [PRIVACY.md](PRIVACY.md): data lokal di perangkat, tanpa akun/iklan/pelacakan, internet hanya untuk pembaruan dari GitHub
+- **Bahasa menyeluruh** 6 bahasa: nama kategori bawaan diterjemahkan di semua
+  tempat termasuk formulir edit kategori, tanpa menimpa nama tersimpan saat
+  disimpan tanpa diubah; nama kategori buatan pengguna tetap apa adanya
 - **Catat, ubah, hapus transaksi** pemasukan dan pengeluaran
 - **Budget bulanan per kategori** dengan progress bar, peringatan kuning saat
   terpakai ≥80% dan merah saat melewati batas, plus salin budget bulan lalu, dan edit kategori budget (nama, ikon, warna) langsung dari tab Budget
@@ -42,7 +57,7 @@ build with 💕 by Aliffatur
   **+ Masuk** dan **+ Keluar** langsung membuka form catat transaksi
   dengan jenis terpilih; mengetuk saldo membuka Ringkasan, bagian budget
   membuka tab Budget, dan target tabungan membuka tab Tabungan. Teks
-  widget mengikuti bahasa dan tema aplikasi; bila **Sembunyikan saldo**
+  widget mengikuti bahasa, tema, dan mata uang aplikasi; bila **Sembunyikan saldo**
   aktif, semua nominal di widget disamarkan. Cara menambahkannya:
   tekan lama area kosong layar utama → **Widget** → **DompetQ** → seret
   ke layar utama, lalu ubah ukurannya sesuai kebutuhan

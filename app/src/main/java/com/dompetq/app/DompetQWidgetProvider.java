@@ -6,7 +6,10 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
+import android.graphics.Color;
+import android.os.Build;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -105,17 +108,69 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    private static boolean resolveDark(Context context, JSONObject widget) {
-        String theme = widget != null ? widget.optString("theme", "system") : "system";
-        if ("dark".equals(theme)) {
-            return true;
+    private static String resolvedTheme(Context context, JSONObject widget) {
+        String resolved = widget != null ? widget.optString("themeResolved", "") : "";
+        if (!resolved.isEmpty()) {
+            return resolved;
         }
-        if ("light".equals(theme)) {
-            return false;
+        String theme = widget != null ? widget.optString("theme", "system") : "system";
+        if ("dark".equals(theme) || "light".equals(theme)) {
+            return theme;
+        }
+        if (!"system".equals(theme)) {
+            return theme;
         }
         int night = context.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK;
-        return night == Configuration.UI_MODE_NIGHT_YES;
+        return night == Configuration.UI_MODE_NIGHT_YES ? "dark" : "light";
+    }
+
+    private static boolean resolveDark(Context context, JSONObject widget) {
+        JSONObject colors = widget != null ? widget.optJSONObject("themeColors") : null;
+        if (colors != null && colors.has("dark")) {
+            return colors.optBoolean("dark", false);
+        }
+        String resolved = resolvedTheme(context, widget);
+        return "dark".equals(resolved) || "cyberpunk".equals(resolved)
+                || "galaxy".equals(resolved);
+    }
+
+    private static int parseColor(JSONObject colors, String key, int fallback) {
+        if (colors == null) {
+            return fallback;
+        }
+        try {
+            return Color.parseColor(colors.optString(key, ""));
+        } catch (Exception e) {
+            return fallback;
+        }
+    }
+
+    private static int bgDrawableFor(String resolved) {
+        switch (resolved) {
+            case "dark": return R.drawable.widget_bg_dark;
+            case "anime": return R.drawable.widget_bg_anime;
+            case "sakura": return R.drawable.widget_bg_sakura;
+            case "cyberpunk": return R.drawable.widget_bg_cyberpunk;
+            case "ocean": return R.drawable.widget_bg_ocean;
+            case "forest": return R.drawable.widget_bg_forest;
+            case "sunset": return R.drawable.widget_bg_sunset;
+            case "galaxy": return R.drawable.widget_bg_galaxy;
+            default: return R.drawable.widget_bg;
+        }
+    }
+
+    private static int neutralDrawableFor(String resolved) {
+        switch (resolved) {
+            case "anime": return R.drawable.widget_button_neutral_anime;
+            case "sakura": return R.drawable.widget_button_neutral_sakura;
+            case "cyberpunk": return R.drawable.widget_button_neutral_cyberpunk;
+            case "ocean": return R.drawable.widget_button_neutral_ocean;
+            case "forest": return R.drawable.widget_button_neutral_forest;
+            case "sunset": return R.drawable.widget_button_neutral_sunset;
+            case "galaxy": return R.drawable.widget_button_neutral_galaxy;
+            default: return R.drawable.widget_button_neutral;
+        }
     }
 
     private static PendingIntent actionIntent(Context context, String action, int requestCode) {
@@ -142,7 +197,7 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
             lang = "id";
         }
         boolean dark = resolveDark(context, w);
-        applyTheme(views, dark, size);
+        applyTheme(context, views, w, dark, size);
 
         // Aksi cepat selalu tersedia, termasuk saat data kosong.
         views.setOnClickPendingIntent(R.id.widget_header,
@@ -198,9 +253,10 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
             views.setTextViewText(R.id.widget_surplus_label,
                     text(lang, positive ? "surplus" : "deficit"));
             views.setTextViewText(R.id.widget_surplus, w.optString("surplusText", "Rp0"));
+            JSONObject tc = w.optJSONObject("themeColors");
             views.setTextColor(R.id.widget_surplus, positive
-                    ? (dark ? COLOR_INCOME_DARK : COLOR_INCOME)
-                    : (dark ? COLOR_EXPENSE_DARK : COLOR_EXPENSE));
+                    ? parseColor(tc, "income", dark ? COLOR_INCOME_DARK : COLOR_INCOME)
+                    : parseColor(tc, "expense", dark ? COLOR_EXPENSE_DARK : COLOR_EXPENSE));
             fillBudget(views, lang, w.optJSONObject("budget"), size == SIZE_LARGE);
         }
         if (size == SIZE_LARGE) {
@@ -257,11 +313,19 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
         views.setProgressBar(R.id.widget_goal_progress, 100, percent, false);
     }
 
-    private static void applyTheme(RemoteViews views, boolean dark, int size) {
-        views.setInt(R.id.widget_root, "setBackgroundResource",
-                dark ? R.drawable.widget_bg_dark : R.drawable.widget_bg);
-        int text = dark ? COLOR_TEXT_DARK : COLOR_TEXT_LIGHT;
-        int muted = dark ? COLOR_MUTED_DARK : COLOR_MUTED_LIGHT;
+    private static void applyTheme(Context context, RemoteViews views,
+                                   JSONObject widget, boolean dark, int size) {
+        String resolved = resolvedTheme(context, widget);
+        JSONObject colors = widget != null ? widget.optJSONObject("themeColors") : null;
+        views.setInt(R.id.widget_root, "setBackgroundResource", bgDrawableFor(resolved));
+        int text = parseColor(colors, "text", dark ? COLOR_TEXT_DARK : COLOR_TEXT_LIGHT);
+        int muted = parseColor(colors, "muted", dark ? COLOR_MUTED_DARK : COLOR_MUTED_LIGHT);
+        int income = parseColor(colors, "income", dark ? COLOR_INCOME_DARK : COLOR_INCOME);
+        int expense = parseColor(colors, "expense", dark ? COLOR_EXPENSE_DARK : COLOR_EXPENSE);
+        int primary = parseColor(colors, "primary", COLOR_INCOME);
+        int primaryStrong = parseColor(colors, "primaryStrong", primary);
+        int onPrimary = parseColor(colors, "onPrimary", 0xFFFFFFFF);
+        int warn = parseColor(colors, "warn", 0xFFE07B39);
         int[] textIds = {
                 R.id.widget_title, R.id.widget_balance, R.id.widget_income,
                 R.id.widget_expense, R.id.widget_empty
@@ -276,8 +340,34 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
         for (int id : mutedIds) {
             views.setTextColor(id, muted);
         }
-        views.setTextColor(R.id.widget_income, dark ? COLOR_INCOME_DARK : COLOR_INCOME);
-        views.setTextColor(R.id.widget_expense, dark ? COLOR_EXPENSE_DARK : COLOR_EXPENSE);
+        views.setTextColor(R.id.widget_income, income);
+        views.setTextColor(R.id.widget_expense, expense);
+        views.setTextColor(R.id.widget_btn_income, onPrimary);
+        views.setTextColor(R.id.widget_btn_expense, onPrimary);
+        if (size != SIZE_SMALL) {
+            views.setInt(R.id.widget_btn_open, "setBackgroundResource",
+                    neutralDrawableFor(resolved));
+            views.setTextColor(R.id.widget_btn_open, primaryStrong);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            // Tint tombol & progress mengikuti aksen tema (API 31+;
+            // di bawah itu drawable bawaan tetap dipakai).
+            try {
+                views.setColorStateList(R.id.widget_btn_income,
+                        "setBackgroundTintList", ColorStateList.valueOf(income));
+                views.setColorStateList(R.id.widget_btn_expense,
+                        "setBackgroundTintList", ColorStateList.valueOf(expense));
+                if (size != SIZE_SMALL) {
+                    views.setColorStateList(R.id.widget_budget_progress,
+                            "setProgressTintList", ColorStateList.valueOf(warn));
+                }
+                if (size == SIZE_LARGE) {
+                    views.setColorStateList(R.id.widget_goal_progress,
+                            "setProgressTintList", ColorStateList.valueOf(primary));
+                }
+            } catch (Exception ignored) {
+            }
+        }
         if (size != SIZE_SMALL) {
             int[] moreText = {R.id.widget_budget_category, R.id.widget_budget_remaining};
             for (int id : moreText) {

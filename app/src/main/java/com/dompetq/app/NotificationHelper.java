@@ -241,7 +241,9 @@ final class NotificationHelper {
                     ? "budget_over_title" : "budget_near_title");
             String body = String.format(text(lang, threshold >= 100
                             ? "budget_over_text" : "budget_near_text"),
-                    name, Math.round(pct), fmtRp(used), fmtRp(limit));
+                    name, Math.round(pct),
+                    b.optString("usedText", fmtMoney(used, snap)),
+                    b.optString("limitText", fmtMoney(limit, snap)));
             int id = 3000 + Math.abs(key.hashCode() % 10000);
             if (notify(context, CHANNEL_REMINDERS, id, title, body, "budget")) {
                 dedupe.add(key);
@@ -300,7 +302,8 @@ final class NotificationHelper {
                 continue;
             }
             String name = g.optString("name", "Target tabungan");
-            String remaining = fmtRp(target - collected);
+            String remaining = g.optString("remainingText",
+                    fmtMoney(target - collected, snap));
             String title;
             String body;
             if ("overdue".equals(kind)) {
@@ -472,17 +475,43 @@ final class NotificationHelper {
         return cal.getTimeInMillis();
     }
 
-    private static String fmtRp(double amount) {
-        long value = Math.round(Math.abs(amount));
-        String digits = Long.toString(value);
+    /** Cadangan bila snapshot lama belum membawa teks terformat dari JS:
+        simbol/desimal mengikuti mata uang snapshot, pemisah mengikuti
+        bahasa. Nominal tidak pernah dikonversi kurs. */
+    private static String fmtMoney(double amount, JSONObject snap) {
+        String code = snap != null ? snap.optString("currency", "IDR") : "IDR";
+        String lang = language(snap);
+        String symbol;
+        int decimals;
+        switch (code) {
+            case "USD": symbol = "$"; decimals = 2; break;
+            case "EUR": symbol = "\u20ac"; decimals = 2; break;
+            case "GBP": symbol = "\u00a3"; decimals = 2; break;
+            case "JPY": symbol = "\u00a5"; decimals = 0; break;
+            case "SGD": symbol = "S$"; decimals = 2; break;
+            case "MYR": symbol = "RM"; decimals = 2; break;
+            case "CNY": symbol = "\u00a5"; decimals = 2; break;
+            case "AUD": symbol = "A$"; decimals = 2; break;
+            default: symbol = "Rp"; decimals = 0; break;
+        }
+        boolean dotDecimal = "en".equals(lang) || "zh".equals(lang) || "ja".equals(lang);
+        char thou = dotDecimal ? ',' : '.';
+        char dec = dotDecimal ? '.' : ',';
+        String fixed = String.format(java.util.Locale.ROOT, "%." + decimals + "f",
+                Math.abs(amount));
+        String[] parts = fixed.split("\\.");
+        String digits = parts[0];
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < digits.length(); i++) {
             if (i > 0 && (digits.length() - i) % 3 == 0) {
-                sb.append('.');
+                sb.append(thou);
             }
             sb.append(digits.charAt(i));
         }
-        return (amount < 0 ? "-Rp" : "Rp") + sb;
+        if (decimals > 0 && parts.length > 1) {
+            sb.append(dec).append(parts[1]);
+        }
+        return (amount < 0 ? "-" : "") + symbol + sb;
     }
 
     private static String firstNotesLine(String notes) {

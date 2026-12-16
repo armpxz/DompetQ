@@ -308,7 +308,7 @@ dom.window.refreshNotificationPermission();
 check('notifikasi: tanpa bridge tampil pesan khusus Android',
   d.getElementById('notifPermissionStatus').textContent.includes('hanya tersedia di aplikasi Android'));
 
-// --- bahasa Inggris: nama DompetQ & versi 1.4.0 tidak berubah ---
+// --- bahasa Inggris: nama DompetQ & versi 1.5.0 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -318,7 +318,7 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 1.4.0', dEn.body.textContent.includes('Version 1.4.0'));
+check('EN: versi Version 1.5.0', dEn.body.textContent.includes('Version 1.5.0'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
 
@@ -358,19 +358,19 @@ check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').tex
   const wp = widgetPayloads[widgetPayloads.length - 1].widget;
   check('widget: payload ada & bahasa/tema ikut', !!wp && wp.language === 'en' && wp.theme === 'dark',
     JSON.stringify(wp).slice(0,200));
-  check('widget: saldo Rp5.385.000', wp.balanceText === 'Rp5.385.000', wp.balanceText);
+  check('widget: saldo Rp5,385,000 (pemisah Inggris)', wp.balanceText === 'Rp5,385,000', wp.balanceText);
   check('widget: pemasukan/pengeluaran/surplus bulan ini',
-    wp.incomeText === 'Rp5.000.000' && wp.expenseText === 'Rp615.000' &&
-    wp.surplusText === 'Rp4.385.000' && wp.surplusPositive === true,
+    wp.incomeText === 'Rp5,000,000' && wp.expenseText === 'Rp615,000' &&
+    wp.surplusText === 'Rp4,385,000' && wp.surplusPositive === true,
     wp.incomeText + '/' + wp.expenseText + '/' + wp.surplusText);
   check('widget: budget terdekat habis = Transportasi 90% sisa Rp60.000',
     wp.budget.has === true && wp.budget.percent === 90 &&
-    wp.budget.remainingText === 'Rp60.000' &&
-    wp.budget.totalRemainingText === 'Rp485.000',
+    wp.budget.remainingText === 'Rp60,000' &&
+    wp.budget.totalRemainingText === 'Rp485,000',
     JSON.stringify(wp.budget));
   check('widget: target terdekat aktif Motor baru 25%',
     wp.goal.has === true && wp.goal.name === 'Motor baru' && wp.goal.percent === 25 &&
-    wp.goal.collectedText === 'Rp5.000.000' && wp.goal.remainingText === 'Rp15.000.000',
+    wp.goal.collectedText === 'Rp5,000,000' && wp.goal.remainingText === 'Rp15,000,000',
     JSON.stringify(wp.goal));
   // aksi peluncuran dari widget
   domW.window.handleLaunchAction('add_income');
@@ -422,6 +422,198 @@ check('kosong: saldo Rp0', d2.getElementById('balanceNow').textContent === 'Rp0'
 check('kosong: kategori bawaan tampil', d2.querySelectorAll('#catExpenseList .cat-row').length === 8,
   String(d2.querySelectorAll('#catExpenseList .cat-row').length));
 check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textContent.includes('Belum ada transaksi'));
+
+
+// --- v1.5.0: tema, mata uang, bahasa kategori, tautan repo, privasi ---
+(function(){
+  function seedV150(lang, theme, currency, extra) {
+    const s = JSON.parse(JSON.stringify(seed));
+    s.savingsGoals = [{id:'g1',name:'Motor baru',target:20000000,deadline:'',icon:'🏍️',
+      color:'#0e7a5f',createdAt:1,contributions:[{id:'c1',type:'deposit',amount:5000000,
+      date:'2026-12-01',note:'',createdAt:1}]}];
+    s.settings = Object.assign({theme:theme||'system',currency:currency||'IDR',
+      textSize:'normal',hideBalance:false,compactAmount:false,language:lang||'id',
+      notifPermissionAsked:true,compareRange:'6months',
+      notifications:{master:true,update:true,budget:true,savings:true}}, extra||{});
+    return s;
+  }
+  // tema: migrasi pilihan lama + semua tema baru
+  const domLight = makeDom(true, seedV150('id','light'));
+  check('tema: migrasi terang lama dipertahankan',
+    domLight.window.document.documentElement.getAttribute('data-theme') === 'light' &&
+    domLight.window.document.documentElement.getAttribute('data-theme-resolved') === 'light');
+  const domDark = makeDom(true, seedV150('id','dark'));
+  check('tema: migrasi gelap lama dipertahankan',
+    domDark.window.document.documentElement.getAttribute('data-theme-resolved') === 'dark');
+  const themeIds = ['system','light','dark','anime','sakura','cyberpunk','ocean','forest','sunset','galaxy'];
+  const domTheme = makeDom(true, seedV150('id','system'));
+  const dTheme = domTheme.window.document;
+  check('tema: 10 pilihan dengan pratinjau', dTheme.querySelectorAll('[data-theme-opt]').length === 10 &&
+    dTheme.querySelectorAll('.theme-preview').length === 10);
+  let allThemesOk = true;
+  themeIds.forEach(function(tid){
+    dTheme.querySelector('[data-theme-opt="' + tid + '"]').click();
+    const savedT = JSON.parse(domTheme.window.localStorage.getItem('dompetq_v1'));
+    const resolved = dTheme.documentElement.getAttribute('data-theme-resolved');
+    if(savedT.settings.theme !== tid) allThemesOk = false;
+    if(tid !== 'system' && resolved !== tid) allThemesOk = false;
+    if(!dTheme.querySelector('[data-theme-opt="' + tid + '"]').classList.contains('active')) allThemesOk = false;
+  });
+  check('tema: tiap tema diterapkan, aktif, dan tersimpan', allThemesOk);
+  dTheme.querySelector('[data-theme-opt="anime"]').click();
+  const themeSaved = JSON.parse(domTheme.window.localStorage.getItem('dompetq_v1'));
+  const domTheme2 = makeDom(true, themeSaved);
+  check('tema: Anime dipakai lagi saat buka ulang',
+    domTheme2.window.document.documentElement.getAttribute('data-theme-resolved') === 'anime');
+  const domThemeEn = makeDom(true, seedV150('en','galaxy','USD'));
+  check('tema: nama Inggris tampil (Galaxy/Ocean)',
+    domThemeEn.window.document.body.textContent.includes('Galaxy') &&
+    domThemeEn.window.document.body.textContent.includes('Ocean'));
+  const domThemeJa = makeDom(true, seedV150('ja','anime','JPY'));
+  check('tema: nama Jepang tampil (銀河/アニメ)',
+    domThemeJa.window.document.body.textContent.includes('銀河') &&
+    domThemeJa.window.document.body.textContent.includes('アニメ'));
+
+  // mata uang
+  let curPayloads = [];
+  const curBridge = { syncNotificationData(json){ curPayloads.push(JSON.parse(json)); },
+    notificationPermissionStatus(){ return 'granted'; },
+    requestNotificationPermission(){}, openAppSettings(){} };
+  const domCur = makeDom(true, seedV150('id','light','IDR'), curBridge);
+  const dCur = domCur.window.document;
+  check('mata uang: 9 pilihan', dCur.querySelectorAll('[data-currency-opt]').length === 9);
+  check('mata uang: IDR format lama Rp5.155.000',
+    dCur.getElementById('balanceNow').textContent === 'Rp5.155.000',
+    dCur.getElementById('balanceNow').textContent);
+  const nominalBefore = JSON.parse(domCur.window.localStorage.getItem('dompetq_v1'))
+    .transactions.reduce((a,t)=>a+t.amount,0);
+  dCur.querySelector('[data-currency-opt="USD"]').click();
+  check('mata uang: USD saldo $5.155.000,00 + label Jumlah ($)',
+    dCur.getElementById('balanceNow').textContent === '$5.155.000,00' &&
+    dCur.querySelector('label[for="txAmount"]').textContent === 'Jumlah ($)',
+    dCur.getElementById('balanceNow').textContent + ' | ' +
+    dCur.querySelector('label[for="txAmount"]').textContent);
+  check('mata uang: budget & tabungan ikut USD',
+    dCur.getElementById('budgetList').textContent.includes('$') &&
+    dCur.getElementById('savingsList').textContent.includes('$15.000.000,00'));
+  const wpCur = curPayloads[curPayloads.length-1];
+  check('mata uang: payload widget/notifikasi USD terformat',
+    wpCur.currency === 'USD' && wpCur.widget.currency === 'USD' &&
+    wpCur.widget.balanceText === '$5.155.000,00' &&
+    wpCur.budgets.every(b=>b.usedText.startsWith('$')) &&
+    wpCur.goals[0].remainingText === '$15.000.000,00',
+    JSON.stringify(wpCur.widget).slice(0,200));
+  dCur.querySelector('[data-currency-opt="JPY"]').click();
+  check('mata uang: JPY tanpa desimal ¥5.155.000',
+    dCur.getElementById('balanceNow').textContent === '¥5.155.000',
+    dCur.getElementById('balanceNow').textContent);
+  dCur.querySelector('[data-currency-opt="MYR"]').click();
+  check('mata uang: MYR RM5.155.000,00',
+    dCur.getElementById('balanceNow').textContent === 'RM5.155.000,00',
+    dCur.getElementById('balanceNow').textContent);
+  const curSaved = JSON.parse(domCur.window.localStorage.getItem('dompetq_v1'));
+  check('mata uang: nominal tersimpan tidak berubah (tanpa konversi)',
+    curSaved.transactions.reduce((a,t)=>a+t.amount,0) === nominalBefore &&
+    curSaved.settings.currency === 'MYR');
+  const domCur2 = makeDom(true, curSaved);
+  check('mata uang: pilihan dipakai saat buka ulang',
+    domCur2.window.document.getElementById('balanceNow').textContent === 'RM5.155.000,00');
+  const domCompact = makeDom(true, seedV150('id','light','USD',{compactAmount:true}));
+  check('mata uang: ringkas USD memakai M ($5,2M)',
+    domCompact.window.document.getElementById('balanceNow').textContent === '$5,2M',
+    domCompact.window.document.getElementById('balanceNow').textContent);
+  const seedNoCur = seedV150('id','light','IDR'); delete seedNoCur.settings.currency;
+  const domNoCur = makeDom(true, seedNoCur);
+  check('mata uang: data lama tanpa field mata uang bawaan IDR',
+    domNoCur.window.document.getElementById('balanceNow').textContent.startsWith('Rp') &&
+    domNoCur.window.document.querySelector('[data-currency-opt="IDR"]').classList.contains('active'));
+  check('mata uang: nama Inggris & Jepang tampil',
+    domThemeEn.window.document.body.textContent.includes('US Dollar') &&
+    domThemeJa.window.document.body.textContent.includes('米ドル'));
+  check('mata uang: catatan tanpa konversi tampil',
+    dCur.body.textContent.includes('tidak dikonversi dengan kurs'));
+
+  // bahasa: kategori bawaan di daftar + formulir, simpan tanpa ubah aman
+  function catSeed(lang) {
+    const s = seedV150(lang,'light','IDR');
+    s.categories = [
+      {id:'exp-makanan',name:'Makanan',type:'expense',icon:'🍔',color:'#e07b39'},
+      {id:'exp-hiburan',name:'Hiburan',type:'expense',icon:'🎬',color:'#c74b7a'},
+      {id:'exp-lainnya',name:'Lainnya',type:'expense',icon:'📦',color:'#666666'},
+      {id:'inc-gaji',name:'Gaji',type:'income',icon:'💼',color:'#0e7a5f'},
+      {id:'inc-bonus',name:'Bonus',type:'income',icon:'🎁',color:'#e0a800'},
+      {id:'custom1',name:'Kopi & Cafe',type:'expense',icon:'☕',color:'#666666'}];
+    s.transactions = [{id:'t2',type:'expense',amount:75000,categoryId:'exp-hiburan',
+      date:'2026-12-15',note:'',createdAt:2}];
+    s.budgets = {'2026-12':{'exp-hiburan':500000}};
+    return s;
+  }
+  const domCatEn = makeDom(true, catSeed('en'));
+  const dCatEn = domCatEn.window.document;
+  check('bahasa EN: kategori bawaan terjemah di daftar (Entertainment)',
+    dCatEn.querySelector('[data-cat="exp-hiburan"]').textContent.includes('Entertainment') &&
+    !dCatEn.querySelector('[data-cat="exp-hiburan"]').textContent.includes('Hiburan'));
+  dCatEn.querySelector('[data-cat="exp-hiburan"]').click();
+  check('bahasa EN: formulir edit tampil Entertainment',
+    dCatEn.getElementById('catName').value === 'Entertainment',
+    dCatEn.getElementById('catName').value);
+  dCatEn.getElementById('catSaveBtn').click();
+  const catSaved = JSON.parse(domCatEn.window.localStorage.getItem('dompetq_v1'));
+  const hib = catSaved.categories.find(c=>c.id==='exp-hiburan');
+  check('bahasa EN: simpan tanpa ubah tidak menimpa nama tersimpan',
+    hib.name === 'Hiburan' && hib.defaultKey === 'exp-hiburan', JSON.stringify(hib));
+  catSaved.settings.language = 'id';
+  const domCatId = makeDom(true, catSaved);
+  domCatId.window.document.querySelector('[data-cat="exp-hiburan"]').click();
+  check('bahasa ID: kembali Hiburan setelah simpan di EN',
+    domCatId.window.document.getElementById('catName').value === 'Hiburan');
+  check('bahasa EN: kategori kustom tidak diterjemahkan',
+    dCatEn.querySelector('[data-cat="custom1"]').textContent.includes('Kopi & Cafe'));
+  const domCatEs = makeDom(true, catSeed('es'));
+  domCatEs.window.document.querySelector('[data-cat="exp-hiburan"]').click();
+  check('bahasa ES: formulir Entretenimiento, tanpa terjemahan ganda',
+    domCatEs.window.document.getElementById('catName').value === 'Entretenimiento' &&
+    !domCatEs.window.document.getElementById('catSheet').textContent.includes('Editarar') &&
+    !domCatEs.window.document.getElementById('view-pengaturan').textContent.includes('Sistemaa'));
+  const domCatJa = makeDom(true, catSeed('ja'));
+  domCatJa.window.document.querySelector('[data-cat="exp-hiburan"]').click();
+  check('bahasa JA: formulir 娯楽 dan Bonus ボーナス',
+    domCatJa.window.document.getElementById('catName').value === '娯楽' &&
+    domCatJa.window.document.body.textContent.includes('ボーナス'));
+
+  // tautan Aliffatur ke repo
+  let openedUrl = '';
+  const domLink = makeDom(true, seedV150('en','anime','USD'),
+    { syncNotificationData(){}, notificationPermissionStatus(){return 'granted';},
+      openUrl(url){ openedUrl = url; } });
+  const link = domLink.window.document.getElementById('creditGithubLink');
+  check('credit: Aliffatur tautan ke repo DompetQ',
+    !!link && link.getAttribute('href') === 'https://github.com/armpxz/DompetQ' &&
+    link.textContent === 'Aliffatur');
+  link.click();
+  check('credit: klik membuka repo lewat bridge',
+    openedUrl === 'https://github.com/armpxz/DompetQ', openedUrl);
+
+  // kebijakan privasi
+  const domPriv = makeDom(true, seedV150('id','light','IDR'));
+  const dPriv = domPriv.window.document;
+  dPriv.getElementById('privacyBtn').click();
+  check('privasi ID: sheet terbuka, tanggal & poin kunci ada',
+    dPriv.getElementById('privacySheet').classList.contains('open') &&
+    dPriv.getElementById('privacyBody').textContent.includes('16 Desember 2026') &&
+    dPriv.getElementById('privacyBody').textContent.includes('secara lokal') &&
+    dPriv.getElementById('privacyBody').textContent.includes('tidak memakai analitik') &&
+    dPriv.getElementById('privacyBody').textContent.includes('https://github.com/armpxz/DompetQ'));
+  const domPrivEn = makeDom(true, seedV150('en','light','USD'));
+  const dPrivEn = domPrivEn.window.document;
+  dPrivEn.getElementById('privacyBtn').click();
+  check('privasi EN: Privacy Policy tanpa sisa Indonesia',
+    dPrivEn.getElementById('privacyTitle').textContent === 'Privacy Policy' &&
+    dPrivEn.getElementById('privacyBody').textContent.includes('December 16, 2026') &&
+    dPrivEn.getElementById('privacyBody').textContent.includes('locally on this device') &&
+    !dPrivEn.getElementById('privacyBody').textContent.includes('Terakhir diperbarui') &&
+    !dPrivEn.getElementById('privacyBody').textContent.includes('Kebijakan'));
+})();
 
 // --- restore backup JSON versi lama (belum ada target tabungan) ---
 (async function(){

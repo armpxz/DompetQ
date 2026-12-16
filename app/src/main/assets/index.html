@@ -5,25 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>DompetQ</title>
 <style>
-:root{
-  --bg:#f4f6f5; --card:#ffffff; --text:#17211c; --muted:#6b7a72; --line:#e3eae6;
-  --primary:#0e7a5f; --primary-dark:#0a5c48; --primary-soft:#e2f2ec;
-  --income:#0e7a5f; --expense:#d64545; --warn:#e08a00; --danger:#d64545;
-  --radius:16px; --shadow:0 2px 10px rgba(20,50,40,.07);
-}
-html[data-theme="dark"]{
-  --bg:#101613; --card:#1b221e; --text:#eef4f0; --muted:#9db0a5; --line:#2c3831;
-  --primary:#159a78; --primary-dark:#0e7a5f; --primary-soft:#17362c;
-  --income:#2fbf94; --expense:#ff7a72; --warn:#f0b04a; --danger:#ff7a72;
-  --shadow:0 2px 10px rgba(0,0,0,.35);
-}
+/* Tema: data-theme = pilihan pengguna, data-theme-resolved = palet aktif (sistem -> terang/gelap) */
+:root,html[data-theme-resolved="light"]{--bg:#f4f6f5;--card:#ffffff;--text:#17211c;--muted:#5b6b62;--line:#dfe8e2;--primary:#0e7a5f;--primary-dark:#0a5c48;--primary-soft:#e2f2ec;--on-primary:#ffffff;--primary-strong:#0a5c48;--income:#0e7a5f;--expense:#c92a2a;--warn:#b45309;--danger:#c92a2a;--danger-soft:rgba(201,42,42,.11);--header-bg:linear-gradient(135deg,#0e7a5f,#0a5c48);--header-text:#ffffff;--nav-bg:#ffffff;--toast-bg:#17211c;--toast-text:#ffffff;--overlay:rgba(10,25,20,.5);--bg-image:none;--header-ornament:"";--radius:16px;--shadow:0 2px 10px rgba(20,50,40,.07);color-scheme:light}
+html[data-theme-resolved="dark"]{--bg:#101613;--card:#1b221e;--text:#eef4f0;--muted:#a7b8ae;--line:#2c3831;--primary:#159a78;--primary-dark:#0e7a5f;--primary-soft:#17362c;--on-primary:#04150f;--primary-strong:#5eead4;--income:#2fbf94;--expense:#ff8a7a;--warn:#f0b04a;--danger:#ff8a7a;--danger-soft:rgba(255,107,129,.16);--header-bg:linear-gradient(135deg,#123f31,#0a2e23);--header-text:#eef4f0;--nav-bg:#1b221e;--toast-bg:#eef4f0;--toast-text:#101613;--overlay:rgba(0,0,0,.6);--bg-image:none;--header-ornament:"";--radius:16px;--shadow:0 2px 10px rgba(0,0,0,.35);color-scheme:dark}
+html[data-theme-resolved="anime"]{--bg:#fff0f7;--card:#ffffff;--text:#33213d;--muted:#6d5678;--line:#f0c9de;--primary:#c2255c;--primary-dark:#862e9c;--primary-soft:#ffe3f1;--on-primary:#ffffff;--primary-strong:#862e9c;--income:#087f5b;--expense:#d61c4e;--warn:#b45309;--danger:#c92a2a;--danger-soft:rgba(201,42,42,.11);--header-bg:linear-gradient(120deg,#ff5d9e,#c2255c 45%,#862e9c);--header-text:#ffffff;--nav-bg:#fff7fb;--toast-bg:#33213d;--toast-text:#fff0f7;--overlay:rgba(51,18,45,.5);--bg-image:radial-gradient(circle at 12% 18%,rgba(255,182,213,.45) 0 5px,transparent 6px),radial-gradient(circle at 86% 12%,rgba(165,216,255,.5) 0 4px,transparent 5px),radial-gradient(circle at 70% 82%,rgba(255,224,102,.4) 0 4px,transparent 5px),repeating-linear-gradient(115deg,transparent 0 52px,rgba(194,37,92,.055) 52px 54px);--header-ornament:"★ ✦ ☁";--radius:20px;--shadow:0 4px 16px rgba(194,37,92,.14);color-scheme:light}
+html[data-theme-resolved="sakura"]{--bg:#fff8f7;--card:#ffffff;--text:#402a2e;--muted:#7a5a60;--line:#f0d4d2;--primary:#b23a48;--primary-dark:#7f1d2d;--primary-soft:#fde8e8;--on-primary:#ffffff;--primary-strong:#7f1d2d;--income:#2f6b4f;--expense:#c92a2a;--warn:#b45309;--danger:#b91c1c;--danger-soft:rgba(201,42,42,.11);--header-bg:linear-gradient(135deg,#d96a77,#b23a48 55%,#7f1d2d);--header-text:#ffffff;--nav-bg:#fffafa;--toast-bg:#402a2e;--toast-text:#fff8f7;--overlay:rgba(64,25,30,.5);--bg-image:radial-gradient(ellipse 10px 6px at 15% 22%,rgba(242,160,170,.4) 60%,transparent 62%),radial-gradient(ellipse 8px 5px at 82% 14%,rgba(242,160,170,.35) 60%,transparent 62%),radial-gradient(ellipse 9px 6px at 65% 86%,rgba(242,160,170,.3) 60%,transparent 62%);--header-ornament:"🌸 ✿";--radius:18px;--shadow:0 3px 14px rgba(178,58,72,.13);color-scheme:light}
+html[data-theme-resolved="cyberpunk"]{--bg:#070812;--card:#14142e;--text:#f4f4ff;--muted:#c0c0e8;--line:#33336b;--primary:#00c2d8;--primary-dark:#ff2ea6;--primary-soft:#1e1e4a;--on-primary:#001318;--primary-strong:#00e5ff;--income:#00e676;--expense:#ff6b81;--warn:#ffd740;--danger:#ff6b81;--danger-soft:rgba(255,107,129,.16);--header-bg:linear-gradient(120deg,#0b0b2e,#2a0a4a 55%,#4a0a3a);--header-text:#00e5ff;--nav-bg:#0d0d24;--toast-bg:#00e5ff;--toast-text:#001318;--overlay:rgba(2,2,16,.72);--bg-image:linear-gradient(rgba(0,229,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,46,166,.06) 1px,transparent 1px);--header-ornament:"▚ ▞";--radius:10px;--shadow:0 0 0 1px rgba(0,229,255,.18),0 6px 22px rgba(255,46,166,.16);color-scheme:dark}
+html[data-theme-resolved="ocean"]{--bg:#eef7fb;--card:#ffffff;--text:#102a3a;--muted:#47687c;--line:#c9e2ee;--primary:#0369a1;--primary-dark:#0c4a6e;--primary-soft:#e0f2fe;--on-primary:#ffffff;--primary-strong:#0c4a6e;--income:#047857;--expense:#c92a2a;--warn:#b45309;--danger:#c92a2a;--danger-soft:rgba(201,42,42,.11);--header-bg:linear-gradient(135deg,#0284c7,#0369a1 55%,#0c4a6e);--header-text:#ffffff;--nav-bg:#f7fcfe;--toast-bg:#102a3a;--toast-text:#eef7fb;--overlay:rgba(8,47,73,.5);--bg-image:radial-gradient(ellipse 120px 26px at 18% 6%,rgba(56,189,248,.22),transparent 70%),radial-gradient(ellipse 150px 30px at 85% 94%,rgba(2,132,199,.16),transparent 70%);--header-ornament:"≈ ○ ≈";--radius:18px;--shadow:0 3px 14px rgba(3,105,161,.13);color-scheme:light}
+html[data-theme-resolved="forest"]{--bg:#f2f7ee;--card:#ffffff;--text:#1e331f;--muted:#546e57;--line:#d3e4cb;--primary:#2f6b33;--primary-dark:#1b4332;--primary-soft:#e3f0df;--on-primary:#ffffff;--primary-strong:#1b4332;--income:#2f6b33;--expense:#b91c1c;--warn:#92400e;--danger:#b91c1c;--danger-soft:rgba(201,42,42,.11);--header-bg:linear-gradient(135deg,#3d8b40,#2f6b33 55%,#1b4332);--header-text:#ffffff;--nav-bg:#fbfef9;--toast-bg:#1e331f;--toast-text:#f2f7ee;--overlay:rgba(20,45,25,.5);--bg-image:radial-gradient(circle at 14% 16%,rgba(120,180,110,.28) 0 7px,transparent 8px),radial-gradient(circle at 86% 84%,rgba(90,150,90,.22) 0 9px,transparent 10px);--header-ornament:"🌿";--radius:16px;--shadow:0 3px 14px rgba(47,107,51,.13);color-scheme:light}
+html[data-theme-resolved="sunset"]{--bg:#fff7ed;--card:#ffffff;--text:#3d2417;--muted:#7c5a4a;--line:#f0dbc2;--primary:#c2410c;--primary-dark:#7c2d12;--primary-soft:#ffedd5;--on-primary:#ffffff;--primary-strong:#7c2d12;--income:#15803d;--expense:#c92a2a;--warn:#b45309;--danger:#b91c1c;--danger-soft:rgba(201,42,42,.11);--header-bg:linear-gradient(120deg,#f59e0b,#ea580c 55%,#9a3412);--header-text:#ffffff;--nav-bg:#fffdf8;--toast-bg:#3d2417;--toast-text:#fff7ed;--overlay:rgba(67,32,10,.5);--bg-image:linear-gradient(180deg,rgba(245,158,11,.16),transparent 34%),radial-gradient(circle at 84% 8%,rgba(251,191,36,.35) 0 16px,transparent 17px);--header-ornament:"☀";--radius:18px;--shadow:0 3px 14px rgba(194,65,12,.14);color-scheme:light}
+html[data-theme-resolved="galaxy"]{--bg:#0b0620;--card:#1c1438;--text:#f3efff;--muted:#c9bdf5;--line:#3a2d66;--primary:#7c4dff;--primary-dark:#4c1d95;--primary-soft:#2a1f4d;--on-primary:#ffffff;--primary-strong:#c4b5fd;--income:#34d399;--expense:#fb8fab;--warn:#fbbf24;--danger:#fb8fab;--danger-soft:rgba(255,107,129,.16);--header-bg:linear-gradient(120deg,#1e1b4b,#4c1d95 60%,#701a75);--header-text:#f3efff;--nav-bg:#150e30;--toast-bg:#f3efff;--toast-text:#0b0620;--overlay:rgba(4,2,18,.72);--bg-image:radial-gradient(circle at 18% 22%,rgba(255,255,255,.75) 0 1.5px,transparent 2.5px),radial-gradient(circle at 76% 14%,rgba(196,181,253,.8) 0 2px,transparent 3px),radial-gradient(circle at 58% 78%,rgba(255,255,255,.6) 0 1.5px,transparent 2.5px),radial-gradient(circle at 34% 88%,rgba(147,197,253,.7) 0 2px,transparent 3px),radial-gradient(ellipse 180px 70px at 82% 6%,rgba(124,77,255,.28),transparent 70%);--header-ornament:"✦ · ✧";--radius:18px;--shadow:0 6px 24px rgba(76,29,149,.4);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+html,body{margin:0;padding:0;background-color:var(--bg);background-image:var(--bg-image);background-attachment:fixed;color:var(--text);
   font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px}
 body{padding-bottom:96px}
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit;font-size:15px;color:var(--text)}
-header{position:sticky;top:0;z-index:20;background:var(--primary);color:#fff;
+header{position:sticky;top:0;z-index:20;background:var(--header-bg);color:var(--header-text);overflow:hidden}
+header::after{content:var(--header-ornament);position:absolute;right:14px;top:8px;font-size:15px;letter-spacing:3px;opacity:.4;pointer-events:none}
+header h1,header .month-nav{position:relative;z-index:1}
+header{
   padding:calc(14px + env(safe-area-inset-top)) 16px 12px}
 header h1{font-size:18px;margin:0 0 10px;font-weight:700}
 .month-nav{display:flex;align-items:center;justify-content:space-between}
@@ -34,7 +35,7 @@ main{padding:14px 14px 4px;max-width:640px;margin:0 auto}
 .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
   padding:16px;margin-bottom:14px}
 .card h2{font-size:15px;margin:0 0 12px;font-weight:700}
-.balance-card{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}
+.balance-card{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--on-primary)}
 .balance-card .lbl{font-size:13px;opacity:.85}
 .balance-card .amount{font-size:30px;font-weight:800;margin:2px 0 14px;word-break:break-all}
 .balance-grid{display:flex;gap:10px}
@@ -86,7 +87,7 @@ main{padding:14px 14px 4px;max-width:640px;margin:0 auto}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--text);
   padding:7px 13px;border-radius:999px;font-size:13px}
-.chip.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+.chip.active{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:600}
 .budget-row{padding:12px 0;border-bottom:1px solid var(--line)}
 .budget-row:last-child{border-bottom:0}
 .budget-top{display:flex;align-items:center;gap:10px}
@@ -101,13 +102,13 @@ main{padding:14px 14px 4px;max-width:640px;margin:0 auto}
 .budget-sub .over-txt{color:var(--danger);font-weight:700}
 .budget-sub .warn-txt{color:var(--warn);font-weight:700}
 .budget-actions{display:flex;gap:8px;margin-top:10px}
-.budget-actions button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--primary-dark);padding:8px;border-radius:10px;font-size:13px;font-weight:600}
+.budget-actions button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--primary-strong);padding:8px;border-radius:10px;font-size:13px;font-weight:600}
 .budget-actions button:active{background:var(--primary-soft)}
 .btn{display:block;width:100%;padding:13px;border:0;border-radius:13px;font-size:15px;font-weight:700;
-  background:var(--primary);color:#fff}
-.btn.secondary{background:var(--primary-soft);color:var(--primary-dark)}
+  background:var(--primary);color:var(--on-primary)}
+.btn.secondary{background:var(--primary-soft);color:var(--primary-strong)}
 .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
-.btn.danger{background:rgba(214,69,69,.13);color:var(--danger)}
+.btn.danger{background:var(--danger-soft);color:var(--danger)}
 .btn:active{opacity:.85}
 .btn-row{display:flex;gap:10px}.btn-row .btn{flex:1}
 .cat-row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);
@@ -117,15 +118,15 @@ main{padding:14px 14px 4px;max-width:640px;margin:0 auto}
 .cat-row .name{flex:1;font-weight:600;font-size:14px}
 .cat-row .edit{color:var(--muted);font-size:13px}
 .section-title{font-size:13px;font-weight:700;color:var(--muted);margin:4px 2px 8px;text-transform:uppercase;letter-spacing:.4px}
-nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--nav-bg);border-top:1px solid var(--line);
   display:flex;padding-bottom:env(safe-area-inset-bottom)}
 nav.bottom button{flex:1;background:none;border:0;padding:9px 0 8px;color:var(--muted);font-size:11px}
 nav.bottom button .ic{display:block;font-size:21px;line-height:1.15}
-nav.bottom button.active{color:var(--primary);font-weight:700}
+nav.bottom button.active{color:var(--primary-strong);font-weight:700}
 .fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:31;
-  width:58px;height:58px;border-radius:50%;border:0;background:var(--primary);color:#fff;
-  font-size:30px;line-height:1;box-shadow:0 6px 18px rgba(14,122,95,.4)}
-.overlay{position:fixed;inset:0;background:rgba(10,25,20,.5);z-index:40;display:none}
+  width:58px;height:58px;border-radius:50%;border:0;background:var(--primary);color:var(--on-primary);
+  font-size:30px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.32)}
+.overlay{position:fixed;inset:0;background:var(--overlay);z-index:40;display:none}
 .overlay.open{display:block}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:20px 20px 0 0;
   padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;
@@ -138,8 +139,8 @@ nav.bottom button.active{color:var(--primary);font-weight:700}
 .field .amount-input{font-size:22px;font-weight:800;padding:14px 12px}
 .type-toggle{display:flex;background:var(--bg);border-radius:13px;padding:4px;margin-bottom:16px}
 .type-toggle button{flex:1;border:0;background:none;padding:11px;border-radius:10px;font-size:15px;font-weight:600;color:var(--muted)}
-.type-toggle button.active-out{background:var(--expense);color:#fff}
-.type-toggle button.active-in{background:var(--income);color:#fff}
+.type-toggle button.active-out{background:var(--expense);color:var(--on-primary)}
+.type-toggle button.active-in{background:var(--income);color:var(--on-primary)}
 .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .cat-opt{border:1.5px solid var(--line);background:var(--card);border-radius:13px;padding:10px 2px;font-size:12px;color:var(--text)}
 .cat-opt .ic{display:block;font-size:22px;margin-bottom:3px}
@@ -151,14 +152,14 @@ nav.bottom button.active{color:var(--primary);font-weight:700}
 .color-opt{width:36px;height:36px;border-radius:50%;border:3px solid transparent;padding:0}
 .color-opt.active{border-color:var(--text)}
 .view{display:none}.view.active{display:block}
-.confirm-overlay{position:fixed;inset:0;background:rgba(10,25,20,.55);z-index:70;display:none;align-items:center;justify-content:center;padding:24px}
+.confirm-overlay{position:fixed;inset:0;background:var(--overlay);z-index:70;display:none;align-items:center;justify-content:center;padding:24px}
 .confirm-overlay.open{display:flex}
 .confirm-box{background:var(--card);border-radius:20px;padding:24px 20px 18px;max-width:340px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .confirm-box .confirm-icon{font-size:40px;line-height:1;margin-bottom:10px}
 .confirm-box h2{margin:0 0 8px;font-size:18px}
 .confirm-box p{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
-  background:#17211c;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:60;opacity:0;
+  background:var(--toast-bg);color:var(--toast-text);padding:11px 18px;border-radius:999px;font-size:14px;z-index:60;opacity:0;
   pointer-events:none;transition:all .25s;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .muted{color:var(--muted);font-size:13px}
@@ -178,10 +179,32 @@ nav.bottom button.active{color:var(--primary);font-weight:700}
 .update-panel .btn[disabled]{opacity:.55}
 .segmented{display:flex;background:var(--bg);border-radius:12px;padding:4px;margin:4px 0 6px}
 .segmented button{flex:1;border:0;background:none;padding:9px 2px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted)}
-.segmented button.active{background:var(--primary);color:#fff}
+.segmented button.active{background:var(--primary);color:var(--on-primary)}
 .lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
 .lang-grid button{border:1px solid var(--line);background:var(--bg);padding:11px 4px;border-radius:12px;font-size:14px;font-weight:600;color:var(--muted)}
-.lang-grid button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.lang-grid button.active{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}
+.theme-opt{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:7px 6px 8px;color:var(--text);text-align:center}
+.theme-opt.active{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.theme-preview{display:block;height:52px;border-radius:10px;background:var(--pv-bg);border:1px solid var(--pv-line);overflow:hidden;position:relative;margin-bottom:6px}
+.pv-head{display:block;height:14px;background:var(--pv-primary)}
+.pv-card{display:block;background:var(--pv-card);border-radius:7px;margin:6px;padding:6px 7px;text-align:left;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pv-line{display:block;height:5px;border-radius:3px;background:var(--pv-muted);opacity:.55;margin-bottom:4px;width:72%}
+.pv-line.strong{background:var(--pv-text);opacity:.9;width:88%;height:6px}
+.pv-pill{display:block;width:34px;height:9px;border-radius:99px;background:var(--pv-primary)}
+.theme-name{font-size:12px;font-weight:700;line-height:1.25;display:block}
+.cur-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}
+.cur-grid button{border:1.5px solid var(--line);background:var(--bg);padding:10px 8px;border-radius:12px;color:var(--text);text-align:left}
+.cur-grid button.active{border-color:var(--primary);background:var(--primary-soft)}
+.cur-code{display:block;font-size:14px;font-weight:800}
+.cur-name{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.cur-note{font-size:12.5px;color:var(--muted);line-height:1.5;margin:2px 2px 12px}
+.credit-link{color:var(--primary-strong);text-decoration:underline;text-underline-offset:2px;font-weight:700}
+.privacy-body{font-size:14px;line-height:1.65;color:var(--text)}
+.privacy-body .p-updated{color:var(--muted);font-size:13px;margin:0 0 14px}
+.privacy-body h3{font-size:15px;margin:18px 0 6px}
+.privacy-body p{margin:0 0 10px}
+.privacy-body a{color:var(--primary-strong);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 .switch{position:relative;width:50px;height:29px;flex:0 0 auto;border:0;border-radius:99px;background:var(--line);transition:background .2s;padding:0}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .2s}
 .switch.on{background:var(--primary)}
@@ -203,7 +226,7 @@ nav.bottom button .ic{font-size:20px}
 .goal-head{display:flex;align-items:center;gap:12px}
 .goal-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;flex:0 0 auto}
 .goal-name{flex:1;font-weight:700;font-size:15px;min-width:0;word-break:break-word}
-.badge{flex:0 0 auto;background:var(--primary-soft);color:var(--primary-dark);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.badge{flex:0 0 auto;background:var(--primary-soft);color:var(--primary-strong);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
 .goal-nums{margin-top:12px;font-size:14px}
 .goal-nums b{font-size:19px}
 .goal-nums .of{color:var(--muted)}
@@ -211,7 +234,7 @@ nav.bottom button .ic{font-size:20px}
 .goal-meta{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.55}
 .goal-meta .over-txt{color:var(--danger);font-weight:700}
 .goal-actions{display:flex;gap:7px;margin-top:12px}
-.goal-actions button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--primary-dark);padding:9px 2px;border-radius:10px;font-size:12.5px;font-weight:600}
+.goal-actions button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--primary-strong);padding:9px 2px;border-radius:10px;font-size:12.5px;font-weight:600}
 .goal-actions button:active{background:var(--primary-soft)}
 .savings-total .amount{font-size:28px;font-weight:800;margin:2px 0 6px;word-break:break-all}
 .history-row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}
@@ -221,7 +244,7 @@ nav.bottom button .ic{font-size:20px}
 .history-row .note{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .history-row .amt{font-weight:700;font-size:14px;white-space:nowrap}
 .history-row .amt.in{color:var(--income)} .history-row .amt.out{color:var(--expense)}
-.del-btn{border:0;background:rgba(214,69,69,.12);color:var(--danger);width:32px;height:32px;border-radius:9px;font-size:15px;flex:0 0 auto}
+.del-btn{border:0;background:var(--danger-soft);color:var(--danger);width:32px;height:32px;border-radius:9px;font-size:15px;flex:0 0 auto}
 .contrib-preview{font-size:13px;color:var(--muted);margin:-4px 0 14px}
 .contrib-preview b{color:var(--text)}
 </style>
@@ -347,12 +370,19 @@ nav.bottom button .ic{font-size:20px}
       <div class="setting-row" style="border-bottom:0;padding-bottom:2px">
         <span class="s-icon">🎨</span>
         <span class="s-mid"><span class="s-title">Tema</span>
-        <span class="s-sub" style="display:block">Pilih tampilan terang, gelap, atau mengikuti sistem HP.</span></span>
+        <span class="s-sub" style="display:block">Pilih tema tampilan aplikasi.</span></span>
       </div>
-      <div class="segmented" id="themeSegmented">
-        <button data-theme-opt="light">☀️ Terang</button>
-        <button data-theme-opt="dark">🌙 Gelap</button>
-        <button data-theme-opt="system">📱 Sistem</button>
+      <div class="theme-grid" id="themeGrid">
+        <button class="theme-opt" data-theme-opt="system" style="--pv-bg:linear-gradient(90deg,#f4f6f5 50%,#101613 50%);--pv-card:#ffffff;--pv-primary:linear-gradient(90deg,#0e7a5f 50%,#159a78 50%);--pv-text:#17211c;--pv-muted:#5b6b62;--pv-line:#dfe8e2"><span class="theme-preview"><span class="pv-head"></span><span class="pv-card"><span class="pv-line strong"></span><span class="pv-line"></span><span class="pv-pill"></span></span></span><span class="theme-name">Sistem</span></button>
+        <button class="theme-opt" data-theme-opt="light" style="--pv-bg:#f4f6f5;--pv-card:#ffffff;--pv-primary:#0e7a5f;--pv-text:#17211c;--pv-muted:#5b6b62;--pv-line:#dfe8e2"><span class="theme-preview"><span class="pv-head"></span><span class="pv-card"><span class="pv-line strong"></span><span class="pv-line"></span><span class="pv-pill"></span></span></span><span class="theme-name">Bawaan Terang</span></button>
+        <button class="theme-opt" data-theme-opt="dark" style="--pv-bg:#101613;--pv-card:#1b221e;--pv-primary:#159a78;--pv-text:#eef4f0;--pv-muted:#a7b8ae;--pv-line:#2c3831"><span class="theme-preview"><span class="pv-head"></span><span class="pv-card"><span class="pv-line strong"></span><span class="pv-line"></span><span class="pv-pill"></span></span></span><span class="theme-name">Bawaan Gelap</span></button>
+        <button class="theme-opt" data-theme-opt="anime" style="--pv-bg:#fff0f7;--pv-card:#ffffff;--pv-primary:#c2255c;--pv-text:#33213d;--pv-muted:#6d5678;--pv-line:#f0c9de"><span class="theme-preview"><span class="pv-head"></span><span class="pv-card"><span class="pv-line strong"></span><span class="pv-line"></span><span class="pv-pill"></span></span></span><span class="theme-name">Anime</span></button>
+        <button class="theme-opt" data-theme-opt="sakura" style="--pv-bg:#fff8f7;--pv-card:#ffffff;--pv-primary:#b23a48;--pv-text:#402a2e;--pv-muted:#7a5a60;--pv-line:#f0d4d2"><span class="theme-preview"><span class="pv-head"></span><span class="pv-card"><span class="pv-line strong"></span><span class="pv-line"></span><span class="pv-pill"></span></span></span><span class="theme-name">Sakura</span></button>
+        <button class="theme-opt" data-theme-opt="cyberpunk" style="--pv-bg:#070812;--pv-card:#14142e;--pv-primary:#00c2d8;--pv-text:#f4f4ff;--pv-muted:#c0c0e8;--pv-line:#33336b"><span class="theme-preview"><span class="pv-head"></span><span class="pv-card"><span class="pv-line strong"></span><span class="pv-line"></span><span class="pv-pill"></span></span></span><span class="theme-name">Cyberpunk</span></button>
+        <button class="theme-opt" data-theme-opt="ocean" style="--pv-bg:#eef7fb;--pv-card:#ffffff;--pv-primary:#0369a1;--pv-text:#102a3a;--pv-muted:#47687c;--pv-line:#c9e2ee"><span class="theme-preview"><span class="pv-head"></span><span class="pv-card"><span class="pv-line strong"></span><span class="pv-line"></span><span class="pv-pill"></span></span></span><span class="theme-name">Samudra</span></button>
+        <button class="theme-opt" data-theme-opt="forest" style="--pv-bg:#f2f7ee;--pv-card:#ffffff;--pv-primary:#2f6b33;--pv-text:#1e331f;--pv-muted:#546e57;--pv-line:#d3e4cb"><span class="theme-preview"><span class="pv-head"></span><span class="pv-card"><span class="pv-line strong"></span><span class="pv-line"></span><span class="pv-pill"></span></span></span><span class="theme-name">Hutan</span></button>
+        <button class="theme-opt" data-theme-opt="sunset" style="--pv-bg:#fff7ed;--pv-card:#ffffff;--pv-primary:#c2410c;--pv-text:#3d2417;--pv-muted:#7c5a4a;--pv-line:#f0dbc2"><span class="theme-preview"><span class="pv-head"></span><span class="pv-card"><span class="pv-line strong"></span><span class="pv-line"></span><span class="pv-pill"></span></span></span><span class="theme-name">Senja</span></button>
+        <button class="theme-opt" data-theme-opt="galaxy" style="--pv-bg:#0b0620;--pv-card:#1c1438;--pv-primary:#7c4dff;--pv-text:#f3efff;--pv-muted:#c9bdf5;--pv-line:#3a2d66"><span class="theme-preview"><span class="pv-head"></span><span class="pv-card"><span class="pv-line strong"></span><span class="pv-line"></span><span class="pv-pill"></span></span></span><span class="theme-name">Galaksi</span></button>
       </div>
       <div class="setting-row" style="border-bottom:0;padding-bottom:2px">
         <span class="s-icon">🔠</span>
@@ -373,15 +403,32 @@ nav.bottom button .ic{font-size:20px}
       <div class="setting-row">
         <span class="s-icon">🔢</span>
         <span class="s-mid"><span class="s-title">Angka ringkas</span>
-        <span class="s-sub" style="display:block">Tampilkan Rp1,5 jt dan Rp250 rb, bukan angka penuh.</span></span>
+        <span class="s-sub" style="display:block">Tampilkan angka ringkas, bukan angka penuh.</span></span>
         <button class="switch" id="compactSwitch" aria-label="Angka ringkas"></button>
       </div>
     </div>
 
     <div class="section-title">Keuangan</div>
     <div class="card">
+      <div class="setting-row" style="border-bottom:0;padding-bottom:2px">
+        <span class="s-icon">💱</span>
+        <span class="s-mid"><span class="s-title">Mata uang</span>
+        <span class="s-sub" style="display:block">Pilih mata uang tampilan.</span></span>
+      </div>
+      <div class="cur-grid" id="currencyGrid">
+        <button data-currency-opt="IDR"><span class="cur-code">🇮🇩 IDR · Rp</span><span class="cur-name">Rupiah</span></button>
+        <button data-currency-opt="USD"><span class="cur-code">🇺🇸 USD · $</span><span class="cur-name">Dolar AS</span></button>
+        <button data-currency-opt="EUR"><span class="cur-code">🇪🇺 EUR · €</span><span class="cur-name">Euro</span></button>
+        <button data-currency-opt="GBP"><span class="cur-code">🇬🇧 GBP · £</span><span class="cur-name">Pound Britania</span></button>
+        <button data-currency-opt="JPY"><span class="cur-code">🇯🇵 JPY · ¥</span><span class="cur-name">Yen Jepang</span></button>
+        <button data-currency-opt="SGD"><span class="cur-code">🇸🇬 SGD · S$</span><span class="cur-name">Dolar Singapura</span></button>
+        <button data-currency-opt="MYR"><span class="cur-code">🇲🇾 MYR · RM</span><span class="cur-name">Ringgit Malaysia</span></button>
+        <button data-currency-opt="CNY"><span class="cur-code">🇨🇳 CNY · ¥</span><span class="cur-name">Yuan Tiongkok</span></button>
+        <button data-currency-opt="AUD"><span class="cur-code">🇦🇺 AUD · A$</span><span class="cur-name">Dolar Australia</span></button>
+      </div>
+      <p class="cur-note">Mengganti mata uang hanya mengubah simbol dan format tampilan. Nominal yang tersimpan tidak berubah dan tidak dikonversi dengan kurs.</p>
       <div class="field">
-        <label for="initialBalanceInput">Saldo awal (Rp)</label>
+        <label for="initialBalanceInput" data-currency-label="Saldo awal">Saldo awal (Rp)</label>
         <input id="initialBalanceInput" type="number" inputmode="numeric" min="0" step="any">
       </div>
       <button class="btn" id="saveInitialBtn">Simpan saldo awal</button>
@@ -453,7 +500,7 @@ nav.bottom button .ic{font-size:20px}
       <div class="about-head">
         <div class="app-icon" role="img" aria-label="Logo DompetQ"></div>
         <div class="app-name">DompetQ</div>
-        <div class="app-version">Versi 1.4.0</div>
+        <div class="app-version">Versi 1.5.0</div>
       </div>
       <button class="setting-row" id="checkUpdateBtn">
         <span class="s-icon">🔄</span>
@@ -470,21 +517,22 @@ nav.bottom button .ic{font-size:20px}
         <button class="btn secondary" id="updateRetryBtn" style="display:none">Coba lagi</button>
         <button class="btn secondary" id="updateOpenReleaseBtn" style="display:none">Buka halaman release</button>
       </div>
-      <div class="setting-row">
+      <button class="setting-row" id="privacyBtn">
         <span class="s-icon">🔒</span>
-        <span class="s-mid"><span class="s-title">Privasi</span>
-        <span class="s-sub" style="display:block">Data keuangan tetap lokal. Internet hanya dipakai saat cek dan unduh pembaruan dari GitHub.</span></span>
-      </div>
+        <span class="s-mid"><span class="s-title">Kebijakan Privasi</span>
+        <span class="s-sub" style="display:block">Baca cara DompetQ menangani datamu.</span></span>
+        <span class="s-value">›</span>
+      </button>
       <div class="setting-row">
         <span class="s-icon">💕</span>
         <span class="s-mid"><span class="s-title">Dibuat oleh</span>
-        <span class="s-sub" style="display:block">build with 💕 by Aliffatur</span></span>
+        <span class="s-sub" style="display:block">build with 💕 by <a class="credit-link" id="creditGithubLink" href="https://github.com/armpxz/DompetQ" target="_blank" rel="noopener noreferrer">Aliffatur</a></span></span>
       </div>
       <div class="setting-row">
         <span class="s-icon">ℹ️</span>
         <span class="s-mid"><span class="s-title">Versi aplikasi</span>
         <span class="s-sub" style="display:block">DompetQ untuk Android 7.0 ke atas.</span></span>
-        <span class="s-value">1.4.0</span>
+        <span class="s-value">1.5.0</span>
       </div>
     </div>
   </section>
@@ -511,7 +559,7 @@ nav.bottom button .ic{font-size:20px}
     <button id="typeInBtn">Pemasukan</button>
   </div>
   <div class="field">
-    <label for="txAmount">Jumlah (Rp)</label>
+    <label for="txAmount" data-currency-label="Jumlah">Jumlah (Rp)</label>
     <input class="amount-input" id="txAmount" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
   </div>
   <div class="field">
@@ -538,7 +586,7 @@ nav.bottom button .ic{font-size:20px}
 <div class="sheet" id="budgetSheet">
   <h2 id="budgetSheetTitle">Atur budget</h2>
   <div class="field">
-    <label for="budgetAmount">Batas budget bulan ini (Rp)</label>
+    <label for="budgetAmount" data-currency-label="Batas budget bulan ini">Batas budget bulan ini (Rp)</label>
     <input class="amount-input" id="budgetAmount" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
   </div>
   <button class="btn" id="budgetSaveBtn">Simpan budget</button>
@@ -585,11 +633,11 @@ nav.bottom button .ic{font-size:20px}
     <input id="goalName" type="text" placeholder="Mis. Motor baru, dana darurat">
   </div>
   <div class="field">
-    <label for="goalTarget">Nominal target (Rp)</label>
+    <label for="goalTarget" data-currency-label="Nominal target">Nominal target (Rp)</label>
     <input class="amount-input" id="goalTarget" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
   </div>
   <div class="field" id="goalInitialWrap">
-    <label for="goalInitial">Sudah terkumpul (Rp)</label>
+    <label for="goalInitial" data-currency-label="Sudah terkumpul">Sudah terkumpul (Rp)</label>
     <input id="goalInitial" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
   </div>
   <div class="field">
@@ -616,7 +664,7 @@ nav.bottom button .ic{font-size:20px}
 <div class="sheet" id="contribSheet">
   <h2 id="contribSheetTitle">Setor tabungan</h2>
   <div class="field">
-    <label for="contribAmount">Jumlah (Rp)</label>
+    <label for="contribAmount" data-currency-label="Jumlah">Jumlah (Rp)</label>
     <input class="amount-input" id="contribAmount" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
   </div>
   <div class="contrib-preview" id="contribPreview"></div>
@@ -639,6 +687,14 @@ nav.bottom button .ic{font-size:20px}
   <div id="historyList"></div>
   <div style="height:14px"></div>
   <button class="btn ghost" id="historyCloseBtn">Batal</button>
+</div>
+
+<!-- KEBIJAKAN PRIVASI -->
+<div class="sheet" id="privacySheet">
+  <h2 id="privacyTitle">Kebijakan Privasi</h2>
+  <div class="privacy-body" id="privacyBody"></div>
+  <div style="height:10px"></div>
+  <button class="btn" id="privacyCloseBtn">Tutup</button>
 </div>
 
 <div class="confirm-overlay" id="confirmOverlay">
@@ -674,28 +730,143 @@ var MONTHS_SHORT = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt",
 var ICON_CHOICES = ["🍔","🚗","🛒","🧾","💊","🎬","📚","🏠","👕","📱","⛽","☕","🎁","💼","🏪","💰","🐾","✈️","💡","❤️","🏋️","🎮","👶","📦"];
 var COLOR_CHOICES = ["#0e7a5f","#e07b39","#3b82c4","#8b5cc7","#d64545","#e0a800","#2aa198","#c74b7a","#5b7a3a","#666666"];
 
+
+/* ---------- TEMA & MATA UANG ---------- */
+var THEME_IDS = ["system","light","dark","anime","sakura","cyberpunk","ocean","forest","sunset","galaxy"];
+var THEME_COLORS = {
+  light:{dark:false,bg:"#f4f6f5",card:"#ffffff",text:"#17211c",muted:"#5b6b62",line:"#dfe8e2",primary:"#0e7a5f",primaryDark:"#0a5c48",primarySoft:"#e2f2ec",onPrimary:"#ffffff",primaryStrong:"#0a5c48",income:"#0e7a5f",expense:"#c92a2a",warn:"#b45309"},
+  dark:{dark:true,bg:"#101613",card:"#1b221e",text:"#eef4f0",muted:"#a7b8ae",line:"#2c3831",primary:"#159a78",primaryDark:"#0e7a5f",primarySoft:"#17362c",onPrimary:"#04150f",primaryStrong:"#5eead4",income:"#2fbf94",expense:"#ff8a7a",warn:"#f0b04a"},
+  anime:{dark:false,bg:"#fff0f7",card:"#ffffff",text:"#33213d",muted:"#6d5678",line:"#f0c9de",primary:"#c2255c",primaryDark:"#862e9c",primarySoft:"#ffe3f1",onPrimary:"#ffffff",primaryStrong:"#862e9c",income:"#087f5b",expense:"#d61c4e",warn:"#b45309"},
+  sakura:{dark:false,bg:"#fff8f7",card:"#ffffff",text:"#402a2e",muted:"#7a5a60",line:"#f0d4d2",primary:"#b23a48",primaryDark:"#7f1d2d",primarySoft:"#fde8e8",onPrimary:"#ffffff",primaryStrong:"#7f1d2d",income:"#2f6b4f",expense:"#c92a2a",warn:"#b45309"},
+  cyberpunk:{dark:true,bg:"#070812",card:"#14142e",text:"#f4f4ff",muted:"#c0c0e8",line:"#33336b",primary:"#00c2d8",primaryDark:"#ff2ea6",primarySoft:"#1e1e4a",onPrimary:"#001318",primaryStrong:"#00e5ff",income:"#00e676",expense:"#ff6b81",warn:"#ffd740"},
+  ocean:{dark:false,bg:"#eef7fb",card:"#ffffff",text:"#102a3a",muted:"#47687c",line:"#c9e2ee",primary:"#0369a1",primaryDark:"#0c4a6e",primarySoft:"#e0f2fe",onPrimary:"#ffffff",primaryStrong:"#0c4a6e",income:"#047857",expense:"#c92a2a",warn:"#b45309"},
+  forest:{dark:false,bg:"#f2f7ee",card:"#ffffff",text:"#1e331f",muted:"#546e57",line:"#d3e4cb",primary:"#2f6b33",primaryDark:"#1b4332",primarySoft:"#e3f0df",onPrimary:"#ffffff",primaryStrong:"#1b4332",income:"#2f6b33",expense:"#b91c1c",warn:"#92400e"},
+  sunset:{dark:false,bg:"#fff7ed",card:"#ffffff",text:"#3d2417",muted:"#7c5a4a",line:"#f0dbc2",primary:"#c2410c",primaryDark:"#7c2d12",primarySoft:"#ffedd5",onPrimary:"#ffffff",primaryStrong:"#7c2d12",income:"#15803d",expense:"#c92a2a",warn:"#b45309"},
+  galaxy:{dark:true,bg:"#0b0620",card:"#1c1438",text:"#f3efff",muted:"#c9bdf5",line:"#3a2d66",primary:"#7c4dff",primaryDark:"#4c1d95",primarySoft:"#2a1f4d",onPrimary:"#ffffff",primaryStrong:"#c4b5fd",income:"#34d399",expense:"#fb8fab",warn:"#fbbf24"}
+};
+function normalizeTheme(v){ return THEME_IDS.indexOf(v) >= 0 ? v : "system"; }
+function resolvedThemeId(){
+  var t = normalizeTheme(data && data.settings ? data.settings.theme : "system");
+  if(t !== "system") return t;
+  return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ? "dark" : "light";
+}
+var CURRENCIES = {
+  IDR:{symbol:"Rp",decimals:0}, USD:{symbol:"$",decimals:2},
+  EUR:{symbol:"\u20ac",decimals:2}, GBP:{symbol:"\u00a3",decimals:2},
+  JPY:{symbol:"\u00a5",decimals:0}, SGD:{symbol:"S$",decimals:2},
+  MYR:{symbol:"RM",decimals:2}, CNY:{symbol:"\u00a5",decimals:2},
+  AUD:{symbol:"A$",decimals:2}
+};
+function normalizeCurrency(v){ return CURRENCIES[v] ? v : "IDR"; }
+function currencyCode(){
+  return normalizeCurrency(data && data.settings ? data.settings.currency : "IDR");
+}
+function currencyInfo(){ return CURRENCIES[currencyCode()]; }
+
+/* Kategori bawaan: nama tersimpan selalu kanonis Bahasa Indonesia dan
+   defaultKey menandainya, jadi tampilan bisa diterjemahkan tanpa pernah
+   menimpa nama tersimpan. Nama buatan pengguna tidak punya defaultKey
+   dan selalu tampil apa adanya. */
+var DEFAULT_CATEGORIES = {
+  "exp-makanan":{id:"Makanan",en:"Food",ms:"Makanan",es:"Comida",zh:"\u9910\u996e",ja:"\u98df\u8cbb"},
+  "exp-transportasi":{id:"Transportasi",en:"Transportation",ms:"Pengangkutan",es:"Transporte",zh:"\u4ea4\u901a",ja:"\u4ea4\u901a"},
+  "exp-belanja":{id:"Belanja",en:"Shopping",ms:"Membeli-belah",es:"Compras",zh:"\u8d2d\u7269",ja:"\u8cb7\u3044\u7269"},
+  "exp-tagihan":{id:"Tagihan",en:"Bills",ms:"Bil",es:"Facturas",zh:"\u8d26\u5355",ja:"\u8acb\u6c42"},
+  "exp-kesehatan":{id:"Kesehatan",en:"Health",ms:"Kesihatan",es:"Salud",zh:"\u5065\u5eb7",ja:"\u5065\u5eb7"},
+  "exp-hiburan":{id:"Hiburan",en:"Entertainment",ms:"Hiburan",es:"Entretenimiento",zh:"\u5a31\u4e50",ja:"\u5a2f\u697d"},
+  "exp-pendidikan":{id:"Pendidikan",en:"Education",ms:"Pendidikan",es:"Educaci\u00f3n",zh:"\u6559\u80b2",ja:"\u6559\u80b2"},
+  "exp-lainnya":{id:"Lainnya",en:"Other",ms:"Lain-lain",es:"Otros",zh:"\u5176\u4ed6",ja:"\u305d\u306e\u4ed6"},
+  "inc-gaji":{id:"Gaji",en:"Salary",ms:"Gaji",es:"Salario",zh:"\u5de5\u8d44",ja:"\u7d66\u6599"},
+  "inc-usaha":{id:"Usaha",en:"Business",ms:"Perniagaan",es:"Negocio",zh:"\u751f\u610f",ja:"\u4e8b\u696d"},
+  "inc-bonus":{id:"Bonus",en:"Bonus",ms:"Bonus",es:"Bono",zh:"\u5956\u91d1",ja:"\u30dc\u30fc\u30ca\u30b9"},
+  "inc-lainnya":{id:"Lainnya",en:"Other",ms:"Lain-lain",es:"Otros",zh:"\u5176\u4ed6",ja:"\u305d\u306e\u4ed6"}
+};
+function catDisplayName(c){
+  if(c && c.defaultKey && DEFAULT_CATEGORIES[c.defaultKey]){
+    var lang = (data && data.settings && data.settings.language) || "id";
+    return DEFAULT_CATEGORIES[c.defaultKey][lang] ||
+           DEFAULT_CATEGORIES[c.defaultKey].id;
+  }
+  return c ? c.name : "";
+}
+function normalizeCategories(list){
+  if(!Array.isArray(list)) return list;
+  list.forEach(function(c){
+    if(!c || typeof c !== "object") return;
+    var def = DEFAULT_CATEGORIES[c.id];
+    if(c.defaultKey && DEFAULT_CATEGORIES[c.defaultKey]){
+      /* Sudah ditandai: nama kanonis dipertahankan; bila nama tersimpan
+         berbeda dari kanonis dan dari semua terjemahannya, itu nama
+         kustom pengguna dan tandanya dilepas. */
+      var names = DEFAULT_CATEGORIES[c.defaultKey];
+      var known = Object.keys(names).some(function(k){ return names[k] === c.name; });
+      if(known) c.name = names.id; else delete c.defaultKey;
+    }else if(def){
+      /* Migrasi data lama: id bawaan + nama bawaan (bahasa apa pun,
+         termasuk yang terlanjur tersimpan dalam bahasa aktif) ditandai. */
+      var isDefaultName = Object.keys(def).some(function(k){ return def[k] === c.name; });
+      if(isDefaultName){ c.defaultKey = c.id; c.name = def.id; }
+    }
+  });
+  return list;
+}
+function trText(str){
+  try{
+    if(data && data.settings && data.settings.language !== "id" &&
+       typeof translateText === "function") return translateText(str);
+  }catch(e){}
+  return str;
+}
+var MONTHS_ALL = {
+  id:["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],
+  en:["January","February","March","April","May","June","July","August","September","October","November","December"],
+  ms:["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"],
+  es:["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
+  zh:["1\u6708","2\u6708","3\u6708","4\u6708","5\u6708","6\u6708","7\u6708","8\u6708","9\u6708","10\u6708","11\u6708","12\u6708"],
+  ja:["1\u6708","2\u6708","3\u6708","4\u6708","5\u6708","6\u6708","7\u6708","8\u6708","9\u6708","10\u6708","11\u6708","12\u6708"]
+};
+var MONTHS_SHORT_ALL = {
+  id:["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],
+  en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  ms:["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"],
+  es:["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],
+  zh:["1\u6708","2\u6708","3\u6708","4\u6708","5\u6708","6\u6708","7\u6708","8\u6708","9\u6708","10\u6708","11\u6708","12\u6708"],
+  ja:["1\u6708","2\u6708","3\u6708","4\u6708","5\u6708","6\u6708","7\u6708","8\u6708","9\u6708","10\u6708","11\u6708","12\u6708"]
+};
+var DAY_SHORT_ALL = {
+  id:["Sen","Sel","Rab","Kam","Jum","Sab","Min"],
+  en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+  ms:["Isn","Sel","Rab","Kha","Jum","Sab","Aha"],
+  es:["Lun","Mar","Mi\u00e9","Jue","Vie","S\u00e1b","Dom"],
+  zh:["\u5468\u4e00","\u5468\u4e8c","\u5468\u4e09","\u5468\u56db","\u5468\u4e94","\u5468\u516d","\u5468\u65e5"],
+  ja:["\u6708","\u706b","\u6c34","\u6728","\u91d1","\u571f","\u65e5"]
+};
+function appLang(){ return (data && data.settings && data.settings.language) || "id"; }
+function monthName(m){ return (MONTHS_ALL[appLang()] || MONTHS_ALL.id)[m]; }
+function monthShort(m){ return (MONTHS_SHORT_ALL[appLang()] || MONTHS_SHORT_ALL.id)[m]; }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
 function defaultData(){
   return {
     initialBalance: 0,
     categories: [
-      {id:"exp-makanan", name:"Makanan", type:"expense", icon:"🍔", color:"#e07b39"},
-      {id:"exp-transportasi", name:"Transportasi", type:"expense", icon:"🚗", color:"#3b82c4"},
-      {id:"exp-belanja", name:"Belanja", type:"expense", icon:"🛒", color:"#8b5cc7"},
-      {id:"exp-tagihan", name:"Tagihan", type:"expense", icon:"🧾", color:"#d64545"},
-      {id:"exp-kesehatan", name:"Kesehatan", type:"expense", icon:"💊", color:"#2aa198"},
-      {id:"exp-hiburan", name:"Hiburan", type:"expense", icon:"🎬", color:"#c74b7a"},
-      {id:"exp-pendidikan", name:"Pendidikan", type:"expense", icon:"📚", color:"#e0a800"},
-      {id:"exp-lainnya", name:"Lainnya", type:"expense", icon:"📦", color:"#666666"},
-      {id:"inc-gaji", name:"Gaji", type:"income", icon:"💼", color:"#0e7a5f"},
-      {id:"inc-usaha", name:"Usaha", type:"income", icon:"🏪", color:"#5b7a3a"},
-      {id:"inc-bonus", name:"Bonus", type:"income", icon:"🎁", color:"#e0a800"},
-      {id:"inc-lainnya", name:"Lainnya", type:"income", icon:"💰", color:"#666666"}
+      {id:"exp-makanan", defaultKey:"exp-makanan", name:"Makanan", type:"expense", icon:"🍔", color:"#e07b39"},
+      {id:"exp-transportasi", defaultKey:"exp-transportasi", name:"Transportasi", type:"expense", icon:"🚗", color:"#3b82c4"},
+      {id:"exp-belanja", defaultKey:"exp-belanja", name:"Belanja", type:"expense", icon:"🛒", color:"#8b5cc7"},
+      {id:"exp-tagihan", defaultKey:"exp-tagihan", name:"Tagihan", type:"expense", icon:"🧾", color:"#d64545"},
+      {id:"exp-kesehatan", defaultKey:"exp-kesehatan", name:"Kesehatan", type:"expense", icon:"💊", color:"#2aa198"},
+      {id:"exp-hiburan", defaultKey:"exp-hiburan", name:"Hiburan", type:"expense", icon:"🎬", color:"#c74b7a"},
+      {id:"exp-pendidikan", defaultKey:"exp-pendidikan", name:"Pendidikan", type:"expense", icon:"📚", color:"#e0a800"},
+      {id:"exp-lainnya", defaultKey:"exp-lainnya", name:"Lainnya", type:"expense", icon:"📦", color:"#666666"},
+      {id:"inc-gaji", defaultKey:"inc-gaji", name:"Gaji", type:"income", icon:"💼", color:"#0e7a5f"},
+      {id:"inc-usaha", defaultKey:"inc-usaha", name:"Usaha", type:"income", icon:"🏪", color:"#5b7a3a"},
+      {id:"inc-bonus", defaultKey:"inc-bonus", name:"Bonus", type:"income", icon:"🎁", color:"#e0a800"},
+      {id:"inc-lainnya", defaultKey:"inc-lainnya", name:"Lainnya", type:"income", icon:"💰", color:"#666666"}
     ],
     transactions: [],
     budgets: {},
     savingsGoals: [],
-    settings: {theme:"system", textSize:"normal", hideBalance:false, compactAmount:false, language:"id", notifPermissionAsked:false, compareRange:"6months", notifications:{master:true, update:true, budget:true, savings:true}}
+    settings: {theme:"system", currency:"IDR", textSize:"normal", hideBalance:false, compactAmount:false, language:"id", notifPermissionAsked:false, compareRange:"6months", notifications:{master:true, update:true, budget:true, savings:true}}
   };
 }
 function loadData(){
@@ -707,6 +878,7 @@ function loadData(){
     if(typeof d.initialBalance !== "number") d.initialBalance = 0;
     if(!d.budgets || typeof d.budgets !== "object") d.budgets = {};
     if(!Array.isArray(d.savingsGoals)) d.savingsGoals = [];
+    normalizeCategories(d.categories);
     d.savingsGoals = d.savingsGoals.filter(function(g){ return g && typeof g === "object"; })
       .map(function(g){
         return {id:g.id || uid(), name:String(g.name || "Target tabungan"),
@@ -720,8 +892,12 @@ function loadData(){
           }) : []};
       });
     if(!d.settings || typeof d.settings !== "object") d.settings = {};
-    var defSet = {theme:"system", textSize:"normal", hideBalance:false, compactAmount:false, language:"id", notifPermissionAsked:false, compareRange:"6months", notifications:{master:true, update:true, budget:true, savings:true}};
+    var defSet = {theme:"system", currency:"IDR", textSize:"normal", hideBalance:false, compactAmount:false, language:"id", notifPermissionAsked:false, compareRange:"6months", notifications:{master:true, update:true, budget:true, savings:true}};
     for(var sk in defSet) if(d.settings[sk] === undefined) d.settings[sk] = defSet[sk];
+    /* Migrasi tema lama: light/dark/system adalah id tema yang sama di
+       pemilih baru, jadi pilihan pengguna lama dipertahankan apa adanya. */
+    d.settings.theme = normalizeTheme(d.settings.theme);
+    d.settings.currency = normalizeCurrency(d.settings.currency);
     ensureNotificationSettings(d.settings);
     return d;
   }catch(e){ return defaultData(); }
@@ -747,7 +923,7 @@ function notificationSettings(){
    bisa menampilkan notifikasi lokal tanpa membuka WebView. Data tetap
    di HP; snapshot hanya disimpan di SharedPreferences aplikasi. */
 function widgetMoney(n, hide){
-  return hide ? "Rp\u2022\u2022\u2022\u2022\u2022\u2022" : fmtRp(n);
+  return hide ? currencyInfo().symbol + "\u2022\u2022\u2022\u2022\u2022\u2022" : fmtRp(n);
 }
 function widgetCatName(name){
   try{
@@ -772,7 +948,7 @@ function buildWidgetPayload(nowDate, budgets, spent){
     .map(function(id){
       var limit = Number(budgets[id]) || 0, used = Number(spent[id]) || 0;
       var c = catById(id);
-      return {name:widgetCatName(c.name), icon:c.icon, limit:limit, used:used,
+      return {name:catDisplayName(c), icon:c.icon, limit:limit, used:used,
         remaining:limit - used, percent:limit > 0 ? used / limit * 100 : 0};
     }).sort(function(a,b){ return b.percent - a.percent; });
   var totalLimit = budgetRows.reduce(function(a,r){ return a + r.limit; }, 0);
@@ -782,7 +958,10 @@ function buildWidgetPayload(nowDate, budgets, spent){
   var goal = activeGoals.length ? activeGoals[0] : null;
   return {
     language: st.language || "id",
-    theme: st.theme || "system",
+    theme: normalizeTheme(st.theme),
+    themeResolved: resolvedThemeId(),
+    themeColors: THEME_COLORS[resolvedThemeId()],
+    currency: currencyCode(),
     hideBalance: hide,
     hasData: data.transactions.length > 0 || budgetRows.length > 0 ||
       (data.savingsGoals || []).length > 0 || Number(data.initialBalance) !== 0,
@@ -820,16 +999,20 @@ function syncNotificationData(){
     var spent = spentByCategory(d.getFullYear(), d.getMonth());
     var payload = {
       language: (data.settings && data.settings.language) || "id",
+      currency: currencyCode(),
       notifications: notificationSettings(),
       month: mk,
       budgets: Object.keys(budgets).filter(function(id){ return Number(budgets[id]) > 0; })
         .map(function(id){
-          return {id:id, name:catById(id).name,
-            limit:Number(budgets[id]) || 0, used:Number(spent[id]) || 0};
+          return {id:id, name:catDisplayName(catById(id)),
+            limit:Number(budgets[id]) || 0, used:Number(spent[id]) || 0,
+            limitText:fmtRp(Number(budgets[id]) || 0),
+            usedText:fmtRp(Number(spent[id]) || 0)};
         }),
       goals: (data.savingsGoals || []).map(function(g){
         return {id:g.id, name:g.name, deadline:g.deadline || "",
-          collected:goalCollected(g), target:Number(g.target) || 0};
+          collected:goalCollected(g), target:Number(g.target) || 0,
+          remainingText:fmtRp(Math.max(0,(Number(g.target)||0)-goalCollected(g)))};
       }),
       widget: buildWidgetPayload(d, budgets, spent)
     };
@@ -850,21 +1033,38 @@ function pad(n){ return (n<10?"0":"")+n; }
 function monthKey(y,m){ return y + "-" + pad(m+1); }
 function curMonthKey(){ return monthKey(viewYear, viewMonth); }
 function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
-function fmtRp(n){
-  var neg = n < 0; n = Math.abs(Math.round(n));
-  if(data.settings && data.settings.compactAmount && n >= 1000){
-    var units = [[1e12,"T"],[1e9,"M"],[1e6,"jt"],[1e3,"rb"]];
+/* Format nominal mengikuti mata uang + bahasa aplikasi. Formatter sendiri
+   (bukan Intl) agar simbol selalu sesuai daftar pilihan (mis. USD tetap $
+   di bahasa Indonesia) dan hasil konsisten di WebView lama. IDR: tanpa
+   desimal, ringkas jt/rb. Mata uang lain: desimal sesuai mata uang,
+   ringkas k/M/B/T. Mengganti mata uang TIDAK mengubah nominal. */
+function fmtMoney(n){
+  var code = currencyCode(), cur = CURRENCIES[code];
+  var lang = (data.settings && data.settings.language) || "id";
+  var dotDecimal = (lang === "en" || lang === "zh" || lang === "ja");
+  var thou = dotDecimal ? "," : ".", dec = dotDecimal ? "." : ",";
+  var neg = n < 0, abs = Math.abs(Number(n) || 0);
+  function trimNum(v){
+    var str = (Math.round(v * 10) / 10).toFixed(1);
+    return str.replace(/\.0$/, "").replace(".", dec);
+  }
+  if(data.settings && data.settings.compactAmount && abs >= 1000){
+    var units = code === "IDR"
+      ? [[1e12,"T"],[1e9,"M"],[1e6,"jt"],[1e3,"rb"]]
+      : [[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"k"]];
     for(var ui=0;ui<units.length;ui++){
-      if(n >= units[ui][0]){
-        var v = n/units[ui][0];
-        var vs = (Math.round(v*10)/10).toString().replace(".", ",").replace(/,0$/, "");
-        return (neg?"-Rp":"Rp") + vs + " " + units[ui][1];
-      }
+      if(abs >= units[ui][0])
+        return (neg ? "-" : "") + cur.symbol + trimNum(abs / units[ui][0]) +
+          (code === "IDR" ? " " : "") + units[ui][1];
     }
   }
-  var s = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  return (neg?"-Rp":"Rp") + s;
+  var fixed = abs.toFixed(cur.decimals);
+  var parts = fixed.split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, thou);
+  return (neg ? "-" : "") + cur.symbol + parts[0] +
+    (cur.decimals ? dec + parts[1] : "");
 }
+function fmtRp(n){ return fmtMoney(n); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function catById(id){
@@ -889,14 +1089,14 @@ function spentByCategory(y,m){
 var toastTimer = null;
 function toast(msg){
   var el = document.getElementById("toast");
-  el.textContent = msg; el.classList.add("show");
+  el.textContent = trText(msg); el.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
 }
 
 /* ---------- RENDER ---------- */
 function render(){
-  document.getElementById("monthLabel").textContent = MONTHS_ID[viewMonth] + " " + viewYear;
+  document.getElementById("monthLabel").textContent = monthName(viewMonth) + " " + viewYear;
   renderSummary(); renderTxList(); renderBudgets(); renderSavings(); renderCategories();
 }
 function txRowHtml(t){
@@ -904,14 +1104,14 @@ function txRowHtml(t){
   var isIn = t.type==="income";
   return '<button class="tx" data-tx="'+esc(t.id)+'">' +
     '<span class="icon" style="background:'+esc(c.color)+'22">'+esc(c.icon)+'</span>' +
-    '<span class="mid"><span class="cat">'+esc(c.name)+'</span>' +
+    '<span class="mid"><span class="cat">'+esc(catDisplayName(c))+'</span>' +
     (t.note ? '<span class="note" style="display:block">'+esc(t.note)+'</span>' : '') + '</span>' +
     '<span class="amt '+(isIn?"in":"out")+'">'+(isIn?"+":"−")+fmtRp(t.amount)+'</span></button>';
 }
 function renderSummary(){
   var allIn = sumTx(data.transactions,"income"), allOut = sumTx(data.transactions,"expense");
   document.getElementById("balanceNow").textContent =
-    (data.settings && data.settings.hideBalance) ? "Rp••••••" : fmtRp(data.initialBalance + allIn - allOut);
+    (data.settings && data.settings.hideBalance) ? currencyInfo().symbol + "••••••" : fmtRp(data.initialBalance + allIn - allOut);
   var list = txInMonth(viewYear, viewMonth);
   var inc = sumTx(list,"income"), exp = sumTx(list,"expense");
   document.getElementById("incomeMonth").textContent = fmtRp(inc);
@@ -945,13 +1145,13 @@ function renderDonut(){
   });
   var legend = rows.map(function(r){
     return '<div class="row"><span class="dot" style="background:'+esc(r.cat.color)+'"></span>'+
-      '<span class="name">'+esc(r.cat.icon)+" "+esc(r.cat.name)+'</span>'+
+      '<span class="name">'+esc(r.cat.icon)+" "+esc(catDisplayName(r.cat))+'</span>'+
       '<span class="pct">'+Math.round(r.amt/total*100)+'%</span>'+
       '<span class="amt">'+fmtRp(r.amt)+'</span></div>';
   }).join("");
   box.innerHTML = '<div class="donut-wrap"><svg width="130" height="130" viewBox="0 0 130 130">'+segs+
-    '<text x="65" y="61" text-anchor="middle" font-size="11" fill="#6b7a72">Total</text>'+
-    '<text x="65" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="#17211c">'+
+    '<text x="65" y="61" text-anchor="middle" font-size="11" style="fill:var(--muted)">Total</text>'+
+    '<text x="65" y="79" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--text)">'+
     esc(fmtRp(total))+'</text></svg><div class="legend">'+legend+'</div></div>';
 }
 /* Pilihan rentang perbandingan pemasukan vs pengeluaran. Semua rentang
@@ -989,7 +1189,7 @@ function barColsForRange(range){
     monday.setDate(today.getDate() - ((today.getDay()+6) % 7));
     for(i=0;i<7;i++){
       d = new Date(monday); d.setDate(monday.getDate()+i);
-      cols.push(col(DAY_SHORT_ID[i], d, d));
+      cols.push(col((DAY_SHORT_ALL[appLang()]||DAY_SHORT_ALL.id)[i], d, d));
     }
   }else if(range === "month"){
     var y = today.getFullYear(), m = today.getMonth();
@@ -1001,7 +1201,7 @@ function barColsForRange(range){
     }
   }else if(range === "year"){
     for(i=0;i<12;i++){
-      cols.push(col(MONTHS_SHORT[i],
+      cols.push(col(monthShort(i),
         new Date(today.getFullYear(), i, 1),
         new Date(today.getFullYear(), i+1, 0)));
     }
@@ -1009,7 +1209,7 @@ function barColsForRange(range){
     var n = range === "3months" ? 3 : 6;
     for(i=n-1;i>=0;i--){
       d = new Date(today.getFullYear(), today.getMonth()-i, 1);
-      cols.push(col(MONTHS_SHORT[d.getMonth()], d,
+      cols.push(col(monthShort(d.getMonth()), d,
         new Date(d.getFullYear(), d.getMonth()+1, 0)));
     }
   }
@@ -1066,7 +1266,7 @@ function budgetRowsHtml(onlySet){
     else sub = '<span>Sisa '+fmtRp(limit-used)+'</span><span>'+Math.round(pct)+'% terpakai</span>';
     return '<div class="budget-row" data-budget-cat="'+esc(c.id)+'" role="button" tabindex="0">'+
       '<div class="budget-top"><span class="icon" style="background:'+esc(c.color)+'22">'+esc(c.icon)+'</span>'+
-      '<span class="name">'+esc(c.name)+'</span>'+
+      '<span class="name">'+esc(catDisplayName(c))+'</span>'+
       '<span class="nums"><b>'+fmtRp(used)+'</b>'+(limit>0 ? ' / '+fmtRp(limit) : '')+'</span></div>'+
       '<div class="progress"><div class="'+cls+'" style="width:'+Math.min(pct,100)+'%"></div></div>'+
       '<div class="budget-sub">'+sub+'</div>'+
@@ -1096,14 +1296,14 @@ function renderBudgetSummary(){
   bindBudgetRows(box);
 }
 function renderBudgets(){
-  document.getElementById("budgetTitle").textContent = "Budget " + MONTHS_ID[viewMonth] + " " + viewYear;
+  document.getElementById("budgetTitle").textContent = trText("Budget") + " " + monthName(viewMonth) + " " + viewYear;
   var box = document.getElementById("budgetList");
   box.innerHTML = budgetRowsHtml(false);
   bindBudgetRows(box);
 }
 function renderFilterChips(){
   var chips = [{id:"all",label:"Semua"},{id:"income",label:"Pemasukan"},{id:"expense",label:"Pengeluaran"}]
-    .concat(data.categories.map(function(c){ return {id:c.id, label:c.icon+" "+c.name}; }));
+    .concat(data.categories.map(function(c){ return {id:c.id, label:c.icon+" "+catDisplayName(c)}; }));
   document.getElementById("filterChips").innerHTML = chips.map(function(ch){
     return '<button class="chip'+(filterType===ch.id?" active":"")+'" data-filter="'+esc(ch.id)+'">'+esc(ch.label)+'</button>';
   }).join("");
@@ -1123,8 +1323,10 @@ function renderTxList(){
   if(searchQuery){
     var q = searchQuery.toLowerCase();
     list = list.filter(function(t){
+      var sc = catById(t.categoryId);
       return (t.note||"").toLowerCase().indexOf(q)>=0 ||
-             catById(t.categoryId).name.toLowerCase().indexOf(q)>=0;
+             sc.name.toLowerCase().indexOf(q)>=0 ||
+             catDisplayName(sc).toLowerCase().indexOf(q)>=0;
     });
   }
   var box = document.getElementById("txList");
@@ -1136,7 +1338,7 @@ function renderTxList(){
     if(t.date!==lastDate){
       lastDate = t.date;
       var d = new Date(t.date+"T00:00:00");
-      html += '<div class="date-head">'+d.getDate()+" "+MONTHS_ID[d.getMonth()]+" "+d.getFullYear()+'</div>';
+      html += '<div class="date-head">'+d.getDate()+" "+monthName(d.getMonth())+" "+d.getFullYear()+'</div>';
     }
     html += txRowHtml(t);
   });
@@ -1156,7 +1358,7 @@ function renderCategories(){
     return cats.map(function(c){
       return '<button class="cat-row" data-cat="'+esc(c.id)+'">'+
         '<span class="icon" style="background:'+esc(c.color)+'22">'+esc(c.icon)+'</span>'+
-        '<span class="name">'+esc(c.name)+'</span><span class="edit">Ubah ›</span></button>';
+        '<span class="name">'+esc(catDisplayName(c))+'</span><span class="edit">Ubah ›</span></button>';
     }).join("");
   }
   document.getElementById("catExpenseList").innerHTML = listHtml("expense");
@@ -1189,9 +1391,9 @@ window.addEventListener("popstate", function(){ if(openSheetId) closeSheets(); }
 /* ---------- DIALOG KONFIRMASI ---------- */
 var confirmCallback = null;
 function showConfirm(title, message, okLabel, onOk){
-  document.getElementById("confirmTitle").textContent = title;
-  document.getElementById("confirmMessage").textContent = message;
-  document.getElementById("confirmOkBtn").textContent = okLabel || "Ya, hapus";
+  document.getElementById("confirmTitle").textContent = trText(title);
+  document.getElementById("confirmMessage").textContent = trText(message);
+  document.getElementById("confirmOkBtn").textContent = trText(okLabel || "Ya, hapus");
   confirmCallback = onOk;
   document.getElementById("confirmOverlay").classList.add("open");
 }
@@ -1216,7 +1418,7 @@ function renderTxCatGrid(){
   if(!cats.some(function(c){ return c.id===txCatId; })) txCatId = cats.length ? cats[0].id : null;
   document.getElementById("txCatGrid").innerHTML = cats.map(function(c){
     return '<button type="button" class="cat-opt'+(c.id===txCatId?" active":"")+'" data-txcat="'+esc(c.id)+'">'+
-      '<span class="ic">'+esc(c.icon)+'</span>'+esc(c.name)+'</button>';
+      '<span class="ic">'+esc(c.icon)+'</span>'+esc(catDisplayName(c))+'</button>';
   }).join("");
   var btns = document.querySelectorAll("[data-txcat]");
   for(var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
@@ -1231,7 +1433,7 @@ function openTxSheet(id, presetType){
   if(id) for(var i=0;i<data.transactions.length;i++) if(data.transactions[i].id===id) t = data.transactions[i];
   txType = t ? t.type : (presetType === "income" ? "income" : "expense");
   txCatId = t ? t.categoryId : null;
-  document.getElementById("txSheetTitle").textContent = t ? "Ubah transaksi" : "Catat transaksi";
+  document.getElementById("txSheetTitle").textContent = trText(t ? "Ubah transaksi" : "Catat transaksi");
   document.getElementById("txAmount").value = t ? t.amount : "";
   document.getElementById("txDate").value = t ? t.date : todayStr();
   document.getElementById("txNote").value = t ? (t.note||"") : "";
@@ -1285,7 +1487,7 @@ function openBudgetSheet(catId){
   var c = catById(catId);
   var budgets = data.budgets[curMonthKey()] || {};
   document.getElementById("budgetSheetTitle").textContent =
-    "Budget " + c.icon + " " + c.name + " · " + MONTHS_ID[viewMonth] + " " + viewYear;
+    trText("Budget") + " " + c.icon + " " + catDisplayName(c) + " · " + monthName(viewMonth) + " " + viewYear;
   document.getElementById("budgetAmount").value = budgets[catId] || "";
   openSheet("budgetSheet");
   setTimeout(function(){ document.getElementById("budgetAmount").focus(); }, 300);
@@ -1322,7 +1524,7 @@ function renderCatPickers(){
   }).join("");
   document.getElementById("catColorGrid").innerHTML = COLOR_CHOICES.map(function(col){
     return '<button type="button" class="color-opt'+(col===catColor?" active":"")+'" data-color="'+esc(col)+
-      '" style="background:'+esc(col)+'" aria-label="Warna '+esc(col)+'"></button>';
+      '" style="background:'+esc(col)+'" aria-label="'+esc(trText("Warna"))+' '+esc(col)+'"></button>';
   }).join("");
   var ib = document.querySelectorAll("[data-icon]");
   for(var i=0;i<ib.length;i++) ib[i].addEventListener("click", function(){
@@ -1341,8 +1543,8 @@ function openCatSheet(id){
   catType = c ? c.type : "expense";
   catIcon = c ? c.icon : "📦";
   catColor = c ? c.color : COLOR_CHOICES[0];
-  document.getElementById("catSheetTitle").textContent = c ? "Ubah kategori" : "Tambah kategori";
-  document.getElementById("catName").value = c ? c.name : "";
+  document.getElementById("catSheetTitle").textContent = trText(c ? "Ubah kategori" : "Tambah kategori");
+  document.getElementById("catName").value = c ? catDisplayName(c) : "";
   document.getElementById("catDeleteBtn").style.display = c ? "" : "none";
   renderCatPickers();
   openSheet("catSheet");
@@ -1356,7 +1558,18 @@ document.getElementById("catSaveBtn").addEventListener("click", function(){
   if(!name){ toast("Isi nama kategorinya dulu ya"); return; }
   if(catEditId){
     for(var i=0;i<data.categories.length;i++) if(data.categories[i].id===catEditId){
-      data.categories[i].name = name;
+      var existing = data.categories[i];
+      if(existing.defaultKey && DEFAULT_CATEGORIES[existing.defaultKey] &&
+         (name === catDisplayName(existing) ||
+          name === DEFAULT_CATEGORIES[existing.defaultKey].id)){
+        /* Simpan tanpa mengubah nama: nama kanonis + defaultKey tetap,
+           jadi terjemahan tidak menimpa nama tersimpan. */
+        existing.name = DEFAULT_CATEGORIES[existing.defaultKey].id;
+      }else{
+        /* Pengguna memang mengganti nama: menjadi nama kustom. */
+        existing.name = name;
+        delete existing.defaultKey;
+      }
       data.categories[i].type = catType;
       data.categories[i].icon = catIcon;
       data.categories[i].color = catColor;
@@ -1424,7 +1637,7 @@ function suggestedMonthly(g){
 function fmtDateId(dateStr){
   var d = new Date(dateStr+"T00:00:00");
   if(isNaN(d.getTime())) return dateStr;
-  return d.getDate()+" "+MONTHS_ID[d.getMonth()]+" "+d.getFullYear();
+  return d.getDate()+" "+monthName(d.getMonth())+" "+d.getFullYear();
 }
 function sortedGoals(){
   return (data.savingsGoals || []).slice().sort(function(a,b){
@@ -1527,7 +1740,7 @@ function renderGoalPickers(){
   }).join("");
   document.getElementById("goalColorGrid").innerHTML = COLOR_CHOICES.map(function(col){
     return '<button type="button" class="color-opt'+(col===goalColor?" active":"")+'" data-goal-color="'+esc(col)+
-      '" style="background:'+esc(col)+'" aria-label="Warna '+esc(col)+'"></button>';
+      '" style="background:'+esc(col)+'" aria-label="'+esc(trText("Warna"))+' '+esc(col)+'"></button>';
   }).join("");
   var ib = document.querySelectorAll("[data-goal-icon]");
   for(var i=0;i<ib.length;i++) ib[i].addEventListener("click", function(){
@@ -1543,7 +1756,7 @@ function openGoalSheet(id){
   var g = id ? goalById(id) : null;
   goalIcon = g ? g.icon : "🎯";
   goalColor = g ? g.color : COLOR_CHOICES[0];
-  document.getElementById("goalSheetTitle").textContent = g ? "Ubah target tabungan" : "Tambah target tabungan";
+  document.getElementById("goalSheetTitle").textContent = trText(g ? "Ubah target tabungan" : "Tambah target tabungan");
   document.getElementById("goalName").value = g ? g.name : "";
   document.getElementById("goalTarget").value = g ? g.target : "";
   document.getElementById("goalInitial").value = "";
@@ -1604,7 +1817,7 @@ function openContribSheet(goalId, type){
   contribGoalId = goalId; contribType = type;
   var g = goalById(goalId);
   document.getElementById("contribSheetTitle").textContent =
-    (type==="withdraw" ? "Tarik tabungan" : "Setor tabungan") + (g ? " · " + g.name : "");
+    trText(type==="withdraw" ? "Tarik tabungan" : "Setor tabungan") + (g ? " · " + g.name : "");
   document.getElementById("contribAmount").value = "";
   document.getElementById("contribDate").value = todayStr();
   document.getElementById("contribNote").value = "";
@@ -1665,7 +1878,7 @@ function openHistorySheet(goalId){
   historyGoalId = goalId;
   var g = goalById(goalId);
   document.getElementById("historySheetTitle").textContent =
-    "Riwayat tabungan" + (g ? " · " + g.name : "");
+    trText("Riwayat tabungan") + (g ? " · " + g.name : "");
   renderHistory();
   openSheet("historySheet");
 }
@@ -1714,11 +1927,11 @@ function shareText(filename, content, mime){
 }
 document.getElementById("exportCsvBtn").addEventListener("click", function(){
   if(!data.transactions.length){ toast("Belum ada transaksi untuk diekspor"); return; }
-  var rows = [["Tanggal","Jenis","Kategori","Jumlah","Catatan"]];
+  var rows = [["Tanggal","Jenis","Kategori","Jumlah (" + currencyCode() + ")","Catatan"]];
   data.transactions.slice().sort(function(a,b){ return (a.date||"").localeCompare(b.date||""); })
     .forEach(function(t){
       rows.push([t.date, t.type==="income"?"Pemasukan":"Pengeluaran",
-        catById(t.categoryId).name, t.amount, t.note||""]);
+        catDisplayName(catById(t.categoryId)), t.amount, t.note||""]);
     });
   var csv = rows.map(function(r){
     return r.map(function(cell){
@@ -1733,18 +1946,39 @@ document.getElementById("exportJsonBtn").addEventListener("click", function(){
 
 
 /* ---------- PENGATURAN ---------- */
-var APP_VERSION = "1.4.0";
+var APP_VERSION = "1.5.0";
+function applyCurrencyLabels(){
+  var sym = currencyInfo().symbol;
+  var labels = document.querySelectorAll("[data-currency-label]");
+  for(var i=0;i<labels.length;i++){
+    var base = labels[i].getAttribute("data-currency-label");
+    var shown = base;
+    try{
+      if(typeof translateText === "function" &&
+         data.settings && data.settings.language !== "id")
+        shown = translateText(base);
+    }catch(e){}
+    labels[i].textContent = shown + " (" + sym + ")";
+  }
+}
 function applySettings(){
   var st = data.settings || {};
-  var dark = st.theme === "dark" ||
-    (st.theme === "system" && window.matchMedia &&
-     window.matchMedia("(prefers-color-scheme: dark)").matches);
-  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  st.theme = normalizeTheme(st.theme);
+  st.currency = normalizeCurrency(st.currency);
+  var resolved = resolvedThemeId();
+  document.documentElement.setAttribute("data-theme", st.theme);
+  document.documentElement.setAttribute("data-theme-resolved", resolved);
+  document.documentElement.style.colorScheme =
+    THEME_COLORS[resolved].dark ? "dark" : "light";
   document.body.style.zoom = st.textSize === "small" ? "0.92" :
                              st.textSize === "large" ? "1.12" : "1";
   var tb = document.querySelectorAll("[data-theme-opt]");
   for(var i=0;i<tb.length;i++)
     tb[i].classList.toggle("active", tb[i].getAttribute("data-theme-opt") === st.theme);
+  var cb = document.querySelectorAll("[data-currency-opt]");
+  for(var ci=0;ci<cb.length;ci++)
+    cb[ci].classList.toggle("active", cb[ci].getAttribute("data-currency-opt") === st.currency);
+  applyCurrencyLabels();
   var sb = document.querySelectorAll("[data-textsize-opt]");
   for(var j=0;j<sb.length;j++)
     sb[j].classList.toggle("active", sb[j].getAttribute("data-textsize-opt") === st.textSize);
@@ -1769,6 +2003,13 @@ for(var ti=0;ti<themeBtns.length;ti++) themeBtns[ti].addEventListener("click", f
   updateSetting("theme", this.getAttribute("data-theme-opt"));
   toast("Tema diganti 🎨");
 });
+var currencyBtns = document.querySelectorAll("[data-currency-opt]");
+for(var cui=0;cui<currencyBtns.length;cui++)
+  currencyBtns[cui].addEventListener("click", function(){
+    if(data.settings.currency === this.getAttribute("data-currency-opt")) return;
+    updateSetting("currency", this.getAttribute("data-currency-opt"));
+    toast("Mata uang diganti 💱");
+  });
 var sizeBtns = document.querySelectorAll("[data-textsize-opt]");
 for(var si=0;si<sizeBtns.length;si++) sizeBtns[si].addEventListener("click", function(){
   updateSetting("textSize", this.getAttribute("data-textsize-opt"));
@@ -1928,7 +2169,12 @@ document.getElementById("importFileInput").addEventListener("change", function()
         if(typeof data.initialBalance !== "number") data.initialBalance = 0;
         if(!data.budgets) data.budgets = {};
         if(!Array.isArray(data.savingsGoals)) data.savingsGoals = [];
-        if(!data.settings) data.settings = {theme:"system", textSize:"normal", hideBalance:false, compactAmount:false, language:"id", notifPermissionAsked:false, compareRange:"6months", notifications:{master:true, update:true, budget:true, savings:true}};
+        normalizeCategories(data.categories);
+        if(!data.settings || typeof data.settings !== "object") data.settings = {};
+        var defImp = {theme:"system", currency:"IDR", textSize:"normal", hideBalance:false, compactAmount:false, language:"id", notifPermissionAsked:false, compareRange:"6months", notifications:{master:true, update:true, budget:true, savings:true}};
+        for(var ik in defImp) if(data.settings[ik] === undefined) data.settings[ik] = defImp[ik];
+        data.settings.theme = normalizeTheme(data.settings.theme);
+        data.settings.currency = normalizeCurrency(data.settings.currency);
         ensureNotificationSettings(data.settings);
         saveData(); applySettings(); renderFilterChips(); render();
         toast("Backup berhasil dipulihkan ✓");
@@ -2080,6 +2326,37 @@ window.onUpdateInstallStarted = function(){
   setUpdateProgress(100);
   setUpdateButtons(false, false, false);
 };
+var PRIVACY_TEXTS = {"id": {"title": "Kebijakan Privasi", "updated": "Terakhir diperbarui: 16 Desember 2026", "sections": [["Data yang tersimpan", "DompetQ menyimpan data keuanganmu — transaksi, budget, kategori, target tabungan, dan pengaturan seperti tema, mata uang, dan bahasa — secara lokal di perangkat ini. Data itu tidak dikirim ke server DompetQ."], ["Tanpa akun, iklan, dan pelacakan", "DompetQ tidak memerlukan akun dan tidak mempunyai server sendiri. Aplikasi ini tidak menampilkan iklan dan tidak memakai analitik atau pelacakan pihak ketiga."], ["Internet dan pembaruan", "Internet hanya dipakai untuk memeriksa dan mengunduh pembaruan aplikasi dari GitHub, saat kamu memakai fitur cek pembaruan dan pada pemeriksaan berkala notifikasi pembaruan sekitar setiap 12 jam. Pemeriksaan itu tidak mengirim data keuanganmu."], ["Notifikasi", "Notifikasi pembaruan, peringatan budget, dan pengingat target tabungan dibuat secara lokal di perangkat ini. Izin notifikasi hanya dipakai untuk menampilkan notifikasi tersebut, dan kamu bisa mengubah saklarnya kapan saja di Pengaturan."], ["Backup dan ekspor", "File backup JSON dan ekspor CSV hanya dibuat dan dibagikan atas tindakanmu, ke aplikasi atau tujuan yang kamu pilih. File yang sudah kamu bagikan berada dalam kendalimu."], ["Menghapus data", "Kamu bisa menghapus data lewat reset di dalam aplikasi, menghapus data aplikasi dari pengaturan Android, atau mencopot pemasangan aplikasi. Menghapus aplikasi tidak otomatis menghapus file backup yang sudah kamu simpan atau bagikan di tempat lain."], ["Kontak", "Pertanyaan tentang kebijakan ini bisa disampaikan lewat repo DompetQ di https://github.com/armpxz/DompetQ."]]}, "en": {"title": "Privacy Policy", "updated": "Last updated: December 16, 2026", "sections": [["Data stored", "DompetQ stores your financial data — transactions, budgets, categories, savings goals, and settings such as theme, currency, and language — locally on this device. That data is not sent to any DompetQ server."], ["No accounts, ads, or tracking", "DompetQ requires no account and has no server of its own. The app shows no ads and uses no analytics or third-party tracking."], ["Internet and updates", "The internet is used only to check for and download app updates from GitHub, when you use the update check and during the periodic update-notification check about every 12 hours. Those checks do not send your financial data."], ["Notifications", "Update notifications, budget warnings, and savings-goal reminders are created locally on this device. The notification permission is used only to show those notifications, and you can change the switches anytime in Settings."], ["Backup and export", "JSON backup and CSV export files are created and shared only by your action, to the app or destination you choose. Files you have shared remain under your control."], ["Deleting your data", "You can delete your data by resetting it in the app, clearing the app data in Android settings, or uninstalling the app. Uninstalling does not automatically delete backup files you saved or shared elsewhere."], ["Contact", "Questions about this policy can be raised through the DompetQ repository at https://github.com/armpxz/DompetQ."]]}, "ms": {"title": "Dasar Privasi", "updated": "Kemas kini terakhir: 16 Disember 2026", "sections": [["Data yang disimpan", "DompetQ menyimpan data kewangan anda — transaksi, belanjawan, kategori, matlamat simpanan, dan tetapan seperti tema, mata wang, dan bahasa — secara setempat pada peranti ini. Data itu tidak dihantar ke mana-mana pelayan DompetQ."], ["Tanpa akaun, iklan, dan penjejakan", "DompetQ tidak memerlukan akaun dan tidak mempunyai pelayan sendiri. Aplikasi ini tidak memaparkan iklan dan tidak menggunakan analitik atau penjejakan pihak ketiga."], ["Internet dan kemas kini", "Internet hanya digunakan untuk menyemak dan memuat turun kemas kini aplikasi daripada GitHub, semasa anda menggunakan semakan kemas kini dan pada semakan berkala notifikasi kemas kini kira-kira setiap 12 jam. Semakan itu tidak menghantar data kewangan anda."], ["Notifikasi", "Notifikasi kemas kini, amaran belanjawan, dan peringatan matlamat simpanan dibuat secara setempat pada peranti ini. Kebenaran notifikasi hanya digunakan untuk memaparkan notifikasi tersebut, dan anda boleh menukar suisnya bila-bila masa dalam Tetapan."], ["Sandaran dan eksport", "Fail sandaran JSON dan eksport CSV hanya dibuat dan dikongsi atas tindakan anda, ke aplikasi atau destinasi pilihan anda. Fail yang telah anda kongsi kekal dalam kawalan anda."], ["Memadam data", "Anda boleh memadam data melalui set semula dalam aplikasi, memadam data aplikasi daripada tetapan Android, atau menyahpasang aplikasi. Menyahpasang aplikasi tidak secara automatik memadam fail sandaran yang telah anda simpan atau kongsi di tempat lain."], ["Hubungi kami", "Soalan tentang dasar ini boleh dikemukakan melalui repo DompetQ di https://github.com/armpxz/DompetQ."]]}, "es": {"title": "Política de privacidad", "updated": "Última actualización: 16 de diciembre de 2026", "sections": [["Datos almacenados", "DompetQ guarda tus datos financieros —transacciones, presupuestos, categorías, metas de ahorro y ajustes como el tema, la moneda y el idioma— localmente en este dispositivo. Esos datos no se envían a ningún servidor de DompetQ."], ["Sin cuentas, anuncios ni rastreo", "DompetQ no requiere cuenta y no tiene servidor propio. La app no muestra anuncios y no usa analítica ni rastreo de terceros."], ["Internet y actualizaciones", "Internet se usa solo para buscar y descargar actualizaciones de la app desde GitHub, cuando usas la comprobación de actualizaciones y en la comprobación periódica de notificaciones de actualización, aproximadamente cada 12 horas. Esas comprobaciones no envían tus datos financieros."], ["Notificaciones", "Las notificaciones de actualización, los avisos de presupuesto y los recordatorios de metas de ahorro se crean localmente en este dispositivo. El permiso de notificaciones se usa solo para mostrar esas notificaciones, y puedes cambiar los interruptores cuando quieras en Ajustes."], ["Copia y exportación", "Los archivos de copia JSON y exportación CSV se crean y comparten solo por tu acción, a la app o destino que elijas. Los archivos que hayas compartido permanecen bajo tu control."], ["Eliminar tus datos", "Puedes eliminar tus datos restableciéndolos en la app, borrando los datos de la app en los ajustes de Android o desinstalando la app. Desinstalar no elimina automáticamente los archivos de copia que guardaste o compartiste en otro lugar."], ["Contacto", "Las preguntas sobre esta política pueden plantearse en el repositorio de DompetQ: https://github.com/armpxz/DompetQ."]]}, "zh": {"title": "隐私政策", "updated": "最后更新：2026年12月16日", "sections": [["存储的数据", "DompetQ 将你的财务数据——交易、预算、分类、储蓄目标，以及主题、货币和语言等设置——保存在本机。这些数据不会发送到任何 DompetQ 服务器。"], ["无账户、无广告、无追踪", "DompetQ 不需要账户，也没有自己的服务器。本应用不显示广告，也不使用分析或第三方追踪。"], ["互联网与更新", "互联网仅用于从 GitHub 检查和下载应用更新，包括你使用检查更新功能时，以及大约每 12 小时一次的更新通知定期检查。这些检查不会发送你的财务数据。"], ["通知", "更新通知、预算警告和储蓄目标提醒均在本机生成。通知权限仅用于显示这些通知，你可以随时在设置中更改开关。"], ["备份与导出", "JSON 备份和 CSV 导出文件仅在你操作时创建并分享到你选择的应用或目的地。你已分享的文件仍由你控制。"], ["删除数据", "你可以通过应用内重置、在 Android 设置中清除应用数据，或卸载应用来删除数据。卸载不会自动删除你保存在其他位置或已分享的备份文件。"], ["联系方式", "有关本政策的问题可以通过 DompetQ 仓库提出：https://github.com/armpxz/DompetQ。"]]}, "ja": {"title": "プライバシーポリシー", "updated": "最終更新：2026年12月16日", "sections": [["保存されるデータ", "DompetQ は、取引、予算、カテゴリ、貯金目標、テーマ・通貨・言語などの設定を含む家計データをこの端末内に保存します。そのデータが DompetQ のサーバーへ送信されることはありません。"], ["アカウント・広告・追跡なし", "DompetQ にはアカウントが不要で、独自のサーバーもありません。広告は表示されず、分析や第三者による追跡も使用しません。"], ["インターネットとアップデート", "インターネットは、アップデート確認機能を使うときと、約12時間ごとのアップデート通知の定期確認のときに、GitHub からアプリの更新を確認・ダウンロードするためだけに使用されます。これらの確認で家計データが送信されることはありません。"], ["通知", "アップデート通知、予算の警告、貯金目標のリマインダーはこの端末内で作成されます。通知権限はそれらの通知を表示するためだけに使用され、スイッチはいつでも設定で変更できます。"], ["バックアップと書き出し", "JSON バックアップと CSV 書き出しファイルは、あなたの操作によってのみ作成され、選んだアプリや送信先へ共有されます。共有済みのファイルはあなたの管理下にあります。"], ["データの削除", "アプリ内のリセット、Android 設定でのアプリデータ消去、またはアプリのアンインストールでデータを削除できます。アンインストールしても、別の場所に保存・共有したバックアップファイルは自動的には削除されません。"], ["お問い合わせ", "このポリシーに関する質問は、DompetQ リポジトリ https://github.com/armpxz/DompetQ からお寄せください。"]]}};
+function renderPrivacy(){
+  var lang = appLang();
+  var t = PRIVACY_TEXTS[lang] || PRIVACY_TEXTS.id;
+  document.getElementById("privacyTitle").textContent = t.title;
+  var html = '<p class="p-updated">' + esc(t.updated) + '</p>';
+  t.sections.forEach(function(sec){
+    var body = esc(sec[1]).replace("https://github.com/armpxz/DompetQ",
+      '<a href="https://github.com/armpxz/DompetQ" class="privacy-repo-link" target="_blank" rel="noopener noreferrer">https://github.com/armpxz/DompetQ</a>');
+    html += '<h3>' + esc(sec[0]) + '</h3><p>' + body + '</p>';
+  });
+  document.getElementById("privacyBody").innerHTML = html;
+  var link = document.querySelector(".privacy-repo-link");
+  if(link) link.addEventListener("click", function(ev){
+    if(window.AndroidBridge && typeof AndroidBridge.openUrl === "function"){
+      ev.preventDefault();
+      AndroidBridge.openUrl("https://github.com/armpxz/DompetQ");
+    }
+  });
+}
+document.getElementById("privacyBtn").addEventListener("click", function(){
+  renderPrivacy();
+  openSheet("privacySheet");
+});
+document.getElementById("privacyCloseBtn").addEventListener("click", function(){ closeSheets(); });
+document.getElementById("creditGithubLink").addEventListener("click", function(ev){
+  if(window.AndroidBridge && typeof AndroidBridge.openUrl === "function"){
+    ev.preventDefault();
+    AndroidBridge.openUrl("https://github.com/armpxz/DompetQ");
+  }
+});
 document.getElementById("checkUpdateBtn").addEventListener("click", checkForUpdate);
 document.getElementById("updateRetryBtn").addEventListener("click", checkForUpdate);
 document.getElementById("updateOpenReleaseBtn").addEventListener("click", function(){
@@ -2208,12 +2485,12 @@ var I18N_MS = {"Ringkasan": "Ringkasan", "Transaksi": "Transaksi", "Budget": "Be
 var I18N_ES = {"Ringkasan": "Resumen", "Transaksi": "Transacciones", "Budget": "Presupuesto", "Kategori": "Categorías", "Pengaturan": "Ajustes", "Saldo saat ini": "Saldo actual", "Pemasukan bulan ini": "Ingresos de este mes", "Pengeluaran bulan ini": "Gastos de este mes", "Pengeluaran per kategori": "Gastos por categoría", "Pemasukan vs pengeluaran · 6 bulan": "Ingresos vs gastos · 6 meses", "Transaksi terbaru": "Transacciones recientes", "Budget bulan ini": "Presupuesto de este mes", "Catat transaksi": "Añadir transacción", "Ubah transaksi": "Editar transacción", "Jumlah (Rp)": "Cantidad (Rp)", "Tanggal": "Fecha", "Catatan (opsional)": "Nota (opcional)", "Simpan": "Guardar", "Hapus": "Eliminar", "Pemasukan": "Ingresos", "Pengeluaran": "Gastos", "Semua": "Todo", "Ubah ›": "Editar ›", "Cari catatan atau kategori…": "Buscar notas o categorías…", "Mis. makan siang, gaji bulan ini": "Ej. almuerzo, salario de este mes", "Mis. Kopi, Freelance": "Ej. Café, Freelance", "Budget bulanan": "Presupuesto mensual", "Salin budget bulan lalu": "Copiar el presupuesto del mes pasado", "Atur budget": "Definir presupuesto", "Edit kategori": "Editar categoría", "Simpan budget": "Guardar presupuesto", "Hapus budget": "Eliminar presupuesto", "Batas budget bulan ini (Rp)": "Límite de presupuesto de este mes (Rp)", "Ketuk kategori atau tombol Atur budget untuk menetapkan batas bulan ini. Tombol Edit kategori untuk mengganti nama, ikon, atau warna kategori budget. Bar berubah kuning saat terpakai 80% dan merah saat melewati batas.": "Toca una categoría o el botón Definir presupuesto para fijar el límite de este mes. Usa Editar categoría para cambiar el nombre, el icono o el color. La barra se vuelve amarilla al 80% usado y roja al superar el límite.", "Kategori pengeluaran": "Categorías de gastos", "Kategori pemasukan": "Categorías de ingresos", "+ Tambah kategori": "+ Añadir categoría", "Tambah kategori": "Añadir categoría", "Ubah kategori": "Editar categoría", "Nama kategori": "Nombre de la categoría", "Jenis": "Tipo", "Ikon": "Icono", "Warna": "Color", "Simpan kategori": "Guardar categoría", "Tampilan": "Apariencia", "Tema": "Tema", "☀️ Terang": "☀️ Claro", "🌙 Gelap": "🌙 Oscuro", "📱 Sistem": "📱 Sistema", "Pilih tampilan terang, gelap, atau mengikuti sistem HP.": "Elige un aspecto claro u oscuro, o sigue el sistema del teléfono.", "Ukuran teks": "Tamaño del texto", "Kecil": "Pequeño", "Sedang": "Mediano", "Besar": "Grande", "Sesuaikan besar huruf di seluruh aplikasi.": "Ajusta el tamaño del texto en toda la app.", "Sembunyikan saldo": "Ocultar saldo", "Saldo utama ditampilkan sebagai ••••••, aman saat dilihat orang lain.": "Tu saldo principal se muestra como ••••••, seguro si otros ven tu pantalla.", "Angka ringkas": "Cantidades compactas", "Tampilkan Rp1,5 jt dan Rp250 rb, bukan angka penuh.": "Muestra Rp1,5 jt y Rp250 rb en lugar de cifras completas.", "Bahasa": "Idioma", "Pilih bahasa aplikasi.": "Elige el idioma de la app.", "Keuangan": "Finanzas", "Saldo awal (Rp)": "Saldo inicial (Rp)", "Simpan saldo awal": "Guardar saldo inicial", "Data": "Datos", "Ekspor CSV": "Exportar CSV", "Unduh semua transaksi untuk dibuka di spreadsheet.": "Descarga todas las transacciones para abrirlas en una hoja de cálculo.", "Backup JSON": "Copia JSON", "Simpan cadangan seluruh data aplikasi.": "Guarda una copia de todos los datos de la app.", "Pulihkan backup": "Restaurar copia", "Impor file backup JSON, data saat ini akan diganti.": "Importa un archivo de copia JSON; los datos actuales se reemplazarán.", "Reset semua data": "Restablecer todos los datos", "Hapus transaksi, budget, dan kategori. Kembali seperti baru.": "Elimina transacciones, presupuestos y categorías. Empieza de nuevo.", "Data tersimpan di HP ini saja dan tidak terkirim ke mana pun.": "Los datos se guardan solo en este teléfono y nunca se envían a ningún sitio.", "Tentang": "Acerca de", "Cek pembaruan": "Buscar actualizaciones", "Cek dan install versi terbaru langsung di aplikasi.": "Mira la última versión en GitHub Releases.", "Privasi": "Privacidad", "Data keuangan tetap lokal. Internet hanya dipakai saat cek dan unduh pembaruan dari GitHub.": "La app funciona sin conexión. Sin cuenta, sin servidor, tus datos financieros se quedan en este teléfono.", "Dibuat oleh": "Hecho por", "Versi aplikasi": "Versión de la app", "Batal": "Cancelar", "Ya, hapus": "Sí, eliminar", "Ya, pulihkan": "Sí, restaurar", "Ya, reset": "Sí, restablecer", "Yakin mau menghapus?": "¿Seguro que quieres eliminar?", "Hapus transaksi ini?": "¿Eliminar esta transacción?", "Transaksi yang sudah dihapus tidak bisa dikembalikan. Saldo dan budget akan langsung menyesuaikan.": "Una transacción eliminada no se puede recuperar. Tu saldo y presupuesto se actualizarán al instante.", "Hapus kategori ini?": "¿Eliminar esta categoría?", "Kategori ini akan dihapus dari daftar. Kamu bisa menambahkannya lagi kapan saja.": "Esta categoría se quitará de la lista. Puedes añadirla de nuevo cuando quieras.", "Kategori ini masih dipakai transaksi. Tenang, transaksinya tidak hilang — akan dipindah ke kategori Lainnya, dan budget kategori ini ikut terhapus.": "Esta categoría aún se usa en transacciones. No te preocupes, no se perderán: pasarán a la categoría Otros y el presupuesto de esta categoría se eliminará.", "Pulihkan backup ini?": "¿Restaurar esta copia?", "Data saat ini akan diganti dengan isi file backup. Pastikan file-nya benar ya.": "Los datos actuales se reemplazarán con el archivo de copia. Asegúrate de que sea el correcto.", "Reset semua data?": "¿Restablecer todos los datos?", "Semua transaksi, budget, dan kategori akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "Todas las transacciones, presupuestos y categorías se eliminarán para siempre. Mejor haz una copia antes.", "Belum ada transaksi.": "Aún no hay transacciones.", "Ketuk tombol + untuk mencatat yang pertama.": "Toca el botón + para registrar la primera.", "Belum ada pengeluaran bulan ini.": "Aún no hay gastos este mes.", "Belum ada budget ditetapkan bulan ini.": "Aún no hay presupuesto para este mes.", "Buka tab Budget untuk mengaturnya.": "Abre la pestaña Presupuesto para configurarlo.", "Tidak ada transaksi bulan ini yang cocok.": "No hay transacciones coincidentes este mes.", "Belum ada kategori.": "Aún no hay categorías.", "Belum ada budget · ketuk untuk mengatur": "Sin presupuesto · toca para definir", "Isi jumlahnya dulu ya": "Primero introduce una cantidad", "Pilih kategori dulu ya": "Primero elige una categoría", "Transaksi diperbarui": "Transacción actualizada", "Pemasukan tercatat ✓": "Ingreso registrado ✓", "Pengeluaran tercatat ✓": "Gasto registrado ✓", "Transaksi terhapus 🗑️": "Transacción eliminada 🗑️", "Isi batas budgetnya dulu ya": "Primero introduce un límite de presupuesto", "Budget tersimpan ✓": "Presupuesto guardado ✓", "Budget dihapus": "Presupuesto eliminado", "Bulan lalu belum ada budget untuk disalin": "No hay presupuesto del mes pasado para copiar", "Budget bulan lalu tersalin ✓": "Presupuesto del mes pasado copiado ✓", "Isi nama kategorinya dulu ya": "Primero introduce un nombre de categoría", "Kategori diperbarui": "Categoría actualizada", "Kategori ditambahkan ✓": "Categoría añadida ✓", "Tidak bisa dihapus, ini satu-satunya kategori": "No se puede eliminar la única categoría", "Kategori terhapus 🗑️": "Categoría eliminada 🗑️", "Saldo awal tersimpan ✓": "Saldo inicial guardado ✓", "Belum ada transaksi untuk diekspor": "Aún no hay transacciones para exportar", "Tema diganti 🎨": "Tema cambiado 🎨", "Saldo disembunyikan 🙈": "Saldo oculto 🙈", "Saldo ditampilkan lagi": "Saldo visible de nuevo", "File backup tidak valid": "Archivo de copia no válido", "Backup berhasil dipulihkan ✓": "Copia restaurada correctamente ✓", "Data sudah direset 🧹": "Datos restablecidos 🧹", "Bahasa diganti 🌐": "Idioma cambiado 🌐", "Makanan": "Comida", "Transportasi": "Transporte", "Belanja": "Compras", "Tagihan": "Facturas", "Kesehatan": "Salud", "Hiburan": "Entretenimiento", "Pendidikan": "Educación", "Lainnya": "Otros", "Gaji": "Salario", "Usaha": "Negocio", "Januari": "Enero", "Februari": "Febrero", "Maret": "Marzo", "April": "Abril", "Mei": "Mayo", "Juni": "Junio", "Juli": "Julio", "Agustus": "Agosto", "September": "Septiembre", "Oktober": "Octubre", "November": "Noviembre", "Desember": "Diciembre", "Agu": "Ago", "Okt": "Oct", "Des": "Dic"};
 var I18N_ZH = {"Ringkasan": "概览", "Transaksi": "交易", "Budget": "预算", "Kategori": "分类", "Pengaturan": "设置", "Saldo saat ini": "当前余额", "Pemasukan bulan ini": "本月收入", "Pengeluaran bulan ini": "本月支出", "Pengeluaran per kategori": "按分类支出", "Pemasukan vs pengeluaran · 6 bulan": "收入与支出 · 6个月", "Transaksi terbaru": "最近交易", "Budget bulan ini": "本月预算", "Catat transaksi": "添加交易", "Ubah transaksi": "编辑交易", "Jumlah (Rp)": "金额 (Rp)", "Tanggal": "日期", "Catatan (opsional)": "备注（可选）", "Simpan": "保存", "Hapus": "删除", "Pemasukan": "收入", "Pengeluaran": "支出", "Semua": "全部", "Ubah ›": "编辑 ›", "Cari catatan atau kategori…": "搜索备注或分类…", "Mis. makan siang, gaji bulan ini": "例如：午餐、本月工资", "Mis. Kopi, Freelance": "例如：咖啡、自由职业", "Budget bulanan": "月度预算", "Salin budget bulan lalu": "复制上月预算", "Atur budget": "设置预算", "Edit kategori": "编辑分类", "Simpan budget": "保存预算", "Hapus budget": "删除预算", "Batas budget bulan ini (Rp)": "本月预算上限 (Rp)", "Ketuk kategori atau tombol Atur budget untuk menetapkan batas bulan ini. Tombol Edit kategori untuk mengganti nama, ikon, atau warna kategori budget. Bar berubah kuning saat terpakai 80% dan merah saat melewati batas.": "点按分类或“设置预算”按钮来设定本月上限。使用“编辑分类”可更改预算分类的名称、图标或颜色。用量达到80%时进度条变黄，超支时变红。", "Kategori pengeluaran": "支出分类", "Kategori pemasukan": "收入分类", "+ Tambah kategori": "+ 添加分类", "Tambah kategori": "添加分类", "Ubah kategori": "编辑分类", "Nama kategori": "分类名称", "Jenis": "类型", "Ikon": "图标", "Warna": "颜色", "Simpan kategori": "保存分类", "Tampilan": "显示", "Tema": "主题", "☀️ Terang": "☀️ 浅色", "🌙 Gelap": "🌙 深色", "📱 Sistem": "📱 跟随系统", "Pilih tampilan terang, gelap, atau mengikuti sistem HP.": "选择浅色或深色外观，或跟随手机系统。", "Ukuran teks": "文字大小", "Kecil": "小", "Sedang": "中", "Besar": "大", "Sesuaikan besar huruf di seluruh aplikasi.": "调整整个应用的文字大小。", "Sembunyikan saldo": "隐藏余额", "Saldo utama ditampilkan sebagai ••••••, aman saat dilihat orang lain.": "主余额显示为 ••••••，他人看到屏幕时更安全。", "Angka ringkas": "紧凑金额", "Tampilkan Rp1,5 jt dan Rp250 rb, bukan angka penuh.": "显示 Rp1,5 jt 和 Rp250 rb，而不是完整数字。", "Bahasa": "语言", "Pilih bahasa aplikasi.": "选择应用语言。", "Keuangan": "财务", "Saldo awal (Rp)": "期初余额 (Rp)", "Simpan saldo awal": "保存期初余额", "Data": "数据", "Ekspor CSV": "导出 CSV", "Unduh semua transaksi untuk dibuka di spreadsheet.": "下载全部交易，在电子表格中打开。", "Backup JSON": "JSON 备份", "Simpan cadangan seluruh data aplikasi.": "保存应用全部数据的备份。", "Pulihkan backup": "恢复备份", "Impor file backup JSON, data saat ini akan diganti.": "导入 JSON 备份文件，当前数据将被替换。", "Reset semua data": "重置全部数据", "Hapus transaksi, budget, dan kategori. Kembali seperti baru.": "删除交易、预算和分类，重新开始。", "Data tersimpan di HP ini saja dan tidak terkirim ke mana pun.": "数据仅保存在这台手机上，绝不会发送到任何地方。", "Tentang": "关于", "Cek pembaruan": "检查更新", "Cek dan install versi terbaru langsung di aplikasi.": "在 GitHub Release 查看最新版本。", "Privasi": "隐私", "Data keuangan tetap lokal. Internet hanya dipakai saat cek dan unduh pembaruan dari GitHub.": "应用可离线使用。无账户、无服务器，你的财务数据只留在这台手机上。", "Dibuat oleh": "作者", "Versi aplikasi": "应用版本", "Batal": "取消", "Ya, hapus": "是，删除", "Ya, pulihkan": "是，恢复", "Ya, reset": "是，重置", "Yakin mau menghapus?": "确定要删除吗？", "Hapus transaksi ini?": "删除这笔交易？", "Transaksi yang sudah dihapus tidak bisa dikembalikan. Saldo dan budget akan langsung menyesuaikan.": "已删除的交易无法恢复。余额和预算会立即更新。", "Hapus kategori ini?": "删除这个分类？", "Kategori ini akan dihapus dari daftar. Kamu bisa menambahkannya lagi kapan saja.": "该分类将从列表中移除，你可以随时重新添加。", "Kategori ini masih dipakai transaksi. Tenang, transaksinya tidak hilang — akan dipindah ke kategori Lainnya, dan budget kategori ini ikut terhapus.": "该分类仍被交易使用。别担心，交易不会丢失，会移到“其他”分类，该分类的预算也会被删除。", "Pulihkan backup ini?": "恢复此备份？", "Data saat ini akan diganti dengan isi file backup. Pastikan file-nya benar ya.": "当前数据将被备份文件替换，请确认文件正确。", "Reset semua data?": "重置全部数据？", "Semua transaksi, budget, dan kategori akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "全部交易、预算和分类将被永久删除，建议先备份。", "Belum ada transaksi.": "暂无交易。", "Ketuk tombol + untuk mencatat yang pertama.": "点按 + 按钮记录第一笔。", "Belum ada pengeluaran bulan ini.": "本月暂无支出。", "Belum ada budget ditetapkan bulan ini.": "本月尚未设置预算。", "Buka tab Budget untuk mengaturnya.": "打开预算标签页进行设置。", "Tidak ada transaksi bulan ini yang cocok.": "本月没有符合的交易。", "Belum ada kategori.": "暂无分类。", "Belum ada budget · ketuk untuk mengatur": "暂无预算 · 点按设置", "Isi jumlahnya dulu ya": "请先填写金额", "Pilih kategori dulu ya": "请先选择分类", "Transaksi diperbarui": "交易已更新", "Pemasukan tercatat ✓": "收入已记录 ✓", "Pengeluaran tercatat ✓": "支出已记录 ✓", "Transaksi terhapus 🗑️": "交易已删除 🗑️", "Isi batas budgetnya dulu ya": "请先填写预算上限", "Budget tersimpan ✓": "预算已保存 ✓", "Budget dihapus": "预算已删除", "Bulan lalu belum ada budget untuk disalin": "上月没有可复制的预算", "Budget bulan lalu tersalin ✓": "已复制上月预算 ✓", "Isi nama kategorinya dulu ya": "请先填写分类名称", "Kategori diperbarui": "分类已更新", "Kategori ditambahkan ✓": "分类已添加 ✓", "Tidak bisa dihapus, ini satu-satunya kategori": "无法删除唯一的分类", "Kategori terhapus 🗑️": "分类已删除 🗑️", "Saldo awal tersimpan ✓": "期初余额已保存 ✓", "Belum ada transaksi untuk diekspor": "暂无可导出的交易", "Tema diganti 🎨": "主题已切换 🎨", "Saldo disembunyikan 🙈": "余额已隐藏 🙈", "Saldo ditampilkan lagi": "余额已重新显示", "File backup tidak valid": "备份文件无效", "Backup berhasil dipulihkan ✓": "备份恢复成功 ✓", "Data sudah direset 🧹": "数据已重置 🧹", "Bahasa diganti 🌐": "语言已切换 🌐", "Makanan": "餐饮", "Transportasi": "交通", "Belanja": "购物", "Tagihan": "账单", "Kesehatan": "健康", "Hiburan": "娱乐", "Pendidikan": "教育", "Lainnya": "其他", "Gaji": "工资", "Usaha": "生意", "Januari": "一月", "Februari": "二月", "Maret": "三月", "April": "四月", "Mei": "五月", "Juni": "六月", "Juli": "七月", "Agustus": "八月", "September": "九月", "Oktober": "十月", "November": "十一月", "Desember": "十二月", "Agu": "8月", "Okt": "10月", "Des": "12月"};
 var I18N_JA = {"Ringkasan": "概要", "Transaksi": "取引", "Budget": "予算", "Kategori": "カテゴリ", "Pengaturan": "設定", "Saldo saat ini": "現在の残高", "Pemasukan bulan ini": "今月の収入", "Pengeluaran bulan ini": "今月の支出", "Pengeluaran per kategori": "カテゴリ別支出", "Pemasukan vs pengeluaran · 6 bulan": "収入と支出 · 6か月", "Transaksi terbaru": "最近の取引", "Budget bulan ini": "今月の予算", "Catat transaksi": "取引を追加", "Ubah transaksi": "取引を編集", "Jumlah (Rp)": "金額 (Rp)", "Tanggal": "日付", "Catatan (opsional)": "メモ（任意）", "Simpan": "保存", "Hapus": "削除", "Pemasukan": "収入", "Pengeluaran": "支出", "Semua": "すべて", "Ubah ›": "編集 ›", "Cari catatan atau kategori…": "メモやカテゴリを検索…", "Mis. makan siang, gaji bulan ini": "例：昼食、今月の給料", "Mis. Kopi, Freelance": "例：コーヒー、フリーランス", "Budget bulanan": "月次予算", "Salin budget bulan lalu": "先月の予算をコピー", "Atur budget": "予算を設定", "Edit kategori": "カテゴリを編集", "Simpan budget": "予算を保存", "Hapus budget": "予算を削除", "Batas budget bulan ini (Rp)": "今月の予算上限 (Rp)", "Ketuk kategori atau tombol Atur budget untuk menetapkan batas bulan ini. Tombol Edit kategori untuk mengganti nama, ikon, atau warna kategori budget. Bar berubah kuning saat terpakai 80% dan merah saat melewati batas.": "カテゴリまたは「予算を設定」ボタンをタップして今月の上限を設定します。「カテゴリを編集」で名前・アイコン・色を変更できます。使用率80%でバーが黄色、上限超過で赤になります。", "Kategori pengeluaran": "支出カテゴリ", "Kategori pemasukan": "収入カテゴリ", "+ Tambah kategori": "+ カテゴリを追加", "Tambah kategori": "カテゴリを追加", "Ubah kategori": "カテゴリを編集", "Nama kategori": "カテゴリ名", "Jenis": "種類", "Ikon": "アイコン", "Warna": "色", "Simpan kategori": "カテゴリを保存", "Tampilan": "表示", "Tema": "テーマ", "☀️ Terang": "☀️ ライト", "🌙 Gelap": "🌙 ダーク", "📱 Sistem": "📱 システム", "Pilih tampilan terang, gelap, atau mengikuti sistem HP.": "ライト／ダーク表示、またはスマホのシステムに従う設定を選べます。", "Ukuran teks": "文字サイズ", "Kecil": "小", "Sedang": "中", "Besar": "大", "Sesuaikan besar huruf di seluruh aplikasi.": "アプリ全体の文字サイズを調整します。", "Sembunyikan saldo": "残高を非表示", "Saldo utama ditampilkan sebagai ••••••, aman saat dilihat orang lain.": "メイン残高が •••••• と表示され、他の人に見られても安心です。", "Angka ringkas": "金額を短縮", "Tampilkan Rp1,5 jt dan Rp250 rb, bukan angka penuh.": "完全な数字ではなく Rp1,5 jt や Rp250 rb と表示します。", "Bahasa": "言語", "Pilih bahasa aplikasi.": "アプリの言語を選んでください。", "Keuangan": "家計", "Saldo awal (Rp)": "開始残高 (Rp)", "Simpan saldo awal": "開始残高を保存", "Data": "データ", "Ekspor CSV": "CSVを書き出し", "Unduh semua transaksi untuk dibuka di spreadsheet.": "全取引をダウンロードして表計算ソフトで開けます。", "Backup JSON": "JSONバックアップ", "Simpan cadangan seluruh data aplikasi.": "アプリの全データのバックアップを保存します。", "Pulihkan backup": "バックアップを復元", "Impor file backup JSON, data saat ini akan diganti.": "JSONバックアップを読み込み、現在のデータを置き換えます。", "Reset semua data": "全データをリセット", "Hapus transaksi, budget, dan kategori. Kembali seperti baru.": "取引・予算・カテゴリを削除して最初から始めます。", "Data tersimpan di HP ini saja dan tidak terkirim ke mana pun.": "データはこのスマホにのみ保存され、どこにも送信されません。", "Tentang": "について", "Cek pembaruan": "アップデートを確認", "Cek dan install versi terbaru langsung di aplikasi.": "GitHub Releaseで最新版を確認。", "Privasi": "プライバシー", "Data keuangan tetap lokal. Internet hanya dipakai saat cek dan unduh pembaruan dari GitHub.": "オフラインで動作します。アカウントもサーバーもなく、家計データはこのスマホに残ります。", "Dibuat oleh": "作成者", "Versi aplikasi": "アプリのバージョン", "Batal": "キャンセル", "Ya, hapus": "はい、削除", "Ya, pulihkan": "はい、復元", "Ya, reset": "はい、リセット", "Yakin mau menghapus?": "本当に削除しますか？", "Hapus transaksi ini?": "この取引を削除しますか？", "Transaksi yang sudah dihapus tidak bisa dikembalikan. Saldo dan budget akan langsung menyesuaikan.": "削除した取引は戻せません。残高と予算はすぐに更新されます。", "Hapus kategori ini?": "このカテゴリを削除しますか？", "Kategori ini akan dihapus dari daftar. Kamu bisa menambahkannya lagi kapan saja.": "このカテゴリはリストから削除されます。いつでも再追加できます。", "Kategori ini masih dipakai transaksi. Tenang, transaksinya tidak hilang — akan dipindah ke kategori Lainnya, dan budget kategori ini ikut terhapus.": "このカテゴリは取引で使用中です。取引は失われず「その他」へ移動し、このカテゴリの予算は削除されます。", "Pulihkan backup ini?": "このバックアップを復元しますか？", "Data saat ini akan diganti dengan isi file backup. Pastikan file-nya benar ya.": "現在のデータはバックアップファイルで置き換えられます。正しいファイルか確認してください。", "Reset semua data?": "全データをリセットしますか？", "Semua transaksi, budget, dan kategori akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "全ての取引・予算・カテゴリが完全に削除されます。先にバックアップをおすすめします。", "Belum ada transaksi.": "取引はまだありません。", "Ketuk tombol + untuk mencatat yang pertama.": "+ ボタンをタップして最初の取引を記録しましょう。", "Belum ada pengeluaran bulan ini.": "今月の支出はまだありません。", "Belum ada budget ditetapkan bulan ini.": "今月の予算は未設定です。", "Buka tab Budget untuk mengaturnya.": "予算タブを開いて設定してください。", "Tidak ada transaksi bulan ini yang cocok.": "今月該当する取引はありません。", "Belum ada kategori.": "カテゴリはまだありません。", "Belum ada budget · ketuk untuk mengatur": "予算未設定 · タップして設定", "Isi jumlahnya dulu ya": "まず金額を入力してください", "Pilih kategori dulu ya": "まずカテゴリを選んでください", "Transaksi diperbarui": "取引を更新しました", "Pemasukan tercatat ✓": "収入を記録しました ✓", "Pengeluaran tercatat ✓": "支出を記録しました ✓", "Transaksi terhapus 🗑️": "取引を削除しました 🗑️", "Isi batas budgetnya dulu ya": "まず予算上限を入力してください", "Budget tersimpan ✓": "予算を保存しました ✓", "Budget dihapus": "予算を削除しました", "Bulan lalu belum ada budget untuk disalin": "コピーできる先月の予算がありません", "Budget bulan lalu tersalin ✓": "先月の予算をコピーしました ✓", "Isi nama kategorinya dulu ya": "まずカテゴリ名を入力してください", "Kategori diperbarui": "カテゴリを更新しました", "Kategori ditambahkan ✓": "カテゴリを追加しました ✓", "Tidak bisa dihapus, ini satu-satunya kategori": "唯一のカテゴリは削除できません", "Kategori terhapus 🗑️": "カテゴリを削除しました 🗑️", "Saldo awal tersimpan ✓": "開始残高を保存しました ✓", "Belum ada transaksi untuk diekspor": "書き出せる取引がまだありません", "Tema diganti 🎨": "テーマを変更しました 🎨", "Saldo disembunyikan 🙈": "残高を非表示にしました 🙈", "Saldo ditampilkan lagi": "残高を再表示しました", "File backup tidak valid": "バックアップファイルが無効です", "Backup berhasil dipulihkan ✓": "バックアップを復元しました ✓", "Data sudah direset 🧹": "データをリセットしました 🧹", "Bahasa diganti 🌐": "言語を変更しました 🌐", "Makanan": "食費", "Transportasi": "交通", "Belanja": "買い物", "Tagihan": "請求", "Kesehatan": "健康", "Hiburan": "娯楽", "Pendidikan": "教育", "Lainnya": "その他", "Gaji": "給料", "Usaha": "事業", "Januari": "1月", "Februari": "2月", "Maret": "3月", "April": "4月", "Mei": "5月", "Juni": "6月", "Juli": "7月", "Agustus": "8月", "September": "9月", "Oktober": "10月", "November": "11月", "Desember": "12月", "Agu": "8月", "Okt": "10月", "Des": "12月"};
-/* Teks target tabungan, nama DompetQ, dan versi 1.4.0 untuk semua bahasa */
-Object.assign(I18N_EN, {"Tabungan": "Savings", "Target tabungan": "Savings goals", "Target tabungan terdekat": "Nearest savings goal", "+ Tambah target tabungan": "+ Add savings goal", "Tambah target tabungan": "Add savings goal", "Ubah target tabungan": "Edit savings goal", "Nama target": "Goal name", "Mis. Motor baru, dana darurat": "E.g. New motorbike, emergency fund", "Nominal target (Rp)": "Target amount (Rp)", "Sudah terkumpul (Rp)": "Already saved (Rp)", "Tenggat (opsional)": "Deadline (optional)", "Simpan target": "Save goal", "Hapus target": "Delete goal", "Setor": "Deposit", "Tarik": "Withdraw", "Riwayat": "History", "Edit": "Edit", "Total terkumpul": "Total saved", "dari": "of", "target berjalan": "active goals", "Tercapai": "Achieved", "Sisa": "Left", "Tenggat": "Deadline", "hari lagi": "days left", "Tenggat sudah lewat": "Deadline has passed", "Tanpa tenggat": "No deadline", "Sisihkan": "Set aside", "/bulan": "/month", "sekarang juga": "right away", "Belum ada target tabungan.": "No savings goals yet.", "Ketuk tombol + untuk membuat yang pertama.": "Tap the + button to create your first one.", "Buka tab Tabungan": "Open the Savings tab", "Setor tabungan": "Deposit savings", "Tarik tabungan": "Withdraw savings", "Setelah setor": "After deposit", "Setelah tarik": "After withdrawal", "Simpan setoran": "Save deposit", "Simpan penarikan": "Save withdrawal", "Riwayat tabungan": "Savings history", "Belum ada riwayat setoran.": "No deposit history yet.", "Setoran awal": "Initial deposit", "Isi nama target dulu ya": "Please enter a goal name first", "Isi nominal target dulu ya": "Please enter a target amount first", "Penarikan melebihi jumlah terkumpul": "Withdrawal exceeds the amount saved", "Target tabungan tersimpan ✓": "Savings goal saved ✓", "Target tabungan diperbarui": "Savings goal updated", "Target tabungan terhapus 🗑️": "Savings goal deleted 🗑️", "Setoran tercatat ✓": "Deposit recorded ✓", "Penarikan tercatat ✓": "Withdrawal recorded ✓", "Catatan riwayat terhapus 🗑️": "History entry deleted 🗑️", "Hapus target ini?": "Delete this goal?", "Target tabungan beserta riwayat setorannya akan dihapus permanen.": "This savings goal and its deposit history will be permanently deleted.", "Hapus catatan ini?": "Delete this entry?", "Catatan setoran/penarikan ini akan dihapus dan jumlah terkumpul menyesuaikan.": "This deposit/withdrawal entry will be deleted and the saved amount will adjust.", "Versi 1.4.0": "Version 1.4.0", "DompetQ untuk Android 7.0 ke atas.": "DompetQ for Android 7.0 and above.", "Hapus transaksi, budget, kategori, dan target tabungan. Kembali seperti baru.": "Delete transactions, budgets, categories, and savings goals. Start fresh.", "Semua transaksi, budget, kategori, dan target tabungan akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "All transactions, budgets, categories, and savings goals will be permanently deleted. Best to back up first."});
-Object.assign(I18N_MS, {"Tabungan": "Simpanan", "Target tabungan": "Matlamat simpanan", "Target tabungan terdekat": "Matlamat simpanan terdekat", "+ Tambah target tabungan": "+ Tambah matlamat simpanan", "Tambah target tabungan": "Tambah matlamat simpanan", "Ubah target tabungan": "Edit matlamat simpanan", "Nama target": "Nama matlamat", "Mis. Motor baru, dana darurat": "Cth. Motor baharu, dana kecemasan", "Nominal target (Rp)": "Jumlah matlamat (Rp)", "Sudah terkumpul (Rp)": "Sudah terkumpul (Rp)", "Tenggat (opsional)": "Tarikh akhir (pilihan)", "Simpan target": "Simpan matlamat", "Hapus target": "Padam matlamat", "Setor": "Deposit", "Tarik": "Keluarkan", "Riwayat": "Sejarah", "Edit": "Edit", "Total terkumpul": "Jumlah terkumpul", "dari": "daripada", "target berjalan": "matlamat berjalan", "Tercapai": "Tercapai", "Sisa": "Baki", "Tenggat": "Tarikh akhir", "hari lagi": "hari lagi", "Tenggat sudah lewat": "Tarikh akhir sudah lepas", "Tanpa tenggat": "Tiada tarikh akhir", "Sisihkan": "Ketepikan", "/bulan": "/bulan", "sekarang juga": "sekarang juga", "Belum ada target tabungan.": "Belum ada matlamat simpanan.", "Ketuk tombol + untuk membuat yang pertama.": "Ketik butang + untuk mencipta yang pertama.", "Buka tab Tabungan": "Buka tab Simpanan", "Setor tabungan": "Deposit simpanan", "Tarik tabungan": "Keluarkan simpanan", "Setelah setor": "Selepas deposit", "Setelah tarik": "Selepas pengeluaran", "Simpan setoran": "Simpan deposit", "Simpan penarikan": "Simpan pengeluaran", "Riwayat tabungan": "Sejarah simpanan", "Belum ada riwayat setoran.": "Belum ada sejarah deposit.", "Setoran awal": "Deposit awal", "Isi nama target dulu ya": "Isi nama matlamat dahulu ya", "Isi nominal target dulu ya": "Isi jumlah matlamat dahulu ya", "Penarikan melebihi jumlah terkumpul": "Pengeluaran melebihi jumlah terkumpul", "Target tabungan tersimpan ✓": "Matlamat simpanan disimpan ✓", "Target tabungan diperbarui": "Matlamat simpanan dikemas kini", "Target tabungan terhapus 🗑️": "Matlamat simpanan dipadam 🗑️", "Setoran tercatat ✓": "Deposit direkod ✓", "Penarikan tercatat ✓": "Pengeluaran direkod ✓", "Catatan riwayat terhapus 🗑️": "Rekod sejarah dipadam 🗑️", "Hapus target ini?": "Padam matlamat ini?", "Target tabungan beserta riwayat setorannya akan dihapus permanen.": "Matlamat simpanan dan sejarah depositnya akan dipadam secara kekal.", "Hapus catatan ini?": "Padam rekod ini?", "Catatan setoran/penarikan ini akan dihapus dan jumlah terkumpul menyesuaikan.": "Rekod deposit/pengeluaran ini akan dipadam dan jumlah terkumpul akan diselaraskan.", "Versi 1.4.0": "Versi 1.4.0", "DompetQ untuk Android 7.0 ke atas.": "DompetQ untuk Android 7.0 ke atas.", "Hapus transaksi, budget, kategori, dan target tabungan. Kembali seperti baru.": "Padam transaksi, belanjawan, kategori dan matlamat simpanan. Kembali seperti baharu.", "Semua transaksi, budget, kategori, dan target tabungan akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "Semua transaksi, belanjawan, kategori dan matlamat simpanan akan dipadam secara kekal. Sebaiknya buat sandaran dahulu."});
-Object.assign(I18N_ES, {"Tabungan": "Ahorros", "Target tabungan": "Metas de ahorro", "Target tabungan terdekat": "Meta de ahorro más cercana", "+ Tambah target tabungan": "+ Añadir meta de ahorro", "Tambah target tabungan": "Añadir meta de ahorro", "Ubah target tabungan": "Editar meta de ahorro", "Nama target": "Nombre de la meta", "Mis. Motor baru, dana darurat": "Ej. Moto nueva, fondo de emergencia", "Nominal target (Rp)": "Cantidad objetivo (Rp)", "Sudah terkumpul (Rp)": "Ya ahorrado (Rp)", "Tenggat (opsional)": "Fecha límite (opcional)", "Simpan target": "Guardar meta", "Hapus target": "Eliminar meta", "Setor": "Ingresar", "Tarik": "Retirar", "Riwayat": "Historial", "Edit": "Editar", "Total terkumpul": "Total ahorrado", "dari": "de", "target berjalan": "metas activas", "Tercapai": "Alcanzada", "Sisa": "Falta", "Tenggat": "Fecha límite", "hari lagi": "días restantes", "Tenggat sudah lewat": "La fecha límite ya pasó", "Tanpa tenggat": "Sin fecha límite", "Sisihkan": "Aparta", "/bulan": "/mes", "sekarang juga": "ahora mismo", "Belum ada target tabungan.": "Aún no hay metas de ahorro.", "Ketuk tombol + untuk membuat yang pertama.": "Toca el botón + para crear la primera.", "Buka tab Tabungan": "Abrir la pestaña Ahorros", "Setor tabungan": "Ingresar ahorros", "Tarik tabungan": "Retirar ahorros", "Setelah setor": "Después del ingreso", "Setelah tarik": "Después del retiro", "Simpan setoran": "Guardar ingreso", "Simpan penarikan": "Guardar retiro", "Riwayat tabungan": "Historial de ahorros", "Belum ada riwayat setoran.": "Aún no hay historial de ingresos.", "Setoran awal": "Ingreso inicial", "Isi nama target dulu ya": "Primero introduce un nombre para la meta", "Isi nominal target dulu ya": "Primero introduce una cantidad objetivo", "Penarikan melebihi jumlah terkumpul": "El retiro supera lo ahorrado", "Target tabungan tersimpan ✓": "Meta de ahorro guardada ✓", "Target tabungan diperbarui": "Meta de ahorro actualizada", "Target tabungan terhapus 🗑️": "Meta de ahorro eliminada 🗑️", "Setoran tercatat ✓": "Ingreso registrado ✓", "Penarikan tercatat ✓": "Retiro registrado ✓", "Catatan riwayat terhapus 🗑️": "Entrada del historial eliminada 🗑️", "Hapus target ini?": "¿Eliminar esta meta?", "Target tabungan beserta riwayat setorannya akan dihapus permanen.": "Esta meta de ahorro y su historial de ingresos se eliminarán para siempre.", "Hapus catatan ini?": "¿Eliminar esta entrada?", "Catatan setoran/penarikan ini akan dihapus dan jumlah terkumpul menyesuaikan.": "Esta entrada de ingreso/retiro se eliminará y lo ahorrado se ajustará.", "Versi 1.4.0": "Versión 1.4.0", "DompetQ untuk Android 7.0 ke atas.": "DompetQ para Android 7.0 o superior.", "Hapus transaksi, budget, kategori, dan target tabungan. Kembali seperti baru.": "Elimina transacciones, presupuestos, categorías y metas de ahorro. Empieza de nuevo.", "Semua transaksi, budget, kategori, dan target tabungan akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "Todas las transacciones, presupuestos, categorías y metas de ahorro se eliminarán para siempre. Mejor haz una copia antes."});
-Object.assign(I18N_ZH, {"Tabungan": "储蓄", "Target tabungan": "储蓄目标", "Target tabungan terdekat": "最近的储蓄目标", "+ Tambah target tabungan": "+ 添加储蓄目标", "Tambah target tabungan": "添加储蓄目标", "Ubah target tabungan": "编辑储蓄目标", "Nama target": "目标名称", "Mis. Motor baru, dana darurat": "例如：新摩托车、应急基金", "Nominal target (Rp)": "目标金额 (Rp)", "Sudah terkumpul (Rp)": "已存金额 (Rp)", "Tenggat (opsional)": "截止日期（可选）", "Simpan target": "保存目标", "Hapus target": "删除目标", "Setor": "存入", "Tarik": "取出", "Riwayat": "记录", "Edit": "编辑", "Total terkumpul": "已存总额", "dari": "共", "target berjalan": "个进行中的目标", "Tercapai": "已达成", "Sisa": "还差", "Tenggat": "截止日期", "hari lagi": "天剩余", "Tenggat sudah lewat": "已超过截止日期", "Tanpa tenggat": "无截止日期", "Sisihkan": "存入约", "/bulan": "/月", "sekarang juga": "立即", "Belum ada target tabungan.": "还没有储蓄目标。", "Ketuk tombol + untuk membuat yang pertama.": "点按 + 按钮创建第一个。", "Buka tab Tabungan": "打开储蓄标签页", "Setor tabungan": "存入储蓄", "Tarik tabungan": "取出储蓄", "Setelah setor": "存入后", "Setelah tarik": "取出后", "Simpan setoran": "保存存入", "Simpan penarikan": "保存取出", "Riwayat tabungan": "储蓄记录", "Belum ada riwayat setoran.": "还没有存取记录。", "Setoran awal": "初始存入", "Isi nama target dulu ya": "请先填写目标名称", "Isi nominal target dulu ya": "请先填写目标金额", "Penarikan melebihi jumlah terkumpul": "取出金额超过已存金额", "Target tabungan tersimpan ✓": "储蓄目标已保存 ✓", "Target tabungan diperbarui": "储蓄目标已更新", "Target tabungan terhapus 🗑️": "储蓄目标已删除 🗑️", "Setoran tercatat ✓": "存入已记录 ✓", "Penarikan tercatat ✓": "取出已记录 ✓", "Catatan riwayat terhapus 🗑️": "记录已删除 🗑️", "Hapus target ini?": "删除这个目标？", "Target tabungan beserta riwayat setorannya akan dihapus permanen.": "该储蓄目标及其存取记录将被永久删除。", "Hapus catatan ini?": "删除这条记录？", "Catatan setoran/penarikan ini akan dihapus dan jumlah terkumpul menyesuaikan.": "该存取记录将被删除，已存金额会相应调整。", "Versi 1.4.0": "版本 1.4.0", "DompetQ untuk Android 7.0 ke atas.": "适用于 Android 7.0 及以上的 DompetQ。", "Hapus transaksi, budget, kategori, dan target tabungan. Kembali seperti baru.": "删除交易、预算、分类和储蓄目标，重新开始。", "Semua transaksi, budget, kategori, dan target tabungan akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "全部交易、预算、分类和储蓄目标将被永久删除，建议先备份。"});
-Object.assign(I18N_JA, {"Tabungan": "貯金", "Target tabungan": "貯金目標", "Target tabungan terdekat": "最も近い貯金目標", "+ Tambah target tabungan": "+ 貯金目標を追加", "Tambah target tabungan": "貯金目標を追加", "Ubah target tabungan": "貯金目標を編集", "Nama target": "目標名", "Mis. Motor baru, dana darurat": "例：新しいバイク、緊急資金", "Nominal target (Rp)": "目標金額 (Rp)", "Sudah terkumpul (Rp)": "すでに貯めた額 (Rp)", "Tenggat (opsional)": "期限（任意）", "Simpan target": "目標を保存", "Hapus target": "目標を削除", "Setor": "入金", "Tarik": "出金", "Riwayat": "履歴", "Edit": "編集", "Total terkumpul": "貯金総額", "dari": "／", "target berjalan": "件の進行中の目標", "Tercapai": "達成", "Sisa": "残り", "Tenggat": "期限", "hari lagi": "日残り", "Tenggat sudah lewat": "期限を過ぎています", "Tanpa tenggat": "期限なし", "Sisihkan": "積み立て目安", "/bulan": "/月", "sekarang juga": "今すぐ", "Belum ada target tabungan.": "貯金目標はまだありません。", "Ketuk tombol + untuk membuat yang pertama.": "+ ボタンをタップして最初の目標を作成しましょう。", "Buka tab Tabungan": "貯金タブを開く", "Setor tabungan": "貯金に入金", "Tarik tabungan": "貯金から出金", "Setelah setor": "入金後", "Setelah tarik": "出金後", "Simpan setoran": "入金を保存", "Simpan penarikan": "出金を保存", "Riwayat tabungan": "貯金履歴", "Belum ada riwayat setoran.": "入出金の履歴はまだありません。", "Setoran awal": "初回入金", "Isi nama target dulu ya": "まず目標名を入力してください", "Isi nominal target dulu ya": "まず目標金額を入力してください", "Penarikan melebihi jumlah terkumpul": "出金額が貯金額を超えています", "Target tabungan tersimpan ✓": "貯金目標を保存しました ✓", "Target tabungan diperbarui": "貯金目標を更新しました", "Target tabungan terhapus 🗑️": "貯金目標を削除しました 🗑️", "Setoran tercatat ✓": "入金を記録しました ✓", "Penarikan tercatat ✓": "出金を記録しました ✓", "Catatan riwayat terhapus 🗑️": "履歴を削除しました 🗑️", "Hapus target ini?": "この目標を削除しますか？", "Target tabungan beserta riwayat setorannya akan dihapus permanen.": "この貯金目標と入出金履歴は完全に削除されます。", "Hapus catatan ini?": "この記録を削除しますか？", "Catatan setoran/penarikan ini akan dihapus dan jumlah terkumpul menyesuaikan.": "この入出金記録は削除され、貯金額が調整されます。", "Versi 1.4.0": "バージョン 1.4.0", "DompetQ untuk Android 7.0 ke atas.": "Android 7.0以上向けDompetQ。", "Hapus transaksi, budget, kategori, dan target tabungan. Kembali seperti baru.": "取引・予算・カテゴリ・貯金目標を削除して最初から始めます。", "Semua transaksi, budget, kategori, dan target tabungan akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "全ての取引・予算・カテゴリ・貯金目標が完全に削除されます。先にバックアップをおすすめします。"});
+/* Teks target tabungan, nama DompetQ, dan versi 1.5.0 untuk semua bahasa */
+Object.assign(I18N_EN, {"Tabungan": "Savings", "Target tabungan": "Savings goals", "Target tabungan terdekat": "Nearest savings goal", "+ Tambah target tabungan": "+ Add savings goal", "Tambah target tabungan": "Add savings goal", "Ubah target tabungan": "Edit savings goal", "Nama target": "Goal name", "Mis. Motor baru, dana darurat": "E.g. New motorbike, emergency fund", "Nominal target (Rp)": "Target amount (Rp)", "Sudah terkumpul (Rp)": "Already saved (Rp)", "Tenggat (opsional)": "Deadline (optional)", "Simpan target": "Save goal", "Hapus target": "Delete goal", "Setor": "Deposit", "Tarik": "Withdraw", "Riwayat": "History", "Edit": "Edit", "Total terkumpul": "Total saved", "dari": "of", "target berjalan": "active goals", "Tercapai": "Achieved", "Sisa": "Left", "Tenggat": "Deadline", "hari lagi": "days left", "Tenggat sudah lewat": "Deadline has passed", "Tanpa tenggat": "No deadline", "Sisihkan": "Set aside", "/bulan": "/month", "sekarang juga": "right away", "Belum ada target tabungan.": "No savings goals yet.", "Ketuk tombol + untuk membuat yang pertama.": "Tap the + button to create your first one.", "Buka tab Tabungan": "Open the Savings tab", "Setor tabungan": "Deposit savings", "Tarik tabungan": "Withdraw savings", "Setelah setor": "After deposit", "Setelah tarik": "After withdrawal", "Simpan setoran": "Save deposit", "Simpan penarikan": "Save withdrawal", "Riwayat tabungan": "Savings history", "Belum ada riwayat setoran.": "No deposit history yet.", "Setoran awal": "Initial deposit", "Isi nama target dulu ya": "Please enter a goal name first", "Isi nominal target dulu ya": "Please enter a target amount first", "Penarikan melebihi jumlah terkumpul": "Withdrawal exceeds the amount saved", "Target tabungan tersimpan ✓": "Savings goal saved ✓", "Target tabungan diperbarui": "Savings goal updated", "Target tabungan terhapus 🗑️": "Savings goal deleted 🗑️", "Setoran tercatat ✓": "Deposit recorded ✓", "Penarikan tercatat ✓": "Withdrawal recorded ✓", "Catatan riwayat terhapus 🗑️": "History entry deleted 🗑️", "Hapus target ini?": "Delete this goal?", "Target tabungan beserta riwayat setorannya akan dihapus permanen.": "This savings goal and its deposit history will be permanently deleted.", "Hapus catatan ini?": "Delete this entry?", "Catatan setoran/penarikan ini akan dihapus dan jumlah terkumpul menyesuaikan.": "This deposit/withdrawal entry will be deleted and the saved amount will adjust.", "Versi 1.5.0": "Version 1.5.0", "DompetQ untuk Android 7.0 ke atas.": "DompetQ for Android 7.0 and above.", "Hapus transaksi, budget, kategori, dan target tabungan. Kembali seperti baru.": "Delete transactions, budgets, categories, and savings goals. Start fresh.", "Semua transaksi, budget, kategori, dan target tabungan akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "All transactions, budgets, categories, and savings goals will be permanently deleted. Best to back up first."});
+Object.assign(I18N_MS, {"Tabungan": "Simpanan", "Target tabungan": "Matlamat simpanan", "Target tabungan terdekat": "Matlamat simpanan terdekat", "+ Tambah target tabungan": "+ Tambah matlamat simpanan", "Tambah target tabungan": "Tambah matlamat simpanan", "Ubah target tabungan": "Edit matlamat simpanan", "Nama target": "Nama matlamat", "Mis. Motor baru, dana darurat": "Cth. Motor baharu, dana kecemasan", "Nominal target (Rp)": "Jumlah matlamat (Rp)", "Sudah terkumpul (Rp)": "Sudah terkumpul (Rp)", "Tenggat (opsional)": "Tarikh akhir (pilihan)", "Simpan target": "Simpan matlamat", "Hapus target": "Padam matlamat", "Setor": "Deposit", "Tarik": "Keluarkan", "Riwayat": "Sejarah", "Edit": "Edit", "Total terkumpul": "Jumlah terkumpul", "dari": "daripada", "target berjalan": "matlamat berjalan", "Tercapai": "Tercapai", "Sisa": "Baki", "Tenggat": "Tarikh akhir", "hari lagi": "hari lagi", "Tenggat sudah lewat": "Tarikh akhir sudah lepas", "Tanpa tenggat": "Tiada tarikh akhir", "Sisihkan": "Ketepikan", "/bulan": "/bulan", "sekarang juga": "sekarang juga", "Belum ada target tabungan.": "Belum ada matlamat simpanan.", "Ketuk tombol + untuk membuat yang pertama.": "Ketik butang + untuk mencipta yang pertama.", "Buka tab Tabungan": "Buka tab Simpanan", "Setor tabungan": "Deposit simpanan", "Tarik tabungan": "Keluarkan simpanan", "Setelah setor": "Selepas deposit", "Setelah tarik": "Selepas pengeluaran", "Simpan setoran": "Simpan deposit", "Simpan penarikan": "Simpan pengeluaran", "Riwayat tabungan": "Sejarah simpanan", "Belum ada riwayat setoran.": "Belum ada sejarah deposit.", "Setoran awal": "Deposit awal", "Isi nama target dulu ya": "Isi nama matlamat dahulu ya", "Isi nominal target dulu ya": "Isi jumlah matlamat dahulu ya", "Penarikan melebihi jumlah terkumpul": "Pengeluaran melebihi jumlah terkumpul", "Target tabungan tersimpan ✓": "Matlamat simpanan disimpan ✓", "Target tabungan diperbarui": "Matlamat simpanan dikemas kini", "Target tabungan terhapus 🗑️": "Matlamat simpanan dipadam 🗑️", "Setoran tercatat ✓": "Deposit direkod ✓", "Penarikan tercatat ✓": "Pengeluaran direkod ✓", "Catatan riwayat terhapus 🗑️": "Rekod sejarah dipadam 🗑️", "Hapus target ini?": "Padam matlamat ini?", "Target tabungan beserta riwayat setorannya akan dihapus permanen.": "Matlamat simpanan dan sejarah depositnya akan dipadam secara kekal.", "Hapus catatan ini?": "Padam rekod ini?", "Catatan setoran/penarikan ini akan dihapus dan jumlah terkumpul menyesuaikan.": "Rekod deposit/pengeluaran ini akan dipadam dan jumlah terkumpul akan diselaraskan.", "Versi 1.5.0": "Versi 1.5.0", "DompetQ untuk Android 7.0 ke atas.": "DompetQ untuk Android 7.0 ke atas.", "Hapus transaksi, budget, kategori, dan target tabungan. Kembali seperti baru.": "Padam transaksi, belanjawan, kategori dan matlamat simpanan. Kembali seperti baharu.", "Semua transaksi, budget, kategori, dan target tabungan akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "Semua transaksi, belanjawan, kategori dan matlamat simpanan akan dipadam secara kekal. Sebaiknya buat sandaran dahulu."});
+Object.assign(I18N_ES, {"Tabungan": "Ahorros", "Target tabungan": "Metas de ahorro", "Target tabungan terdekat": "Meta de ahorro más cercana", "+ Tambah target tabungan": "+ Añadir meta de ahorro", "Tambah target tabungan": "Añadir meta de ahorro", "Ubah target tabungan": "Editar meta de ahorro", "Nama target": "Nombre de la meta", "Mis. Motor baru, dana darurat": "Ej. Moto nueva, fondo de emergencia", "Nominal target (Rp)": "Cantidad objetivo (Rp)", "Sudah terkumpul (Rp)": "Ya ahorrado (Rp)", "Tenggat (opsional)": "Fecha límite (opcional)", "Simpan target": "Guardar meta", "Hapus target": "Eliminar meta", "Setor": "Ingresar", "Tarik": "Retirar", "Riwayat": "Historial", "Edit": "Editar", "Total terkumpul": "Total ahorrado", "dari": "de", "target berjalan": "metas activas", "Tercapai": "Alcanzada", "Sisa": "Falta", "Tenggat": "Fecha límite", "hari lagi": "días restantes", "Tenggat sudah lewat": "La fecha límite ya pasó", "Tanpa tenggat": "Sin fecha límite", "Sisihkan": "Aparta", "/bulan": "/mes", "sekarang juga": "ahora mismo", "Belum ada target tabungan.": "Aún no hay metas de ahorro.", "Ketuk tombol + untuk membuat yang pertama.": "Toca el botón + para crear la primera.", "Buka tab Tabungan": "Abrir la pestaña Ahorros", "Setor tabungan": "Ingresar ahorros", "Tarik tabungan": "Retirar ahorros", "Setelah setor": "Después del ingreso", "Setelah tarik": "Después del retiro", "Simpan setoran": "Guardar ingreso", "Simpan penarikan": "Guardar retiro", "Riwayat tabungan": "Historial de ahorros", "Belum ada riwayat setoran.": "Aún no hay historial de ingresos.", "Setoran awal": "Ingreso inicial", "Isi nama target dulu ya": "Primero introduce un nombre para la meta", "Isi nominal target dulu ya": "Primero introduce una cantidad objetivo", "Penarikan melebihi jumlah terkumpul": "El retiro supera lo ahorrado", "Target tabungan tersimpan ✓": "Meta de ahorro guardada ✓", "Target tabungan diperbarui": "Meta de ahorro actualizada", "Target tabungan terhapus 🗑️": "Meta de ahorro eliminada 🗑️", "Setoran tercatat ✓": "Ingreso registrado ✓", "Penarikan tercatat ✓": "Retiro registrado ✓", "Catatan riwayat terhapus 🗑️": "Entrada del historial eliminada 🗑️", "Hapus target ini?": "¿Eliminar esta meta?", "Target tabungan beserta riwayat setorannya akan dihapus permanen.": "Esta meta de ahorro y su historial de ingresos se eliminarán para siempre.", "Hapus catatan ini?": "¿Eliminar esta entrada?", "Catatan setoran/penarikan ini akan dihapus dan jumlah terkumpul menyesuaikan.": "Esta entrada de ingreso/retiro se eliminará y lo ahorrado se ajustará.", "Versi 1.5.0": "Versión 1.5.0", "DompetQ untuk Android 7.0 ke atas.": "DompetQ para Android 7.0 o superior.", "Hapus transaksi, budget, kategori, dan target tabungan. Kembali seperti baru.": "Elimina transacciones, presupuestos, categorías y metas de ahorro. Empieza de nuevo.", "Semua transaksi, budget, kategori, dan target tabungan akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "Todas las transacciones, presupuestos, categorías y metas de ahorro se eliminarán para siempre. Mejor haz una copia antes."});
+Object.assign(I18N_ZH, {"Tabungan": "储蓄", "Target tabungan": "储蓄目标", "Target tabungan terdekat": "最近的储蓄目标", "+ Tambah target tabungan": "+ 添加储蓄目标", "Tambah target tabungan": "添加储蓄目标", "Ubah target tabungan": "编辑储蓄目标", "Nama target": "目标名称", "Mis. Motor baru, dana darurat": "例如：新摩托车、应急基金", "Nominal target (Rp)": "目标金额 (Rp)", "Sudah terkumpul (Rp)": "已存金额 (Rp)", "Tenggat (opsional)": "截止日期（可选）", "Simpan target": "保存目标", "Hapus target": "删除目标", "Setor": "存入", "Tarik": "取出", "Riwayat": "记录", "Edit": "编辑", "Total terkumpul": "已存总额", "dari": "共", "target berjalan": "个进行中的目标", "Tercapai": "已达成", "Sisa": "还差", "Tenggat": "截止日期", "hari lagi": "天剩余", "Tenggat sudah lewat": "已超过截止日期", "Tanpa tenggat": "无截止日期", "Sisihkan": "存入约", "/bulan": "/月", "sekarang juga": "立即", "Belum ada target tabungan.": "还没有储蓄目标。", "Ketuk tombol + untuk membuat yang pertama.": "点按 + 按钮创建第一个。", "Buka tab Tabungan": "打开储蓄标签页", "Setor tabungan": "存入储蓄", "Tarik tabungan": "取出储蓄", "Setelah setor": "存入后", "Setelah tarik": "取出后", "Simpan setoran": "保存存入", "Simpan penarikan": "保存取出", "Riwayat tabungan": "储蓄记录", "Belum ada riwayat setoran.": "还没有存取记录。", "Setoran awal": "初始存入", "Isi nama target dulu ya": "请先填写目标名称", "Isi nominal target dulu ya": "请先填写目标金额", "Penarikan melebihi jumlah terkumpul": "取出金额超过已存金额", "Target tabungan tersimpan ✓": "储蓄目标已保存 ✓", "Target tabungan diperbarui": "储蓄目标已更新", "Target tabungan terhapus 🗑️": "储蓄目标已删除 🗑️", "Setoran tercatat ✓": "存入已记录 ✓", "Penarikan tercatat ✓": "取出已记录 ✓", "Catatan riwayat terhapus 🗑️": "记录已删除 🗑️", "Hapus target ini?": "删除这个目标？", "Target tabungan beserta riwayat setorannya akan dihapus permanen.": "该储蓄目标及其存取记录将被永久删除。", "Hapus catatan ini?": "删除这条记录？", "Catatan setoran/penarikan ini akan dihapus dan jumlah terkumpul menyesuaikan.": "该存取记录将被删除，已存金额会相应调整。", "Versi 1.5.0": "版本 1.5.0", "DompetQ untuk Android 7.0 ke atas.": "适用于 Android 7.0 及以上的 DompetQ。", "Hapus transaksi, budget, kategori, dan target tabungan. Kembali seperti baru.": "删除交易、预算、分类和储蓄目标，重新开始。", "Semua transaksi, budget, kategori, dan target tabungan akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "全部交易、预算、分类和储蓄目标将被永久删除，建议先备份。"});
+Object.assign(I18N_JA, {"Tabungan": "貯金", "Target tabungan": "貯金目標", "Target tabungan terdekat": "最も近い貯金目標", "+ Tambah target tabungan": "+ 貯金目標を追加", "Tambah target tabungan": "貯金目標を追加", "Ubah target tabungan": "貯金目標を編集", "Nama target": "目標名", "Mis. Motor baru, dana darurat": "例：新しいバイク、緊急資金", "Nominal target (Rp)": "目標金額 (Rp)", "Sudah terkumpul (Rp)": "すでに貯めた額 (Rp)", "Tenggat (opsional)": "期限（任意）", "Simpan target": "目標を保存", "Hapus target": "目標を削除", "Setor": "入金", "Tarik": "出金", "Riwayat": "履歴", "Edit": "編集", "Total terkumpul": "貯金総額", "dari": "／", "target berjalan": "件の進行中の目標", "Tercapai": "達成", "Sisa": "残り", "Tenggat": "期限", "hari lagi": "日残り", "Tenggat sudah lewat": "期限を過ぎています", "Tanpa tenggat": "期限なし", "Sisihkan": "積み立て目安", "/bulan": "/月", "sekarang juga": "今すぐ", "Belum ada target tabungan.": "貯金目標はまだありません。", "Ketuk tombol + untuk membuat yang pertama.": "+ ボタンをタップして最初の目標を作成しましょう。", "Buka tab Tabungan": "貯金タブを開く", "Setor tabungan": "貯金に入金", "Tarik tabungan": "貯金から出金", "Setelah setor": "入金後", "Setelah tarik": "出金後", "Simpan setoran": "入金を保存", "Simpan penarikan": "出金を保存", "Riwayat tabungan": "貯金履歴", "Belum ada riwayat setoran.": "入出金の履歴はまだありません。", "Setoran awal": "初回入金", "Isi nama target dulu ya": "まず目標名を入力してください", "Isi nominal target dulu ya": "まず目標金額を入力してください", "Penarikan melebihi jumlah terkumpul": "出金額が貯金額を超えています", "Target tabungan tersimpan ✓": "貯金目標を保存しました ✓", "Target tabungan diperbarui": "貯金目標を更新しました", "Target tabungan terhapus 🗑️": "貯金目標を削除しました 🗑️", "Setoran tercatat ✓": "入金を記録しました ✓", "Penarikan tercatat ✓": "出金を記録しました ✓", "Catatan riwayat terhapus 🗑️": "履歴を削除しました 🗑️", "Hapus target ini?": "この目標を削除しますか？", "Target tabungan beserta riwayat setorannya akan dihapus permanen.": "この貯金目標と入出金履歴は完全に削除されます。", "Hapus catatan ini?": "この記録を削除しますか？", "Catatan setoran/penarikan ini akan dihapus dan jumlah terkumpul menyesuaikan.": "この入出金記録は削除され、貯金額が調整されます。", "Versi 1.5.0": "バージョン 1.5.0", "DompetQ untuk Android 7.0 ke atas.": "Android 7.0以上向けDompetQ。", "Hapus transaksi, budget, kategori, dan target tabungan. Kembali seperti baru.": "取引・予算・カテゴリ・貯金目標を削除して最初から始めます。", "Semua transaksi, budget, kategori, dan target tabungan akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.": "全ての取引・予算・カテゴリ・貯金目標が完全に削除されます。先にバックアップをおすすめします。"});
 /* Teks pembaruan dalam aplikasi untuk semua bahasa */
 Object.assign(I18N_EN, {"Cek dan install versi terbaru langsung di aplikasi.": "Check and install the latest version right in the app.", "Data keuangan tetap lokal. Internet hanya dipakai saat cek dan unduh pembaruan dari GitHub.": "Your financial data stays local. Internet is only used to check for and download updates from GitHub.", "Memeriksa pembaruan…": "Checking for updates…", "Sudah versi terbaru": "You are on the latest version", "Versi terbaru:": "Latest version:", "Pembaruan tersedia: versi": "Update available: version", "Versi saat ini:": "Current version:", "Ukuran file:": "File size:", "Catatan rilis:": "Release notes:", "Unduh & install": "Download & install", "Mengunduh pembaruan…": "Downloading update…", "Versi baru:": "New version:", "Membuka installer…": "Opening installer…", "Gagal memeriksa pembaruan.": "Failed to check for updates.", "Gagal mengunduh pembaruan.": "Failed to download the update.", "Coba lagi": "Try again", "Update langsung hanya tersedia di aplikasi Android.": "In-app updates are only available in the Android app.", "Buka halaman release": "Open the releases page", "Izinkan DompetQ menginstall aplikasi di pengaturan Android, lalu ketuk Unduh & install lagi.": "Allow DompetQ to install apps in Android settings, then tap Download & install again."});
 Object.assign(I18N_MS, {"Cek dan install versi terbaru langsung di aplikasi.": "Semak dan pasang versi terkini terus dalam aplikasi.", "Data keuangan tetap lokal. Internet hanya dipakai saat cek dan unduh pembaruan dari GitHub.": "Data kewangan kekal setempat. Internet hanya digunakan untuk menyemak dan memuat turun kemas kini dari GitHub.", "Memeriksa pembaruan…": "Menyemak kemas kini…", "Sudah versi terbaru": "Anda sudah menggunakan versi terkini", "Versi terbaru:": "Versi terkini:", "Pembaruan tersedia: versi": "Kemas kini tersedia: versi", "Versi saat ini:": "Versi semasa:", "Ukuran file:": "Saiz fail:", "Catatan rilis:": "Nota keluaran:", "Unduh & install": "Muat turun & pasang", "Mengunduh pembaruan…": "Memuat turun kemas kini…", "Versi baru:": "Versi baharu:", "Membuka installer…": "Membuka pemasang…", "Gagal memeriksa pembaruan.": "Gagal menyemak kemas kini.", "Gagal mengunduh pembaruan.": "Gagal memuat turun kemas kini.", "Coba lagi": "Cuba lagi", "Update langsung hanya tersedia di aplikasi Android.": "Kemas kini dalam aplikasi hanya tersedia dalam aplikasi Android.", "Buka halaman release": "Buka halaman keluaran", "Izinkan DompetQ menginstall aplikasi di pengaturan Android, lalu ketuk Unduh & install lagi.": "Benarkan DompetQ memasang aplikasi dalam tetapan Android, kemudian ketik Muat turun & pasang sekali lagi."});
@@ -2238,6 +2515,24 @@ Object.assign(I18N_MS, {"Minggu ini": "Minggu ini", "Bulan ini": "Bulan ini", "3
 Object.assign(I18N_ES, {"Minggu ini": "Esta semana", "Bulan ini": "Este mes", "3 bulan terakhir": "Últimos 3 meses", "6 bulan terakhir": "Últimos 6 meses", "Tahun ini": "Este año", "Pemasukan vs pengeluaran · Minggu ini": "Ingresos vs gastos · Esta semana", "Pemasukan vs pengeluaran · Bulan ini": "Ingresos vs gastos · Este mes", "Pemasukan vs pengeluaran · 3 bulan terakhir": "Ingresos vs gastos · Últimos 3 meses", "Pemasukan vs pengeluaran · 6 bulan terakhir": "Ingresos vs gastos · Últimos 6 meses", "Pemasukan vs pengeluaran · Tahun ini": "Ingresos vs gastos · Este año", "Total pemasukan": "Ingresos totales", "Total pengeluaran": "Gastos totales", "Surplus": "Superávit", "Defisit": "Déficit", "Sen": "Lun", "Sel": "Mar", "Rab": "Mié", "Kam": "Jue", "Jum": "Vie", "Sab": "Sáb", "Min": "Dom", "Izinkan notifikasi?": "¿Permitir notificaciones?", "DompetQ bisa mengingatkanmu tentang pembaruan aplikasi, budget yang mendekati batas, dan tenggat target tabungan. Notifikasi dibuat di HP ini, data keuanganmu tetap lokal dan tidak dikirim ke mana pun. Kamu bisa mengubahnya kapan saja di Pengaturan → Notifikasi.": "DompetQ puede recordarte las actualizaciones de la app, los presupuestos que se acercan al límite y los vencimientos de tus metas de ahorro. Las notificaciones se crean en este teléfono; tus datos financieros permanecen locales y nunca se envían a ningún sitio. Puedes cambiarlo cuando quieras en Ajustes → Notificaciones.", "Lewati": "Omitir", "Izinkan": "Permitir"});
 Object.assign(I18N_ZH, {"Minggu ini": "本周", "Bulan ini": "本月", "3 bulan terakhir": "最近3个月", "6 bulan terakhir": "最近6个月", "Tahun ini": "今年", "Pemasukan vs pengeluaran · Minggu ini": "收入与支出 · 本周", "Pemasukan vs pengeluaran · Bulan ini": "收入与支出 · 本月", "Pemasukan vs pengeluaran · 3 bulan terakhir": "收入与支出 · 最近3个月", "Pemasukan vs pengeluaran · 6 bulan terakhir": "收入与支出 · 最近6个月", "Pemasukan vs pengeluaran · Tahun ini": "收入与支出 · 今年", "Total pemasukan": "收入总计", "Total pengeluaran": "支出总计", "Surplus": "盈余", "Defisit": "赤字", "Sen": "周一", "Sel": "周二", "Rab": "周三", "Kam": "周四", "Jum": "周五", "Sab": "周六", "Min": "周日", "Izinkan notifikasi?": "允许通知吗？", "DompetQ bisa mengingatkanmu tentang pembaruan aplikasi, budget yang mendekati batas, dan tenggat target tabungan. Notifikasi dibuat di HP ini, data keuanganmu tetap lokal dan tidak dikirim ke mana pun. Kamu bisa mengubahnya kapan saja di Pengaturan → Notifikasi.": "DompetQ 可以提醒你应用更新、接近上限的预算和储蓄目标截止日期。通知在本机生成，你的财务数据只保存在本地，绝不会发送到任何地方。你可以随时在“设置 → 通知”中更改。", "Lewati": "跳过", "Izinkan": "允许"});
 Object.assign(I18N_JA, {"Minggu ini": "今週", "Bulan ini": "今月", "3 bulan terakhir": "過去3か月", "6 bulan terakhir": "過去6か月", "Tahun ini": "今年", "Pemasukan vs pengeluaran · Minggu ini": "収入と支出 · 今週", "Pemasukan vs pengeluaran · Bulan ini": "収入と支出 · 今月", "Pemasukan vs pengeluaran · 3 bulan terakhir": "収入と支出 · 過去3か月", "Pemasukan vs pengeluaran · 6 bulan terakhir": "収入と支出 · 過去6か月", "Pemasukan vs pengeluaran · Tahun ini": "収入と支出 · 今年", "Total pemasukan": "収入合計", "Total pengeluaran": "支出合計", "Surplus": "黒字", "Defisit": "赤字", "Sen": "月", "Sel": "火", "Rab": "水", "Kam": "木", "Jum": "金", "Sab": "土", "Min": "日", "Izinkan notifikasi?": "通知を許可しますか？", "DompetQ bisa mengingatkanmu tentang pembaruan aplikasi, budget yang mendekati batas, dan tenggat target tabungan. Notifikasi dibuat di HP ini, data keuanganmu tetap lokal dan tidak dikirim ke mana pun. Kamu bisa mengubahnya kapan saja di Pengaturan → Notifikasi.": "DompetQ はアプリのアップデート、上限に近づいた予算、貯金目標の期限をお知らせできます。通知はこのスマホで作成され、家計データはローカルにのみ保存されてどこにも送信されません。設定 → 通知でいつでも変更できます。", "Lewati": "スキップ", "Izinkan": "許可"});
+/* Teks tema & mata uang untuk semua bahasa */
+Object.assign(I18N_EN, {"Pilih tema tampilan aplikasi.": "Choose an app theme.", "Sistem": "System", "Bawaan Terang": "Default Light", "Bawaan Gelap": "Default Dark", "Anime": "Anime", "Sakura": "Sakura", "Cyberpunk": "Cyberpunk", "Samudra": "Ocean", "Hutan": "Forest", "Senja": "Sunset", "Galaksi": "Galaxy", "Mata uang": "Currency", "Pilih mata uang tampilan.": "Choose the display currency.", "Mata uang diganti 💱": "Currency changed 💱", "Mengganti mata uang hanya mengubah simbol dan format tampilan. Nominal yang tersimpan tidak berubah dan tidak dikonversi dengan kurs.": "Changing currency only changes the display symbol and format. Stored amounts stay the same and are not converted at any exchange rate.", "Rupiah": "Indonesian Rupiah", "Dolar AS": "US Dollar", "Euro": "Euro", "Pound Britania": "British Pound", "Yen Jepang": "Japanese Yen", "Dolar Singapura": "Singapore Dollar", "Ringgit Malaysia": "Malaysian Ringgit", "Yuan Tiongkok": "Chinese Yuan", "Dolar Australia": "Australian Dollar", "Jumlah": "Amount", "Saldo awal": "Opening balance", "Batas budget bulan ini": "Budget limit this month", "Nominal target": "Target amount", "Sudah terkumpul": "Already saved", "Tampilkan angka ringkas, bukan angka penuh.": "Show compact amounts instead of full numbers."});
+Object.assign(I18N_MS, {"Pilih tema tampilan aplikasi.": "Pilih tema paparan aplikasi.", "Sistem": "Sistem", "Bawaan Terang": "Bawaan Cerah", "Bawaan Gelap": "Bawaan Gelap", "Anime": "Anime", "Sakura": "Sakura", "Cyberpunk": "Cyberpunk", "Samudra": "Lautan", "Hutan": "Hutan", "Senja": "Senja", "Galaksi": "Galaksi", "Mata uang": "Mata wang", "Pilih mata uang tampilan.": "Pilih mata wang paparan.", "Mata uang diganti 💱": "Mata wang ditukar 💱", "Mengganti mata uang hanya mengubah simbol dan format tampilan. Nominal yang tersimpan tidak berubah dan tidak dikonversi dengan kurs.": "Menukar mata wang hanya mengubah simbol dan format paparan. Jumlah yang disimpan tidak berubah dan tidak ditukar mengikut kadar pertukaran.", "Rupiah": "Rupiah Indonesia", "Dolar AS": "Dolar AS", "Euro": "Euro", "Pound Britania": "Paun British", "Yen Jepang": "Yen Jepun", "Dolar Singapura": "Dolar Singapura", "Ringgit Malaysia": "Ringgit Malaysia", "Yuan Tiongkok": "Yuan China", "Dolar Australia": "Dolar Australia", "Jumlah": "Jumlah", "Saldo awal": "Baki awal", "Batas budget bulan ini": "Had belanjawan bulan ini", "Nominal target": "Jumlah matlamat", "Sudah terkumpul": "Sudah terkumpul", "Tampilkan angka ringkas, bukan angka penuh.": "Papar jumlah ringkas, bukan angka penuh."});
+Object.assign(I18N_ES, {"Pilih tema tampilan aplikasi.": "Elige un tema para la app.", "Sistem": "Sistema", "Bawaan Terang": "Claro predeterminado", "Bawaan Gelap": "Oscuro predeterminado", "Anime": "Anime", "Sakura": "Sakura", "Cyberpunk": "Cyberpunk", "Samudra": "Océano", "Hutan": "Bosque", "Senja": "Atardecer", "Galaksi": "Galaxia", "Mata uang": "Moneda", "Pilih mata uang tampilan.": "Elige la moneda de visualización.", "Mata uang diganti 💱": "Moneda cambiada 💱", "Mengganti mata uang hanya mengubah simbol dan format tampilan. Nominal yang tersimpan tidak berubah dan tidak dikonversi dengan kurs.": "Cambiar la moneda solo cambia el símbolo y el formato de visualización. Los importes guardados no cambian ni se convierten con ningún tipo de cambio.", "Rupiah": "Rupia indonesia", "Dolar AS": "Dólar estadounidense", "Euro": "Euro", "Pound Britania": "Libra británica", "Yen Jepang": "Yen japonés", "Dolar Singapura": "Dólar de Singapur", "Ringgit Malaysia": "Ringgit malasio", "Yuan Tiongkok": "Yuan chino", "Dolar Australia": "Dólar australiano", "Jumlah": "Cantidad", "Saldo awal": "Saldo inicial", "Batas budget bulan ini": "Límite de presupuesto de este mes", "Nominal target": "Cantidad objetivo", "Sudah terkumpul": "Ya ahorrado", "Tampilkan angka ringkas, bukan angka penuh.": "Muestra cantidades compactas en lugar de cifras completas."});
+Object.assign(I18N_ZH, {"Pilih tema tampilan aplikasi.": "选择应用主题。", "Sistem": "跟随系统", "Bawaan Terang": "默认浅色", "Bawaan Gelap": "默认深色", "Anime": "动漫", "Sakura": "樱花", "Cyberpunk": "赛博朋克", "Samudra": "海洋", "Hutan": "森林", "Senja": "日落", "Galaksi": "星系", "Mata uang": "货币", "Pilih mata uang tampilan.": "选择显示货币。", "Mata uang diganti 💱": "货币已切换 💱", "Mengganti mata uang hanya mengubah simbol dan format tampilan. Nominal yang tersimpan tidak berubah dan tidak dikonversi dengan kurs.": "更换货币只会改变显示的符号和格式。已保存的金额不会改变，也不会按汇率换算。", "Rupiah": "印尼盾", "Dolar AS": "美元", "Euro": "欧元", "Pound Britania": "英镑", "Yen Jepang": "日元", "Dolar Singapura": "新加坡元", "Ringgit Malaysia": "马来西亚林吉特", "Yuan Tiongkok": "人民币", "Dolar Australia": "澳大利亚元", "Jumlah": "金额", "Saldo awal": "期初余额", "Batas budget bulan ini": "本月预算上限", "Nominal target": "目标金额", "Sudah terkumpul": "已存金额", "Tampilkan angka ringkas, bukan angka penuh.": "显示紧凑金额，而不是完整数字。"});
+Object.assign(I18N_JA, {"Pilih tema tampilan aplikasi.": "アプリのテーマを選んでください。", "Sistem": "システム", "Bawaan Terang": "標準ライト", "Bawaan Gelap": "標準ダーク", "Anime": "アニメ", "Sakura": "さくら", "Cyberpunk": "サイバーパンク", "Samudra": "海", "Hutan": "森", "Senja": "夕焼け", "Galaksi": "銀河", "Mata uang": "通貨", "Pilih mata uang tampilan.": "表示通貨を選んでください。", "Mata uang diganti 💱": "通貨を変更しました 💱", "Mengganti mata uang hanya mengubah simbol dan format tampilan. Nominal yang tersimpan tidak berubah dan tidak dikonversi dengan kurs.": "通貨を変更しても、表示される記号と形式が変わるだけです。保存された金額は変わらず、為替レートで換算されることもありません。", "Rupiah": "インドネシアルピア", "Dolar AS": "米ドル", "Euro": "ユーロ", "Pound Britania": "英ポンド", "Yen Jepang": "日本円", "Dolar Singapura": "シンガポールドル", "Ringgit Malaysia": "マレーシアリンギット", "Yuan Tiongkok": "中国人民元", "Dolar Australia": "オーストラリアドル", "Jumlah": "金額", "Saldo awal": "開始残高", "Batas budget bulan ini": "今月の予算上限", "Nominal target": "目標金額", "Sudah terkumpul": "すでに貯めた額", "Tampilkan angka ringkas, bukan angka penuh.": "完全な数字ではなく、短縮した金額を表示します。"});
+/* Perbaikan bahasa: kategori bawaan, bulan pendek, aria-label */
+Object.assign(I18N_EN, {"Bonus": "Bonus", "Bulan sebelumnya": "Previous month", "Bulan berikutnya": "Next month", "Tambah transaksi": "Add transaction", "Warna": "Color", "Jan": "Jan", "Feb": "Feb", "Mar": "Mar", "Apr": "Apr", "Mei": "May", "Jun": "Jun", "Jul": "Jul", "Agu": "Aug", "Sep": "Sep", "Okt": "Oct", "Nov": "Nov", "Des": "Dec"});
+Object.assign(I18N_MS, {"Bonus": "Bonus", "Bulan sebelumnya": "Bulan sebelumnya", "Bulan berikutnya": "Bulan seterusnya", "Tambah transaksi": "Tambah transaksi", "Warna": "Warna", "Jan": "Jan", "Feb": "Feb", "Mar": "Mac", "Apr": "Apr", "Mei": "Mei", "Jun": "Jun", "Jul": "Jul", "Agu": "Ogo", "Sep": "Sep", "Okt": "Okt", "Nov": "Nov", "Des": "Dis", "Beri tahu saat tenggat target tabungan mendekat.": "Beritahu apabila tarikh akhir matlamat simpanan semakin dekat."});
+Object.assign(I18N_ES, {"Bonus": "Bono", "Bulan sebelumnya": "Mes anterior", "Bulan berikutnya": "Mes siguiente", "Tambah transaksi": "Añadir transacción", "Warna": "Color", "Jan": "Ene", "Feb": "Feb", "Mar": "Mar", "Apr": "Abr", "Mei": "May", "Jun": "Jun", "Jul": "Jul", "Agu": "Ago", "Sep": "Sep", "Okt": "Oct", "Nov": "Nov", "Des": "Dic"});
+Object.assign(I18N_ZH, {"Bonus": "奖金", "Bulan sebelumnya": "上个月", "Bulan berikutnya": "下个月", "Tambah transaksi": "添加交易", "Warna": "颜色", "Jan": "1月", "Feb": "2月", "Mar": "3月", "Apr": "4月", "Mei": "5月", "Jun": "6月", "Jul": "7月", "Agu": "8月", "Sep": "9月", "Okt": "10月", "Nov": "11月", "Des": "12月"});
+Object.assign(I18N_JA, {"Bonus": "ボーナス", "Bulan sebelumnya": "前の月", "Bulan berikutnya": "次の月", "Tambah transaksi": "取引を追加", "Warna": "色", "Jan": "1月", "Feb": "2月", "Mar": "3月", "Apr": "4月", "Mei": "5月", "Jun": "6月", "Jul": "7月", "Agu": "8月", "Sep": "9月", "Okt": "10月", "Nov": "11月", "Des": "12月"});
+/* Menu kebijakan privasi */
+Object.assign(I18N_EN, {"Kebijakan Privasi": "Privacy Policy", "Baca cara DompetQ menangani datamu.": "Read how DompetQ handles your data.", "Tutup": "Close"});
+Object.assign(I18N_MS, {"Kebijakan Privasi": "Dasar Privasi", "Baca cara DompetQ menangani datamu.": "Baca cara DompetQ mengendalikan data anda.", "Tutup": "Tutup"});
+Object.assign(I18N_ES, {"Kebijakan Privasi": "Política de privacidad", "Baca cara DompetQ menangani datamu.": "Lee cómo DompetQ trata tus datos.", "Tutup": "Cerrar"});
+Object.assign(I18N_ZH, {"Kebijakan Privasi": "隐私政策", "Baca cara DompetQ menangani datamu.": "了解 DompetQ 如何处理你的数据。", "Tutup": "关闭"});
+Object.assign(I18N_JA, {"Kebijakan Privasi": "プライバシーポリシー", "Baca cara DompetQ menangani datamu.": "DompetQ がデータをどのように扱うかをご覧ください。", "Tutup": "閉じる"});
 var I18N_ALL = {en:I18N_EN, ms:I18N_MS, es:I18N_ES, zh:I18N_ZH, ja:I18N_JA};
 /* Frasa dinamis yang menempel pada angka: pasangan per bahasa, diterapkan
    sebelum kamus umum agar frasa utuh (mis. "Lewat budget ") cocok lebih dulu.
@@ -2264,16 +2559,34 @@ var I18N_SUB_ALL = {
        [" terpakai"," 使用済み"],["Sisa ","残り "],
        ["✏️ Atur budget","✏️ 予算を設定"],["🗂️ Edit kategori","🗂️ カテゴリを編集"],["Budget ","予算 "]]
 };
+var I18N_KEYS_CACHE = {}, I18N_VALUES_CACHE = {};
 function translateText(s){
   var lang = (data.settings && data.settings.language) || "id";
+  if(lang === "id") return s;
   var dict = I18N_ALL[lang] || I18N_EN;
   var trimmed = s.trim();
   if(dict[trimmed]) return s.replace(trimmed, dict[trimmed]);
+  if(!I18N_VALUES_CACHE[lang]){
+    I18N_VALUES_CACHE[lang] = {};
+    for(var vk in dict) I18N_VALUES_CACHE[lang][dict[vk]] = true;
+    I18N_KEYS_CACHE[lang] = Object.keys(dict)
+      .filter(function(k){ return k.length >= 3; })
+      .sort(function(a,b){ return b.length - a.length; });
+  }
+  /* Sudah hasil terjemahan: jangan diterjemahkan lagi (mencegah
+     "Sistema" -> "Sistemaa", "Editar" -> "Editarar"). */
+  if(I18N_VALUES_CACHE[lang][trimmed]) return s;
   var out = s;
   var subs = I18N_SUB_ALL[lang] || I18N_SUB_ALL.en;
   for(var i=0;i<subs.length;i++) out = out.split(subs[i][0]).join(subs[i][1]);
-  for(var k in dict){
-    if(k.length >= 4 && out.indexOf(k) !== -1) out = out.split(k).join(dict[k]);
+  var keys = I18N_KEYS_CACHE[lang];
+  for(var ki=0;ki<keys.length;ki++){
+    var k = keys[ki];
+    if(out.indexOf(k) === -1) continue;
+    var escK = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var re = new RegExp("(^|[^A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff])(" + escK +
+      ")(?![A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff])", "g");
+    out = out.replace(re, function(m, pre){ return pre + dict[k]; });
   }
   return out;
 }
@@ -2297,6 +2610,10 @@ function applyLanguage(){
     var dict = I18N_ALL[lang] || I18N_EN;
     document.querySelectorAll("[placeholder]").forEach(function(el){
       if(dict[el.placeholder]) el.placeholder = dict[el.placeholder];
+    });
+    document.querySelectorAll("[aria-label]").forEach(function(el){
+      var al = translateText(el.getAttribute("aria-label"));
+      if(al !== el.getAttribute("aria-label")) el.setAttribute("aria-label", al);
     });
     document.querySelectorAll("[title]").forEach(function(el){
       var tt = translateText(el.title);
