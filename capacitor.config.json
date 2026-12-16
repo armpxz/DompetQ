@@ -1,6 +1,0 @@
-{
-  "appId": "com.moneytracker.app",
-  "appName": "Money Tracker",
-  "webDir": "build",
-  "server": { "androidScheme": "https" }
-}
