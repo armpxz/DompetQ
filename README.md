@@ -2,12 +2,14 @@
 
 Aplikasi Android pencatatan keuangan pribadi dalam Rupiah, tersedia dalam
 6 bahasa (Indonesia, English, Melayu, Español, 中文， 日本語）. Ringan,
-bekerja sepenuhnya offline, dan data tersimpan lokal di HP —
-tanpa server, tanpa akun, tanpa izin internet.
+data keuangan tersimpan lokal di HP dan tetap bisa dipakai offline —
+tanpa server dan tanpa akun. Internet hanya dipakai saat kamu mengetuk
+**Cek pembaruan**, untuk memeriksa dan mengunduh versi terbaru dari
+GitHub Releases langsung di dalam aplikasi.
 
 build with 💕 by Aliffatur
 
-**Versi 1.0.1** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
+**Versi 1.1.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
 
 ## Fitur
 
@@ -25,7 +27,13 @@ build with 💕 by Aliffatur
   tenggat, saran sisihan per bulan, dan ringkasan target terdekat — setoran
   tabungan dicatat terpisah dan tidak mengurangi saldo utama
 - **Ekspor CSV** dan **backup JSON** (termasuk data target tabungan) lewat
-  menu berbagi Android
+  menu berbagi Android sebagai file sungguhan dengan nama file yang benar
+- **Pembaruan dalam aplikasi**: Pengaturan → Tentang → **Cek pembaruan**
+  memeriksa release terbaru di GitHub, menampilkan catatan rilis dan ukuran
+  file, lalu mengunduh dan membuka installer Android langsung dari aplikasi
+  tanpa membuka browser. Ini satu-satunya fitur yang memakai internet
+  (izin `INTERNET`, `ACCESS_NETWORK_STATE`, dan
+  `REQUEST_INSTALL_PACKAGES`); data keuangan tidak pernah dikirim ke mana pun
 
 ## Struktur proyek
 
@@ -34,7 +42,8 @@ build with 💕 by Aliffatur
 ├── app/src/main/
 │   ├── AndroidManifest.xml
 │   ├── assets/index.html          # Seluruh tampilan & logika aplikasi (HTML/CSS/JS)
-│   ├── java/com/dompetq/app/MainActivity.java   # WebView + jembatan berbagi file
+│   ├── java/com/dompetq/app/MainActivity.java   # WebView + jembatan berbagi file & pembaruan
+│   ├── java/com/dompetq/app/ShareFileProvider.java  # Provider file backup/CSV/APK update
 │   └── res/                       # Ikon launcher, nama aplikasi, tema
 ├── build.sh                       # Skrip build APK (tanpa Gradle)
 ├── test/                          # Tes logika aplikasi (Node.js + jsdom)
@@ -76,8 +85,9 @@ npm test
 
 Tes memeriksa perhitungan saldo, total bulanan, grafik, budget, target
 tabungan (buat target, setor, tarik, riwayat, dan penolakan penarikan
-melebihi terkumpul), serta tambah/ubah/hapus transaksi dan kategori
-memakai data contoh.
+melebihi terkumpul), tambah/ubah/hapus transaksi dan kategori, serta
+logika pembaruan dalam aplikasi (perbandingan versi dan panel update
+dengan bridge Android tiruan) memakai data contoh.
 
 ## Catatan keystore
 

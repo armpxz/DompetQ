@@ -13,9 +13,9 @@ import java.io.FileNotFoundException;
 import java.util.Locale;
 
 /**
- * Provider sederhana (tanpa AndroidX) untuk membagikan file backup JSON dan
- * ekspor CSV dari cacheDir/shared lewat content:// URI, supaya nama file
- * tampil benar di aplikasi penerima dan bukan sebagai teks mentah.
+ * Provider sederhana (tanpa AndroidX) untuk membagikan file backup JSON,
+ * ekspor CSV, dan APK pembaruan dari cacheDir/shared lewat content:// URI,
+ * supaya nama file tampil benar di aplikasi penerima dan bukan teks mentah.
  */
 public class ShareFileProvider extends ContentProvider {
 
@@ -94,6 +94,9 @@ public class ShareFileProvider extends ContentProvider {
         }
         if (lower.endsWith(".csv")) {
             return "text/csv";
+        }
+        if (lower.endsWith(".apk")) {
+            return "application/vnd.android.package-archive";
         }
         return "application/octet-stream";
     }

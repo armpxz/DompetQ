@@ -178,7 +178,68 @@ saved = JSON.parse(dom.window.localStorage.getItem('dompetq_v1'));
 check('data tabungan ikut backup JSON', JSON.stringify(saved).includes('savingsGoals') &&
   saved.savingsGoals[0].contributions.length === 3);
 
-// --- bahasa Inggris: nama DompetQ & versi 1.0.1 tidak berubah ---
+// --- pembaruan dalam aplikasi (bridge Android tiruan) ---
+check('compareVersion 1.10.0 > 1.9.9', d.defaultView.compareVersion('1.10.0','1.9.9') > 0);
+check('compareVersion v1.1.0 = 1.1.0', d.defaultView.compareVersion('v1.1.0','1.1.0') === 0);
+check('compareVersion 1.0.1 < 1.1.0', d.defaultView.compareVersion('1.0.1','1.1.0') < 0);
+let checkCalls = 0;
+let downloadArgs = null;
+dom.window.AndroidBridge = {
+  checkForUpdate() { checkCalls++; },
+  downloadAndInstallUpdate(url, version, size) { downloadArgs = [url, version, size]; }
+};
+d.getElementById('checkUpdateBtn').click();
+check('cek pembaruan memanggil bridge, bukan browser', checkCalls === 1);
+check('status memeriksa tampil',
+  d.getElementById('updateStatus').textContent.includes('Memeriksa pembaruan'));
+dom.window.onUpdateCheckResult(JSON.stringify({
+  status: 'update_available', currentVersion: '1.1.0', latestVersion: '1.2.0',
+  releaseName: 'DompetQ v1.2.0', notes: 'Fitur <b>baru</b> & aman',
+  size: 123456,
+  downloadUrl: 'https://github.com/armpxz/DompetQ/releases/download/v1.2.0/DompetQ.apk'
+}));
+check('panel update tersedia tampil',
+  d.getElementById('updateStatus').textContent.includes('Pembaruan tersedia: versi 1.2.0'),
+  d.getElementById('updateStatus').textContent);
+check('ukuran file update tampil',
+  d.getElementById('updateMeta').textContent.includes('120,6 KB'),
+  d.getElementById('updateMeta').textContent);
+check('catatan rilis tampil sebagai teks aman (HTML tidak dieksekusi)',
+  d.getElementById('updateNotes').textContent.includes('Fitur <b>baru</b> & aman') &&
+  d.getElementById('updateNotes').querySelector('b') === null);
+check('tombol unduh & install tampil',
+  d.getElementById('updateDownloadBtn').style.display === 'block');
+d.getElementById('updateDownloadBtn').click();
+check('unduh memanggil bridge dengan URL, versi, ukuran',
+  downloadArgs !== null && downloadArgs[1] === '1.2.0' && downloadArgs[2] === 123456 &&
+  downloadArgs[0].endsWith('/DompetQ.apk'),
+  JSON.stringify(downloadArgs));
+dom.window.onUpdateDownloadProgress(42);
+check('progress unduhan 42% tampil',
+  d.getElementById('updateStatus').textContent.includes('42%') &&
+  d.getElementById('updateProgressBar').style.width === '42%');
+dom.window.onUpdateDownloadError('Koneksi terputus');
+check('error unduhan tampil dan tombol unduh aktif lagi',
+  d.getElementById('updateStatus').textContent.includes('Gagal mengunduh') &&
+  d.getElementById('updateDownloadBtn').disabled === false);
+dom.window.onUpdateCheckResult(JSON.stringify({
+  status: 'up_to_date', currentVersion: '1.1.0', latestVersion: '1.1.0'
+}));
+check('status sudah versi terbaru tampil',
+  d.getElementById('updateStatus').textContent.includes('Sudah versi terbaru (1.1.0)'));
+dom.window.onUpdateCheckResult(JSON.stringify({
+  status: 'error', currentVersion: '1.1.0', message: 'Tidak ada koneksi internet.'
+}));
+check('error cek pembaruan tampil dengan tombol coba lagi',
+  d.getElementById('updateStatus').textContent.includes('Gagal memeriksa') &&
+  d.getElementById('updateRetryBtn').style.display === 'block');
+delete dom.window.AndroidBridge;
+d.getElementById('checkUpdateBtn').click();
+check('tanpa bridge Android tampil pesan fallback + tombol release',
+  d.getElementById('updateStatus').textContent.includes('hanya tersedia di aplikasi Android') &&
+  d.getElementById('updateOpenReleaseBtn').style.display === 'block');
+
+// --- bahasa Inggris: nama DompetQ & versi 1.1.0 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -188,7 +249,7 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 1.0.1', dEn.body.textContent.includes('Version 1.0.1'));
+check('EN: versi Version 1.1.0', dEn.body.textContent.includes('Version 1.1.0'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
 
