@@ -11,7 +11,7 @@ build with 💕 by Aliffatur
 - **Saldo saat ini** dari saldo awal + seluruh pemasukan − pengeluaran
 - **Catat, ubah, hapus transaksi** pemasukan dan pengeluaran
 - **Budget bulanan per kategori** dengan progress bar, peringatan kuning saat
-  terpakai ≥80% dan merah saat melewati batas, plus salin budget bulan lalu
+  terpakai ≥80% dan merah saat melewati batas, plus salin budget bulan lalu, dan edit kategori budget (nama, ikon, warna) langsung dari tab Budget
 - **Kategori** pemasukan & pengeluaran yang bisa ditambah/diubah/dihapus,
   lengkap dengan pilihan ikon dan warna
 - **Grafik donut** pengeluaran per kategori bulan berjalan

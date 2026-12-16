@@ -88,6 +88,8 @@ firstTx.click();
 check('tombol hapus tampil saat edit', d.getElementById('txDeleteBtn').style.display !== 'none');
 const before = JSON.parse(dom.window.localStorage.getItem('keuangan_pribadi_v1')).transactions.length;
 d.getElementById('txDeleteBtn').click();
+check('dialog konfirmasi tampil', d.getElementById('confirmOverlay').classList.contains('open'));
+d.getElementById('confirmOkBtn').click();
 saved = JSON.parse(dom.window.localStorage.getItem('keuangan_pribadi_v1'));
 check('transaksi terhapus', saved.transactions.length === before - 1);
 
