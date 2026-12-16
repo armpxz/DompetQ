@@ -1,6 +1,7 @@
 package com.dompetq.app;
 
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Intent;
 import android.net.Uri;
 import android.webkit.ValueCallback;
@@ -12,6 +13,10 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
+
 public class MainActivity extends Activity {
 
     private WebView webView;
@@ -22,18 +27,55 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void shareText(String filename, String content, String mime) {
             runOnUiThread(() -> {
+                // Bagikan sebagai FILE sungguhan (bukan EXTRA_TEXT) supaya
+                // nama file backup/CSV tampil benar di aplikasi penerima.
+                String safeName = sanitizeFilename(filename);
+                File dir = ShareFileProvider.sharedDir(getCacheDir());
+                File file = new File(dir, safeName);
                 try {
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType(mime != null ? mime : "text/plain");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, filename);
-                    intent.putExtra(Intent.EXTRA_TEXT, content);
-                    startActivity(Intent.createChooser(intent, "Bagikan / simpan " + filename));
+                    if (!dir.exists() && !dir.mkdirs()) {
+                        throw new java.io.IOException("folder cache tidak bisa dibuat");
+                    }
+                    try (FileOutputStream out = new FileOutputStream(file)) {
+                        out.write((content != null ? content : "")
+                                .getBytes(StandardCharsets.UTF_8));
+                    }
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this,
+                            "Gagal membuat file " + safeName,
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+                Uri uri = new Uri.Builder()
+                        .scheme("content")
+                        .authority(ShareFileProvider.AUTHORITY)
+                        .appendPath("shared")
+                        .appendPath(safeName)
+                        .build();
+                Intent intent = new Intent(Intent.ACTION_SEND);
+                intent.setType(mime != null && !mime.isEmpty() ? mime
+                        : (safeName.endsWith(".json") ? "application/json" : "text/plain"));
+                intent.putExtra(Intent.EXTRA_STREAM, uri);
+                intent.putExtra(Intent.EXTRA_SUBJECT, safeName);
+                intent.setClipData(ClipData.newRawUri(safeName, uri));
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                try {
+                    startActivity(Intent.createChooser(intent, "Bagikan / simpan " + safeName));
                 } catch (Exception e) {
                     Toast.makeText(MainActivity.this,
                             "Tidak ada aplikasi untuk membagikan file ini",
                             Toast.LENGTH_LONG).show();
                 }
             });
+        }
+
+        private String sanitizeFilename(String filename) {
+            String name = filename != null ? new File(filename).getName() : "";
+            name = name.replaceAll("[^A-Za-z0-9._-]", "_");
+            if (name.isEmpty() || name.equals(".") || name.equals("..")) {
+                name = "dompetq-backup.json";
+            }
+            return name;
         }
 
         @JavascriptInterface

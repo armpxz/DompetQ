@@ -7,7 +7,7 @@ tanpa server, tanpa akun, tanpa izin internet.
 
 build with 💕 by Aliffatur
 
-**Versi 1.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
+**Versi 1.0.1** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
 
 ## Fitur
 

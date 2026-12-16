@@ -53,13 +53,14 @@ echo "== aapt2 link"
   -I "$ANDROID_JAR" \
   --manifest "$APP/AndroidManifest.xml" \
   -A "$APP/assets" \
-  --version-code 1 --version-name "1.0" \
+  --version-code 2 --version-name "1.0.1" \
   --min-sdk-version 24 --target-sdk-version 34 \
   "$OUT/res.zip"
 
 echo "== javac"
 javac -source 17 -target 17 -cp "$ANDROID_JAR" -d "$OUT/classes" \
-  "$APP/java/com/dompetq/app/MainActivity.java"
+  "$APP/java/com/dompetq/app/MainActivity.java" \
+  "$APP/java/com/dompetq/app/ShareFileProvider.java"
 
 echo "== d8"
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 24 --output "$OUT/dex" \
