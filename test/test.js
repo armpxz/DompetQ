@@ -178,7 +178,7 @@ saved = JSON.parse(dom.window.localStorage.getItem('dompetq_v1'));
 check('data tabungan ikut backup JSON', JSON.stringify(saved).includes('savingsGoals') &&
   saved.savingsGoals[0].contributions.length === 3);
 
-// --- bahasa Inggris: nama DompetQ & versi 2.0 tidak berubah ---
+// --- bahasa Inggris: nama DompetQ & versi 1.0 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -188,7 +188,7 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 2.0', dEn.body.textContent.includes('Version 2.0'));
+check('EN: versi Version 1.0', dEn.body.textContent.includes('Version 1.0'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
 

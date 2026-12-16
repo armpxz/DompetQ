@@ -7,6 +7,8 @@ tanpa server, tanpa akun, tanpa izin internet.
 
 build with 💕 by Aliffatur
 
+**Versi 1.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
+
 ## Fitur
 
 - **Saldo saat ini** dari saldo awal + seluruh pemasukan − pengeluaran
