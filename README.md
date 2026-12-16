@@ -1,0 +1,84 @@
+# 💰 Keuangan Pribadi
+
+Aplikasi Android pencatatan keuangan pribadi dalam Bahasa Indonesia dan Rupiah.
+Ringan (APK ±53 KB), bekerja sepenuhnya offline, dan data tersimpan lokal di HP —
+tanpa server, tanpa akun, tanpa izin internet.
+
+build with 💕 by Xelivu
+
+## Fitur
+
+- **Saldo saat ini** dari saldo awal + seluruh pemasukan − pengeluaran
+- **Catat, ubah, hapus transaksi** pemasukan dan pengeluaran
+- **Budget bulanan per kategori** dengan progress bar, peringatan kuning saat
+  terpakai ≥80% dan merah saat melewati batas, plus salin budget bulan lalu
+- **Kategori** pemasukan & pengeluaran yang bisa ditambah/diubah/dihapus,
+  lengkap dengan pilihan ikon dan warna
+- **Grafik donut** pengeluaran per kategori bulan berjalan
+- **Grafik batang** pemasukan vs pengeluaran 6 bulan terakhir
+- **Pencarian dan filter** transaksi berdasarkan jenis atau kategori
+- **Navigasi antarbulan** untuk melihat riwayat bulan-bulan sebelumnya
+- **Ekspor CSV** dan **backup JSON** lewat menu berbagi Android
+
+## Struktur proyek
+
+```
+.
+├── app/src/main/
+│   ├── AndroidManifest.xml
+│   ├── assets/index.html          # Seluruh tampilan & logika aplikasi (HTML/CSS/JS)
+│   ├── java/com/keuanganpribadi/app/MainActivity.java   # WebView + jembatan berbagi file
+│   └── res/                       # Ikon launcher, nama aplikasi, tema
+├── build.sh                       # Skrip build APK (tanpa Gradle)
+├── test/                          # Tes logika aplikasi (Node.js + jsdom)
+└── .github/workflows/build-apk.yml  # Build APK otomatis di GitHub Actions
+```
+
+Package: `com.keuanganpribadi.app` · minSdk 24 (Android 7.0) · targetSdk 34
+
+## Cara build
+
+Butuh **JDK 17** dan **Android SDK** (platform + build-tools). Build memakai
+`aapt2`, `javac`, `d8`, `zipalign`, dan `apksigner` langsung, tanpa Gradle.
+
+```bash
+export JAVA_HOME=/path/ke/jdk17        # sesuaikan
+export ANDROID_HOME=/path/ke/android-sdk
+chmod +x build.sh
+./build.sh
+```
+
+Hasilnya `KeuanganPribadi.apk` di folder ini, sudah ditandatangani dan terverifikasi.
+Skrip otomatis mencari build-tools dan platform yang terpasang (mengutamakan
+build-tools 34.0.0 dan android-34).
+
+### Build otomatis di GitHub
+
+Setiap push ke branch `main`, GitHub Actions menjalankan workflow
+**Build APK** dan mengunggah hasilnya sebagai artifact bernama
+`KeuanganPribadi-apk`. Buka tab **Actions** di repo untuk mengunduhnya.
+Workflow juga bisa dijalankan manual lewat tombol **Run workflow**.
+
+## Tes
+
+```bash
+cd test
+npm install
+npm test
+```
+
+Tes memeriksa perhitungan saldo, total bulanan, grafik, budget, serta
+tambah/ubah/hapus transaksi dan kategori memakai data contoh.
+
+## Catatan keystore
+
+`build.sh` membuat `keystore.jks` otomatis saat build pertama dan memakainya
+ulang untuk build berikutnya, supaya APK versi baru bisa menimpa (update)
+versi lama tanpa menghapus data. File keystore **tidak** disertakan di repo
+ini dan sudah masuk `.gitignore` — jangan pernah mengunggahnya ke GitHub.
+APK yang dibangun dengan keystore berbeda tidak bisa menimpa APK lama;
+aplikasi lama harus dihapus dulu.
+
+## Lisensi
+
+[MIT](LICENSE)

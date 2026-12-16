@@ -1,0 +1,28 @@
+# Hasil build
+/build/
+*.apk
+*.aab
+*.idsig
+
+# Keystore penandatanganan — JANGAN pernah diunggah ke GitHub
+*.jks
+*.keystore
+keystore.properties
+
+# Android / Gradle
+.gradle/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Node (untuk tes)
+node_modules/
+package-lock.json
+
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
