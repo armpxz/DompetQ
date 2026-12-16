@@ -9,7 +9,7 @@ untuk notifikasi pembaruan bila kamu mengizinkannya.
 
 build with 💕 by Aliffatur
 
-**Versi 1.2.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
+**Versi 1.3.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
 
 ## Fitur
 
@@ -20,7 +20,10 @@ build with 💕 by Aliffatur
 - **Kategori** pemasukan & pengeluaran yang bisa ditambah/diubah/dihapus,
   lengkap dengan pilihan ikon dan warna
 - **Grafik donut** pengeluaran per kategori bulan berjalan
-- **Grafik batang** pemasukan vs pengeluaran 6 bulan terakhir
+- **Grafik batang** pemasukan vs pengeluaran dengan pilihan waktu:
+  minggu ini, bulan ini, 3 bulan terakhir, 6 bulan terakhir, atau tahun
+  ini, lengkap dengan total pemasukan, total pengeluaran, dan
+  surplus/defisit rentang terpilih
 - **Pencarian dan filter** transaksi berdasarkan jenis atau kategori
 - **Navigasi antarbulan** untuk melihat riwayat bulan-bulan sebelumnya
 - **Target tabungan** dengan setoran/penarikan dan riwayatnya, progres,
@@ -37,8 +40,10 @@ build with 💕 by Aliffatur
   terlampaui, dan pengingat tenggat target tabungan. Ini **bukan push
   server/FCM**: aplikasi sendiri memeriksa secara berkala tiap ±12 jam
   memakai JobScheduler Android (job pembaruan butuh jaringan, pengingat
-  budget/tabungan dievaluasi lokal dari data di HP). Izin notifikasi
-  Android 13+ hanya diminta saat kamu mengaktifkan saklarnya. Izin yang
+  budget/tabungan dievaluasi lokal dari data di HP). Saat pertama kali dibuka setelah install, aplikasi
+  menampilkan penjelasan singkat lalu meminta izin notifikasi Android
+  13+ (boleh dilewati; saklarnya tetap bisa diubah kapan saja di
+  Pengaturan → Notifikasi). Izin yang
   dipakai: `INTERNET` dan `ACCESS_NETWORK_STATE` (cek/unduh pembaruan),
   `REQUEST_INSTALL_PACKAGES` (install pembaruan), `POST_NOTIFICATIONS`
   (menampilkan notifikasi), dan `RECEIVE_BOOT_COMPLETED` (jadwal

@@ -19,7 +19,7 @@ const seed = {
   budgets: {"2026-12": {"exp-makanan": 500000, "exp-transportasi": 600000}}
 };
 
-function makeDom(withSeed, seedObj) {
+function makeDom(withSeed, seedObj, bridgeObj) {
   return new JSDOM(html, {
     url: 'https://localhost/index.html',
     runScripts: 'dangerously',
@@ -27,6 +27,7 @@ function makeDom(withSeed, seedObj) {
     beforeParse(window) {
       window.confirm = () => true;
       window.scrollTo = () => {};
+      if (bridgeObj) window.AndroidBridge = bridgeObj;
       if (withSeed) window.localStorage.setItem('dompetq_v1', JSON.stringify(seedObj || seed));
     }
   });
@@ -193,13 +194,13 @@ check('cek pembaruan memanggil bridge, bukan browser', checkCalls === 1);
 check('status memeriksa tampil',
   d.getElementById('updateStatus').textContent.includes('Memeriksa pembaruan'));
 dom.window.onUpdateCheckResult(JSON.stringify({
-  status: 'update_available', currentVersion: '1.2.0', latestVersion: '1.2.0',
-  releaseName: 'DompetQ v1.2.0', notes: 'Fitur <b>baru</b> & aman',
+  status: 'update_available', currentVersion: '1.3.0', latestVersion: '1.3.0',
+  releaseName: 'DompetQ v1.3.0', notes: 'Fitur <b>baru</b> & aman',
   size: 123456,
-  downloadUrl: 'https://github.com/armpxz/DompetQ/releases/download/v1.2.0/DompetQ.apk'
+  downloadUrl: 'https://github.com/armpxz/DompetQ/releases/download/v1.3.0/DompetQ.apk'
 }));
 check('panel update tersedia tampil',
-  d.getElementById('updateStatus').textContent.includes('Pembaruan tersedia: versi 1.2.0'),
+  d.getElementById('updateStatus').textContent.includes('Pembaruan tersedia: versi 1.3.0'),
   d.getElementById('updateStatus').textContent);
 check('ukuran file update tampil',
   d.getElementById('updateMeta').textContent.includes('120,6 KB'),
@@ -211,7 +212,7 @@ check('tombol unduh & install tampil',
   d.getElementById('updateDownloadBtn').style.display === 'block');
 d.getElementById('updateDownloadBtn').click();
 check('unduh memanggil bridge dengan URL, versi, ukuran',
-  downloadArgs !== null && downloadArgs[1] === '1.2.0' && downloadArgs[2] === 123456 &&
+  downloadArgs !== null && downloadArgs[1] === '1.3.0' && downloadArgs[2] === 123456 &&
   downloadArgs[0].endsWith('/DompetQ.apk'),
   JSON.stringify(downloadArgs));
 dom.window.onUpdateDownloadProgress(42);
@@ -223,12 +224,12 @@ check('error unduhan tampil dan tombol unduh aktif lagi',
   d.getElementById('updateStatus').textContent.includes('Gagal mengunduh') &&
   d.getElementById('updateDownloadBtn').disabled === false);
 dom.window.onUpdateCheckResult(JSON.stringify({
-  status: 'up_to_date', currentVersion: '1.2.0', latestVersion: '1.2.0'
+  status: 'up_to_date', currentVersion: '1.3.0', latestVersion: '1.3.0'
 }));
 check('status sudah versi terbaru tampil',
-  d.getElementById('updateStatus').textContent.includes('Sudah versi terbaru (1.2.0)'));
+  d.getElementById('updateStatus').textContent.includes('Sudah versi terbaru (1.3.0)'));
 dom.window.onUpdateCheckResult(JSON.stringify({
-  status: 'error', currentVersion: '1.2.0', message: 'Tidak ada koneksi internet.'
+  status: 'error', currentVersion: '1.3.0', message: 'Tidak ada koneksi internet.'
 }));
 check('error cek pembaruan tampil dengan tombol coba lagi',
   d.getElementById('updateStatus').textContent.includes('Gagal memeriksa') &&
@@ -307,7 +308,7 @@ dom.window.refreshNotificationPermission();
 check('notifikasi: tanpa bridge tampil pesan khusus Android',
   d.getElementById('notifPermissionStatus').textContent.includes('hanya tersedia di aplikasi Android'));
 
-// --- bahasa Inggris: nama DompetQ & versi 1.2.0 tidak berubah ---
+// --- bahasa Inggris: nama DompetQ & versi 1.3.0 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -317,7 +318,7 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 1.2.0', dEn.body.textContent.includes('Version 1.2.0'));
+check('EN: versi Version 1.3.0', dEn.body.textContent.includes('Version 1.3.0'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
 
@@ -419,6 +420,193 @@ check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textCon
         dS.getElementById('surplusMonth').textContent);
     }
   }
+
+
+  // --- izin notifikasi saat pertama kali dibuka ---
+  function firstLaunchSeed() {
+    const sd = JSON.parse(JSON.stringify(seed));
+    sd.settings = {theme:'system', textSize:'normal', hideBalance:false,
+      compactAmount:false, language:'id',
+      notifications:{master:true, update:true, budget:true, savings:true}};
+    return sd;
+  }
+  // pengguna baru: penjelasan tampil, Izinkan meminta izin bridge
+  let flRequests = 0;
+  const flBridge = {
+    notificationPermissionStatus() { return 'not_asked'; },
+    requestNotificationPermission() { flRequests++; },
+    syncNotificationData() {}, openAppSettings() {}
+  };
+  const domFL = makeDom(true, firstLaunchSeed(), flBridge);
+  const dFL = domFL.window.document;
+  check('first launch: penjelasan izin tampil sekali di awal',
+    dFL.getElementById('firstLaunchOverlay').classList.contains('open') &&
+    dFL.getElementById('firstLaunchMessage').textContent.includes('budget yang mendekati batas'));
+  dFL.getElementById('firstLaunchAllowBtn').click();
+  check('first launch: Izinkan memanggil permintaan izin bridge', flRequests === 1);
+  check('first launch: dialog tertutup setelah Izinkan',
+    !dFL.getElementById('firstLaunchOverlay').classList.contains('open'));
+  let flSaved = JSON.parse(domFL.window.localStorage.getItem('dompetq_v1'));
+  check('first launch: penanda sudah diminta tersimpan',
+    flSaved.settings.notifPermissionAsked === true);
+  // buka ulang dengan data tersimpan: tidak tampil lagi
+  const domFL2 = makeDom(true, flSaved, flBridge);
+  check('first launch: buka ulang tidak menampilkan lagi',
+    !domFL2.window.document.getElementById('firstLaunchOverlay').classList.contains('open'));
+  // Lewati: tertutup, tanpa meminta izin, tidak tampil lagi
+  let skipRequests = 0;
+  const skipBridge = {
+    notificationPermissionStatus() { return 'not_asked'; },
+    requestNotificationPermission() { skipRequests++; },
+    syncNotificationData() {}, openAppSettings() {}
+  };
+  const domSkip = makeDom(true, firstLaunchSeed(), skipBridge);
+  const dSkip = domSkip.window.document;
+  check('first launch: dialog tampil untuk skenario Lewati',
+    dSkip.getElementById('firstLaunchOverlay').classList.contains('open'));
+  dSkip.getElementById('firstLaunchSkipBtn').click();
+  const skipSaved = JSON.parse(domSkip.window.localStorage.getItem('dompetq_v1'));
+  check('first launch: Lewati menutup tanpa meminta izin',
+    skipRequests === 0 &&
+    !dSkip.getElementById('firstLaunchOverlay').classList.contains('open') &&
+    skipSaved.settings.notifPermissionAsked === true);
+  const domSkip2 = makeDom(true, skipSaved, skipBridge);
+  check('first launch: setelah Lewati buka ulang tidak tampil',
+    !domSkip2.window.document.getElementById('firstLaunchOverlay').classList.contains('open'));
+  // pengguna lama yang izinnya sudah diberikan / pernah ditolak: tidak diganggu
+  for (const st of ['granted', 'denied']) {
+    const b = { notificationPermissionStatus() { return st; },
+      requestNotificationPermission() {}, syncNotificationData() {}, openAppSettings() {} };
+    const domOld = makeDom(true, firstLaunchSeed(), b);
+    check('first launch: status ' + st + ' tidak menampilkan dialog',
+      !domOld.window.document.getElementById('firstLaunchOverlay').classList.contains('open') &&
+      JSON.parse(domOld.window.localStorage.getItem('dompetq_v1')).settings.notifPermissionAsked === true);
+  }
+  // tanpa bridge (web): tidak tampil
+  const domWeb = makeDom(true, firstLaunchSeed());
+  check('first launch: tanpa bridge Android tidak tampil',
+    !domWeb.window.document.getElementById('firstLaunchOverlay').classList.contains('open'));
+
+  // --- pilihan waktu perbandingan pemasukan vs pengeluaran ---
+  function isoLocal(dt) {
+    return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') +
+      '-' + String(dt.getDate()).padStart(2,'0');
+  }
+  const tNow = new Date(); tNow.setHours(0,0,0,0);
+  const monday = new Date(tNow); monday.setDate(tNow.getDate() - ((tNow.getDay()+6) % 7));
+  const rangeTxs = [
+    {id:'r1',type:'income',amount:1000000,categoryId:'inc-gaji',date:isoLocal(tNow),note:'',createdAt:1},
+    {id:'r2',type:'expense',amount:200000,categoryId:'exp-makanan',date:isoLocal(tNow),note:'',createdAt:2},
+    {id:'r3',type:'expense',amount:50000,categoryId:'exp-makanan',date:isoLocal(monday),note:'',createdAt:3},
+    {id:'r4',type:'income',amount:2000000,categoryId:'inc-gaji',
+     date:isoLocal(new Date(tNow.getFullYear(), tNow.getMonth(), 1)),note:'',createdAt:4},
+    {id:'r5',type:'expense',amount:300000,categoryId:'exp-makanan',
+     date:isoLocal(new Date(tNow.getFullYear(), tNow.getMonth()-1, 15)),note:'',createdAt:5},
+    {id:'r6',type:'income',amount:4000000,categoryId:'inc-gaji',
+     date:isoLocal(new Date(tNow.getFullYear(), tNow.getMonth()-2, 15)),note:'',createdAt:6},
+    {id:'r7',type:'expense',amount:600000,categoryId:'exp-makanan',
+     date:isoLocal(new Date(tNow.getFullYear(), tNow.getMonth()-5, 15)),note:'',createdAt:7},
+    {id:'r8',type:'income',amount:8000000,categoryId:'inc-gaji',
+     date:isoLocal(new Date(tNow.getFullYear(), 0, 15)),note:'',createdAt:8},
+    {id:'r9',type:'expense',amount:700000,categoryId:'exp-makanan',
+     date:isoLocal(new Date(tNow.getFullYear()-1, 11, 15)),note:'',createdAt:9}];
+  function expectedRange(range) {
+    let start, end;
+    if (range === 'week') {
+      start = new Date(monday); end = new Date(monday); end.setDate(monday.getDate()+6);
+    } else if (range === 'month') {
+      start = new Date(tNow.getFullYear(), tNow.getMonth(), 1);
+      end = new Date(tNow.getFullYear(), tNow.getMonth()+1, 0);
+    } else if (range === 'year') {
+      start = new Date(tNow.getFullYear(), 0, 1);
+      end = new Date(tNow.getFullYear(), 11, 31);
+    } else {
+      const n = range === '3months' ? 3 : 6;
+      start = new Date(tNow.getFullYear(), tNow.getMonth()-(n-1), 1);
+      end = new Date(tNow.getFullYear(), tNow.getMonth()+1, 0);
+    }
+    const sIso = isoLocal(start), eIso = isoLocal(end);
+    let inc = 0, exp = 0;
+    for (const t of rangeTxs) {
+      if (t.date >= sIso && t.date <= eIso) {
+        if (t.type === 'income') inc += t.amount; else exp += t.amount;
+      }
+    }
+    return {inc, exp, diff: inc-exp};
+  }
+  function fmtExpected(n) {
+    return 'Rp' + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+  function rangeSeed(lang, range) {
+    return { initialBalance:0, categories:seed.categories, transactions:rangeTxs,
+      budgets:{}, savingsGoals:[],
+      settings:{theme:'system',textSize:'normal',hideBalance:false,compactAmount:false,
+        language:lang, notifPermissionAsked:true, compareRange:range,
+        notifications:{master:true,update:true,budget:true,savings:true}} };
+  }
+  const domRange = makeDom(true, rangeSeed('id', undefined));
+  const dRange = domRange.window.document;
+  check('rentang: default 6 bulan terakhir aktif',
+    dRange.querySelector('[data-range="6months"]').classList.contains('active') &&
+    dRange.getElementById('barTitle').textContent.includes('6 bulan terakhir') &&
+    dRange.querySelectorAll('#barBox .bar-col').length === 6);
+  for (const range of ['week','month','3months','6months','year']) {
+    dRange.querySelector('[data-range="' + range + '"]').click();
+    const exp = expectedRange(range);
+    const sumTxt = dRange.getElementById('rangeSummary').textContent;
+    check('rentang ' + range + ': total pemasukan/pengeluaran/selisih benar',
+      sumTxt.includes(fmtExpected(exp.inc)) && sumTxt.includes(fmtExpected(exp.exp)) &&
+      sumTxt.includes(fmtExpected(exp.diff)) &&
+      sumTxt.includes(exp.diff >= 0 ? 'Surplus' : 'Defisit'),
+      sumTxt + ' | expected ' + JSON.stringify(exp));
+    check('rentang ' + range + ': pilihan tersimpan',
+      JSON.parse(domRange.window.localStorage.getItem('dompetq_v1')).settings.compareRange === range);
+  }
+  check('rentang: judul tahun ini tidak mengklaim 6 bulan',
+    dRange.getElementById('barTitle').textContent.includes('Tahun ini') &&
+    !dRange.getElementById('barTitle').textContent.includes('6 bulan'));
+  check('rentang: grafik tahun ini 12 kolom',
+    dRange.querySelectorAll('#barBox .bar-col').length === 12);
+  dRange.querySelector('[data-range="week"]').click();
+  check('rentang: grafik minggu ini 7 kolom per hari',
+    dRange.querySelectorAll('#barBox .bar-col').length === 7 &&
+    dRange.getElementById('barBox').textContent.includes('Sen'));
+  dRange.querySelector('[data-range="month"]').click();
+  const daysInMonth = new Date(tNow.getFullYear(), tNow.getMonth()+1, 0).getDate();
+  check('rentang: grafik bulan ini per minggu',
+    dRange.querySelectorAll('#barBox .bar-col').length === Math.ceil(daysInMonth/7));
+  // pilihan terakhir dipakai lagi saat dibuka kembali
+  dRange.querySelector('[data-range="year"]').click();
+  const rangeSaved = JSON.parse(domRange.window.localStorage.getItem('dompetq_v1'));
+  const domRange2 = makeDom(true, rangeSaved);
+  check('rentang: pilihan tersimpan dipakai saat buka ulang',
+    domRange2.window.document.querySelector('[data-range="year"]').classList.contains('active') &&
+    domRange2.window.document.getElementById('barTitle').textContent.includes('Tahun ini'));
+  // label terjemah Inggris & Mandarin
+  const domRangeEn = makeDom(true, rangeSeed('en', 'week'));
+  const dRangeEn = domRangeEn.window.document;
+  check('rentang EN: chip, judul, ringkasan Inggris',
+    dRangeEn.querySelector('[data-range="week"]').textContent.includes('This week') &&
+    dRangeEn.getElementById('barTitle').textContent.includes('Income vs expenses · This week') &&
+    dRangeEn.getElementById('rangeSummary').textContent.includes('Total income'),
+    dRangeEn.getElementById('barTitle').textContent + ' | ' +
+    dRangeEn.getElementById('rangeSummary').textContent);
+  const domRangeZh = makeDom(true, rangeSeed('zh', 'year'));
+  const dRangeZh = domRangeZh.window.document;
+  check('rentang ZH: chip, judul, ringkasan Mandarin',
+    dRangeZh.querySelector('[data-range="year"]').textContent.includes('今年') &&
+    dRangeZh.getElementById('barTitle').textContent.includes('收入与支出 · 今年') &&
+    dRangeZh.getElementById('rangeSummary').textContent.includes('收入总计'),
+    dRangeZh.getElementById('barTitle').textContent + ' | ' +
+    dRangeZh.getElementById('rangeSummary').textContent);
+  // dialog first launch terjemah Inggris
+  const flEnSeed = firstLaunchSeed(); flEnSeed.settings.language = 'en';
+  const domFLEn = makeDom(true, flEnSeed, flBridge);
+  check('first launch EN: judul & tombol Inggris',
+    domFLEn.window.document.getElementById('firstLaunchTitle').textContent.includes('Allow notifications?') &&
+    domFLEn.window.document.getElementById('firstLaunchSkipBtn').textContent.includes('Skip') &&
+    domFLEn.window.document.getElementById('firstLaunchAllowBtn').textContent.trim() === 'Allow',
+    domFLEn.window.document.getElementById('firstLaunchTitle').textContent);
 
   console.log(fails === 0 ? '\nSEMUA TES LULUS' : '\n' + fails + ' TES GAGAL');
   process.exit(fails ? 1 : 0);
