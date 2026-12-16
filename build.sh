@@ -43,7 +43,7 @@ echo "android.jar: $ANDROID_JAR"
 APP="app/src/main"
 OUT="build"
 rm -rf "$OUT"
-mkdir -p "$OUT/classes" "$OUT/dex"
+mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/gen"
 
 echo "== aapt2 compile resources"
 "$BT/aapt2" compile --dir "$APP/res" -o "$OUT/res.zip"
@@ -53,8 +53,9 @@ echo "== aapt2 link"
   -I "$ANDROID_JAR" \
   --manifest "$APP/AndroidManifest.xml" \
   -A "$APP/assets" \
-  --version-code 6 --version-name "1.3.0" \
+  --version-code 7 --version-name "1.4.0" \
   --min-sdk-version 24 --target-sdk-version 34 \
+  --java "$OUT/gen" \
   "$OUT/res.zip"
 
 echo "== javac"
@@ -62,7 +63,9 @@ javac -encoding UTF-8 -source 17 -target 17 -cp "$ANDROID_JAR" -d "$OUT/classes"
   "$APP/java/com/dompetq/app/MainActivity.java" \
   "$APP/java/com/dompetq/app/ShareFileProvider.java" \
   "$APP/java/com/dompetq/app/NotificationHelper.java" \
-  "$APP/java/com/dompetq/app/NotificationJobService.java"
+  "$APP/java/com/dompetq/app/NotificationJobService.java" \
+  "$APP/java/com/dompetq/app/DompetQWidgetProvider.java" \
+  "$OUT/gen/com/dompetq/app/R.java"
 
 echo "== d8"
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 24 --output "$OUT/dex" \

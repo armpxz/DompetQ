@@ -308,7 +308,7 @@ dom.window.refreshNotificationPermission();
 check('notifikasi: tanpa bridge tampil pesan khusus Android',
   d.getElementById('notifPermissionStatus').textContent.includes('hanya tersedia di aplikasi Android'));
 
-// --- bahasa Inggris: nama DompetQ & versi 1.3.0 tidak berubah ---
+// --- bahasa Inggris: nama DompetQ & versi 1.4.0 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -318,9 +318,102 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 1.3.0', dEn.body.textContent.includes('Version 1.3.0'));
+check('EN: versi Version 1.4.0', dEn.body.textContent.includes('Version 1.4.0'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
+
+
+// --- widget layar utama: payload sync & aksi peluncuran ---
+(function(){
+  const nowW = new Date();
+  const mkW = nowW.getFullYear() + '-' + String(nowW.getMonth()+1).padStart(2,'0');
+  const todayW = mkW + '-' + String(nowW.getDate()).padStart(2,'0');
+  function widgetSeed(lang, hide) {
+    return {
+      initialBalance: 1000000,
+      categories: seed.categories,
+      transactions: [
+        {id:'w1',type:'income',amount:5000000,categoryId:'inc-gaji',date:todayW,note:'',createdAt:1},
+        {id:'w2',type:'expense',amount:75000,categoryId:'exp-makanan',date:todayW,note:'',createdAt:2},
+        {id:'w3',type:'expense',amount:540000,categoryId:'exp-transportasi',date:todayW,note:'',createdAt:3}],
+      budgets: {[mkW]: {'exp-makanan': 500000, 'exp-transportasi': 600000}},
+      savingsGoals: [
+        {id:'wg1',name:'Motor baru',target:20000000,deadline:'',icon:'🏍️',color:'#0e7a5f',
+         createdAt:1,contributions:[{id:'wc1',type:'deposit',amount:5000000,date:todayW,note:'',createdAt:1}]},
+        {id:'wg2',name:'Dana darurat',target:1000000,deadline:'',icon:'🎯',color:'#0e7a5f',
+         createdAt:2,contributions:[{id:'wc2',type:'deposit',amount:1000000,date:todayW,note:'',createdAt:2}]}],
+      settings: {theme:'dark',textSize:'normal',hideBalance:!!hide,compactAmount:false,
+        language:lang,notifPermissionAsked:true,
+        notifications:{master:true,update:true,budget:true,savings:true}}
+    };
+  }
+  let widgetPayloads = [];
+  const widgetBridge = {
+    syncNotificationData(json) { widgetPayloads.push(JSON.parse(json)); },
+    notificationPermissionStatus() { return 'granted'; },
+    requestNotificationPermission() {}, openAppSettings() {}
+  };
+  const domW = makeDom(true, widgetSeed('en', false), widgetBridge);
+  const dW = domW.window.document;
+  const wp = widgetPayloads[widgetPayloads.length - 1].widget;
+  check('widget: payload ada & bahasa/tema ikut', !!wp && wp.language === 'en' && wp.theme === 'dark',
+    JSON.stringify(wp).slice(0,200));
+  check('widget: saldo Rp5.385.000', wp.balanceText === 'Rp5.385.000', wp.balanceText);
+  check('widget: pemasukan/pengeluaran/surplus bulan ini',
+    wp.incomeText === 'Rp5.000.000' && wp.expenseText === 'Rp615.000' &&
+    wp.surplusText === 'Rp4.385.000' && wp.surplusPositive === true,
+    wp.incomeText + '/' + wp.expenseText + '/' + wp.surplusText);
+  check('widget: budget terdekat habis = Transportasi 90% sisa Rp60.000',
+    wp.budget.has === true && wp.budget.percent === 90 &&
+    wp.budget.remainingText === 'Rp60.000' &&
+    wp.budget.totalRemainingText === 'Rp485.000',
+    JSON.stringify(wp.budget));
+  check('widget: target terdekat aktif Motor baru 25%',
+    wp.goal.has === true && wp.goal.name === 'Motor baru' && wp.goal.percent === 25 &&
+    wp.goal.collectedText === 'Rp5.000.000' && wp.goal.remainingText === 'Rp15.000.000',
+    JSON.stringify(wp.goal));
+  // aksi peluncuran dari widget
+  domW.window.handleLaunchAction('add_income');
+  check('widget: + Masuk membuka form pemasukan',
+    dW.getElementById('txSheet').classList.contains('open') &&
+    dW.getElementById('typeInBtn').className === 'active-in');
+  domW.window.handleLaunchAction('add_expense');
+  check('widget: + Keluar membuka form pengeluaran',
+    dW.getElementById('txSheet').classList.contains('open') &&
+    dW.getElementById('typeOutBtn').className === 'active-out');
+  domW.window.handleLaunchAction('budget');
+  check('widget: ketuk budget membuka tab Budget',
+    dW.getElementById('view-budget').classList.contains('active'));
+  domW.window.handleLaunchAction('tabungan');
+  check('widget: ketuk target membuka tab Tabungan',
+    dW.getElementById('view-tabungan').classList.contains('active'));
+  domW.window.handleLaunchAction('ringkasan');
+  check('widget: ketuk saldo membuka Ringkasan',
+    dW.getElementById('view-ringkasan').classList.contains('active'));
+  // sembunyikan saldo: semua nominal tersamar, angka asli tidak ada di payload widget
+  widgetPayloads = [];
+  makeDom(true, widgetSeed('id', true), widgetBridge);
+  const wpHide = widgetPayloads[widgetPayloads.length - 1].widget;
+  check('widget: sembunyikan saldo menyamarkan semua nominal',
+    wpHide.hideBalance === true && wpHide.balanceText.includes('••') &&
+    wpHide.incomeText.includes('••') && wpHide.budget.remainingText.includes('••') &&
+    wpHide.goal.collectedText.includes('••') &&
+    !JSON.stringify(wpHide).includes('5.385.000'),
+    JSON.stringify(wpHide).slice(0,200));
+  // bahasa lain ikut terkirim
+  widgetPayloads = [];
+  makeDom(true, widgetSeed('es', false), widgetBridge);
+  check('widget: bahasa Spanyol terkirim',
+    widgetPayloads[widgetPayloads.length - 1].widget.language === 'es');
+  // keadaan kosong
+  widgetPayloads = [];
+  makeDom(false, null, widgetBridge);
+  const wpEmpty = widgetPayloads[widgetPayloads.length - 1].widget;
+  check('widget: keadaan kosong sopan (hasData false, tanpa budget/target)',
+    wpEmpty.hasData === false && wpEmpty.balanceText === 'Rp0' &&
+    wpEmpty.budget.has === false && wpEmpty.goal.has === false,
+    JSON.stringify(wpEmpty).slice(0,200));
+})();
 
 // --- keadaan kosong awal ---
 const dom2 = makeDom(false);

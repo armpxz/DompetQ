@@ -1,0 +1,430 @@
+package com.dompetq.app;
+
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.Configuration;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.RemoteViews;
+
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Widget layar utama DompetQ.
+ *
+ * Data dibaca dari snapshot yang disinkronkan JS lewat
+ * AndroidBridge.syncNotificationData (field "widget") ke SharedPreferences.
+ * Setiap sinkronisasi memicu updateAll(), jadi widget selalu mengikuti
+ * perubahan transaksi/budget/target/pengaturan. updatePeriodMillis di
+ * metadata hanya penyegar berkala (mis. pergantian bulan).
+ *
+ * Ukuran: kecil sekitar 2x2 (saldo + masuk/keluar + tombol cepat),
+ * sedang sekitar 4x2 (+ surplus + budget terdekat habis), besar sekitar
+ * 4x4 (+ total sisa budget + target tabungan terdekat). Layout dipilih
+ * dari ukuran widget saat ini dan diganti saat widget di-resize.
+ */
+public class DompetQWidgetProvider extends AppWidgetProvider {
+
+    private static final int SIZE_SMALL = 0;
+    private static final int SIZE_MEDIUM = 1;
+    private static final int SIZE_LARGE = 2;
+
+    private static final int COLOR_TEXT_LIGHT = 0xFF14201B;
+    private static final int COLOR_MUTED_LIGHT = 0xFF5B6B62;
+    private static final int COLOR_TEXT_DARK = 0xFFF2F7F4;
+    private static final int COLOR_MUTED_DARK = 0xFFA7B8AE;
+    private static final int COLOR_INCOME = 0xFF0E7A5F;
+    private static final int COLOR_INCOME_DARK = 0xFF2BE3A7;
+    private static final int COLOR_EXPENSE = 0xFFC0392B;
+    private static final int COLOR_EXPENSE_DARK = 0xFFFF8A7A;
+
+    /** Panggil setelah snapshot baru tersimpan agar semua widget mutakhir. */
+    static void updateAll(Context context) {
+        try {
+            AppWidgetManager manager = AppWidgetManager.getInstance(context);
+            int[] ids = manager.getAppWidgetIds(
+                    new ComponentName(context, DompetQWidgetProvider.class));
+            for (int id : ids) {
+                updateWidget(context, manager, id);
+            }
+        } catch (Exception ignored) {
+            // Widget tidak boleh membuat aplikasi utama gagal.
+        }
+    }
+
+    @Override
+    public void onUpdate(Context context, AppWidgetManager manager, int[] appWidgetIds) {
+        for (int id : appWidgetIds) {
+            updateWidget(context, manager, id);
+        }
+    }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context context, AppWidgetManager manager,
+                                          int appWidgetId, Bundle newOptions) {
+        updateWidget(context, manager, appWidgetId);
+    }
+
+    private static int sizeFor(Bundle options) {
+        int minWidth = options != null
+                ? options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250) : 250;
+        int minHeight = options != null
+                ? options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110) : 110;
+        if (minWidth < 200) {
+            return SIZE_SMALL;
+        }
+        return minHeight < 200 ? SIZE_MEDIUM : SIZE_LARGE;
+    }
+
+    private static JSONObject widgetSnapshot(Context context) {
+        String raw = NotificationHelper.prefs(context)
+                .getString(NotificationHelper.KEY_SNAPSHOT, "");
+        if (raw == null || raw.isEmpty()) {
+            return null;
+        }
+        try {
+            JSONObject snap = new JSONObject(raw);
+            JSONObject widget = snap.optJSONObject("widget");
+            if (widget == null) {
+                return null;
+            }
+            if (!widget.has("language")) {
+                widget.put("language", snap.optString("language", "id"));
+            }
+            return widget;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static boolean resolveDark(Context context, JSONObject widget) {
+        String theme = widget != null ? widget.optString("theme", "system") : "system";
+        if ("dark".equals(theme)) {
+            return true;
+        }
+        if ("light".equals(theme)) {
+            return false;
+        }
+        int night = context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK;
+        return night == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private static PendingIntent actionIntent(Context context, String action, int requestCode) {
+        Intent intent = new Intent(context, MainActivity.class);
+        intent.setData(Uri.parse("dompetq://widget/" + action));
+        intent.putExtra("launch_action", action);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        return PendingIntent.getActivity(context, requestCode, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    private static void updateWidget(Context context, AppWidgetManager manager, int widgetId) {
+        Bundle options = manager.getAppWidgetOptions(widgetId);
+        int size = sizeFor(options);
+        int layout = size == SIZE_SMALL ? R.layout.widget_small
+                : size == SIZE_LARGE ? R.layout.widget_large
+                : R.layout.widget_medium;
+        RemoteViews views = new RemoteViews(context.getPackageName(), layout);
+        JSONObject w = widgetSnapshot(context);
+        String lang = w != null ? w.optString("language", "id") : "id";
+        if (!TEXTS.containsKey(lang)) {
+            lang = "id";
+        }
+        boolean dark = resolveDark(context, w);
+        applyTheme(views, dark, size);
+
+        // Aksi cepat selalu tersedia, termasuk saat data kosong.
+        views.setOnClickPendingIntent(R.id.widget_header,
+                actionIntent(context, "ringkasan", 2001));
+        views.setOnClickPendingIntent(R.id.widget_balance_section,
+                actionIntent(context, "ringkasan", 2002));
+        views.setOnClickPendingIntent(R.id.widget_btn_income,
+                actionIntent(context, "add_income", 2003));
+        views.setOnClickPendingIntent(R.id.widget_btn_expense,
+                actionIntent(context, "add_expense", 2004));
+        if (size != SIZE_SMALL) {
+            views.setOnClickPendingIntent(R.id.widget_btn_open,
+                    actionIntent(context, "ringkasan", 2005));
+            views.setOnClickPendingIntent(R.id.widget_budget_section,
+                    actionIntent(context, "budget", 2006));
+        }
+        if (size == SIZE_LARGE) {
+            views.setOnClickPendingIntent(R.id.widget_goal_section,
+                    actionIntent(context, "tabungan", 2007));
+        }
+
+        views.setTextViewText(R.id.widget_btn_income, text(lang, "add_income"));
+        views.setTextViewText(R.id.widget_btn_expense, text(lang, "add_expense"));
+        if (size != SIZE_SMALL) {
+            views.setTextViewText(R.id.widget_btn_open, text(lang, "open"));
+        }
+
+        if (w == null) {
+            // Aplikasi belum pernah dibuka setelah install/update.
+            views.setViewVisibility(R.id.widget_content, View.GONE);
+            views.setViewVisibility(R.id.widget_empty, View.VISIBLE);
+            views.setTextViewText(R.id.widget_empty, text(lang, "empty"));
+            views.setTextViewText(R.id.widget_month, "");
+            manager.updateAppWidget(widgetId, views);
+            return;
+        }
+
+        views.setViewVisibility(R.id.widget_content, View.VISIBLE);
+        views.setViewVisibility(R.id.widget_empty, View.GONE);
+        int month = Math.max(0, Math.min(11, w.optInt("month", 0)));
+        views.setTextViewText(R.id.widget_month,
+                MONTHS.get(lang)[month] + " " + w.optInt("year", 0));
+
+        views.setTextViewText(R.id.widget_balance_label, text(lang, "balance"));
+        views.setTextViewText(R.id.widget_balance, w.optString("balanceText", "Rp0"));
+        views.setTextViewText(R.id.widget_income_label, text(lang, "income"));
+        views.setTextViewText(R.id.widget_income, w.optString("incomeText", "Rp0"));
+        views.setTextViewText(R.id.widget_expense_label, text(lang, "expense"));
+        views.setTextViewText(R.id.widget_expense, w.optString("expenseText", "Rp0"));
+
+        if (size != SIZE_SMALL) {
+            boolean positive = w.optBoolean("surplusPositive", true);
+            views.setTextViewText(R.id.widget_surplus_label,
+                    text(lang, positive ? "surplus" : "deficit"));
+            views.setTextViewText(R.id.widget_surplus, w.optString("surplusText", "Rp0"));
+            views.setTextColor(R.id.widget_surplus, positive
+                    ? (dark ? COLOR_INCOME_DARK : COLOR_INCOME)
+                    : (dark ? COLOR_EXPENSE_DARK : COLOR_EXPENSE));
+            fillBudget(views, lang, w.optJSONObject("budget"), size == SIZE_LARGE);
+        }
+        if (size == SIZE_LARGE) {
+            fillGoal(views, lang, w.optJSONObject("goal"));
+        }
+        manager.updateAppWidget(widgetId, views);
+    }
+
+    private static void fillBudget(RemoteViews views, String lang,
+                                   JSONObject budget, boolean large) {
+        views.setTextViewText(R.id.widget_budget_label, text(lang, "budget"));
+        if (budget == null || !budget.optBoolean("has", false)) {
+            views.setTextViewText(R.id.widget_budget_category, text(lang, "no_budget"));
+            views.setTextViewText(R.id.widget_budget_remaining, "");
+            views.setProgressBar(R.id.widget_budget_progress, 100, 0, false);
+            if (large) {
+                views.setTextViewText(R.id.widget_budget_total, "");
+            }
+            return;
+        }
+        int percent = Math.max(0, budget.optInt("percent", 0));
+        String category = budget.optString("categoryIcon", "") + " "
+                + budget.optString("categoryName", "");
+        views.setTextViewText(R.id.widget_budget_category,
+                category.trim() + " · " + percent + "%");
+        views.setTextViewText(R.id.widget_budget_remaining,
+                text(lang, "remaining") + " " + budget.optString("remainingText", ""));
+        views.setProgressBar(R.id.widget_budget_progress, 100,
+                Math.min(percent, 100), false);
+        if (large) {
+            views.setTextViewText(R.id.widget_budget_total,
+                    text(lang, "total_remaining") + " "
+                            + budget.optString("totalRemainingText", "")
+                            + " · " + budget.optInt("totalPercent", 0) + "%");
+        }
+    }
+
+    private static void fillGoal(RemoteViews views, String lang, JSONObject goal) {
+        views.setTextViewText(R.id.widget_goal_label, text(lang, "goal"));
+        if (goal == null || !goal.optBoolean("has", false)) {
+            views.setTextViewText(R.id.widget_goal_name, text(lang, "no_goal"));
+            views.setTextViewText(R.id.widget_goal_amounts, "");
+            views.setProgressBar(R.id.widget_goal_progress, 100, 0, false);
+            return;
+        }
+        int percent = Math.max(0, Math.min(100, goal.optInt("percent", 0)));
+        String name = goal.optString("icon", "") + " " + goal.optString("name", "");
+        views.setTextViewText(R.id.widget_goal_name, name.trim() + " · " + percent + "%");
+        views.setTextViewText(R.id.widget_goal_amounts,
+                goal.optString("collectedText", "") + " / "
+                        + goal.optString("targetText", "")
+                        + " · " + text(lang, "remaining") + " "
+                        + goal.optString("remainingText", ""));
+        views.setProgressBar(R.id.widget_goal_progress, 100, percent, false);
+    }
+
+    private static void applyTheme(RemoteViews views, boolean dark, int size) {
+        views.setInt(R.id.widget_root, "setBackgroundResource",
+                dark ? R.drawable.widget_bg_dark : R.drawable.widget_bg);
+        int text = dark ? COLOR_TEXT_DARK : COLOR_TEXT_LIGHT;
+        int muted = dark ? COLOR_MUTED_DARK : COLOR_MUTED_LIGHT;
+        int[] textIds = {
+                R.id.widget_title, R.id.widget_balance, R.id.widget_income,
+                R.id.widget_expense, R.id.widget_empty
+        };
+        for (int id : textIds) {
+            views.setTextColor(id, text);
+        }
+        int[] mutedIds = {
+                R.id.widget_month, R.id.widget_balance_label,
+                R.id.widget_income_label, R.id.widget_expense_label
+        };
+        for (int id : mutedIds) {
+            views.setTextColor(id, muted);
+        }
+        views.setTextColor(R.id.widget_income, dark ? COLOR_INCOME_DARK : COLOR_INCOME);
+        views.setTextColor(R.id.widget_expense, dark ? COLOR_EXPENSE_DARK : COLOR_EXPENSE);
+        if (size != SIZE_SMALL) {
+            int[] moreText = {R.id.widget_budget_category, R.id.widget_budget_remaining};
+            for (int id : moreText) {
+                views.setTextColor(id, text);
+            }
+            int[] moreMuted = {R.id.widget_surplus_label, R.id.widget_budget_label};
+            for (int id : moreMuted) {
+                views.setTextColor(id, muted);
+            }
+        }
+        if (size == SIZE_LARGE) {
+            views.setTextColor(R.id.widget_goal_name, text);
+            views.setTextColor(R.id.widget_goal_amounts, text);
+            views.setTextColor(R.id.widget_goal_label, muted);
+            views.setTextColor(R.id.widget_budget_total, muted);
+        }
+    }
+
+    private static String text(String lang, String key) {
+        Map<String, String> map = TEXTS.get(lang);
+        if (map == null) {
+            map = TEXTS.get("id");
+        }
+        String value = map.get(key);
+        return value != null ? value : key;
+    }
+
+    private static Map<String, String> texts(String... pairs) {
+        Map<String, String> map = new HashMap<>();
+        for (int i = 0; i + 1 < pairs.length; i += 2) {
+            map.put(pairs[i], pairs[i + 1]);
+        }
+        return map;
+    }
+
+    private static final Map<String, Map<String, String>> TEXTS = new HashMap<>();
+    private static final Map<String, String[]> MONTHS = new HashMap<>();
+
+    static {
+        TEXTS.put("id", texts(
+                "balance", "Saldo saat ini",
+                "income", "Pemasukan",
+                "expense", "Pengeluaran",
+                "surplus", "Surplus bulan ini",
+                "deficit", "Defisit bulan ini",
+                "budget", "Budget terdekat habis",
+                "remaining", "Sisa",
+                "total_remaining", "Total sisa budget",
+                "no_budget", "Belum ada budget bulan ini",
+                "goal", "Target tabungan terdekat",
+                "no_goal", "Belum ada target tabungan",
+                "add_income", "+ Masuk",
+                "add_expense", "+ Keluar",
+                "open", "Buka",
+                "empty", "Buka DompetQ untuk mulai mencatat keuanganmu."));
+        TEXTS.put("en", texts(
+                "balance", "Current balance",
+                "income", "Income",
+                "expense", "Expenses",
+                "surplus", "Surplus this month",
+                "deficit", "Deficit this month",
+                "budget", "Budget closest to limit",
+                "remaining", "Remaining",
+                "total_remaining", "Total budget remaining",
+                "no_budget", "No budget this month",
+                "goal", "Nearest savings goal",
+                "no_goal", "No savings goal yet",
+                "add_income", "+ Income",
+                "add_expense", "+ Expense",
+                "open", "Open",
+                "empty", "Open DompetQ to start tracking your money."));
+        TEXTS.put("ms", texts(
+                "balance", "Baki semasa",
+                "income", "Pendapatan",
+                "expense", "Perbelanjaan",
+                "surplus", "Lebihan bulan ini",
+                "deficit", "Defisit bulan ini",
+                "budget", "Belanjawan paling hampir habis",
+                "remaining", "Baki",
+                "total_remaining", "Jumlah baki belanjawan",
+                "no_budget", "Tiada belanjawan bulan ini",
+                "goal", "Matlamat simpanan terdekat",
+                "no_goal", "Tiada matlamat simpanan",
+                "add_income", "+ Masuk",
+                "add_expense", "+ Keluar",
+                "open", "Buka",
+                "empty", "Buka DompetQ untuk mula merekod kewangan anda."));
+        TEXTS.put("es", texts(
+                "balance", "Saldo actual",
+                "income", "Ingresos",
+                "expense", "Gastos",
+                "surplus", "Superávit de este mes",
+                "deficit", "Déficit de este mes",
+                "budget", "Presupuesto más cercano al límite",
+                "remaining", "Restante",
+                "total_remaining", "Presupuesto restante total",
+                "no_budget", "Sin presupuesto este mes",
+                "goal", "Meta de ahorro más cercana",
+                "no_goal", "Aún no hay meta de ahorro",
+                "add_income", "+ Ingreso",
+                "add_expense", "+ Gasto",
+                "open", "Abrir",
+                "empty", "Abre DompetQ para empezar a registrar tu dinero."));
+        TEXTS.put("zh", texts(
+                "balance", "当前余额",
+                "income", "收入",
+                "expense", "支出",
+                "surplus", "本月盈余",
+                "deficit", "本月赤字",
+                "budget", "最接近上限的预算",
+                "remaining", "剩余",
+                "total_remaining", "预算总剩余",
+                "no_budget", "本月暂无预算",
+                "goal", "最近的储蓄目标",
+                "no_goal", "暂无储蓄目标",
+                "add_income", "+ 收入",
+                "add_expense", "+ 支出",
+                "open", "打开",
+                "empty", "打开 DompetQ 开始记录你的财务。"));
+        TEXTS.put("ja", texts(
+                "balance", "現在の残高",
+                "income", "収入",
+                "expense", "支出",
+                "surplus", "今月の黒字",
+                "deficit", "今月の赤字",
+                "budget", "上限に最も近い予算",
+                "remaining", "残り",
+                "total_remaining", "予算の残り合計",
+                "no_budget", "今月の予算は未設定です",
+                "goal", "最も近い貯金目標",
+                "no_goal", "貯金目標はまだありません",
+                "add_income", "+ 収入",
+                "add_expense", "+ 支出",
+                "open", "開く",
+                "empty", "DompetQを開いて家計の記録を始めましょう。"));
+
+        MONTHS.put("id", new String[]{"Januari", "Februari", "Maret", "April", "Mei", "Juni",
+                "Juli", "Agustus", "September", "Oktober", "November", "Desember"});
+        MONTHS.put("en", new String[]{"January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"});
+        MONTHS.put("ms", new String[]{"Januari", "Februari", "Mac", "April", "Mei", "Jun",
+                "Julai", "Ogos", "September", "Oktober", "November", "Disember"});
+        MONTHS.put("es", new String[]{"Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"});
+        MONTHS.put("zh", new String[]{"1月", "2月", "3月", "4月", "5月", "6月",
+                "7月", "8月", "9月", "10月", "11月", "12月"});
+        MONTHS.put("ja", new String[]{"1月", "2月", "3月", "4月", "5月", "6月",
+                "7月", "8月", "9月", "10月", "11月", "12月"});
+    }
+}

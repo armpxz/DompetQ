@@ -42,6 +42,7 @@ public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST = 1001;
     private static final int NOTIFICATION_PERMISSION_REQUEST = 1002;
     private String pendingOpenView = null;
+    private String pendingLaunchAction = null;
     private boolean pageLoaded = false;
     private static final String UPDATE_API_URL =
             "https://api.github.com/repos/armpxz/DompetQ/releases/latest";
@@ -110,6 +111,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void syncNotificationData(String json) {
             NotificationHelper.saveSnapshot(MainActivity.this, json);
+            DompetQWidgetProvider.updateAll(MainActivity.this);
             NotificationHelper.scheduleJobs(MainActivity.this);
             new Thread(() -> NotificationHelper.evaluateLocal(MainActivity.this),
                     "dompetq-notification-sync").start();
@@ -592,23 +594,31 @@ public class MainActivity extends Activity {
             return;
         }
         String view = intent.getStringExtra("open_view");
-        if (view == null || view.isEmpty()) {
-            return;
+        if (view != null && !view.isEmpty()) {
+            pendingOpenView = view;
         }
-        pendingOpenView = view;
+        String action = intent.getStringExtra("launch_action");
+        if (action != null && !action.isEmpty()) {
+            pendingLaunchAction = action;
+        }
         if (pageLoaded) {
             deliverPendingOpenView();
         }
     }
 
     private void deliverPendingOpenView() {
-        if (pendingOpenView == null) {
-            return;
+        if (pendingOpenView != null) {
+            String view = pendingOpenView;
+            pendingOpenView = null;
+            evalJs("window.openFromNotification && window.openFromNotification("
+                    + JSONObject.quote(view) + ");");
         }
-        String view = pendingOpenView;
-        pendingOpenView = null;
-        evalJs("window.openFromNotification && window.openFromNotification("
-                + JSONObject.quote(view) + ");");
+        if (pendingLaunchAction != null) {
+            String action = pendingLaunchAction;
+            pendingLaunchAction = null;
+            evalJs("window.handleLaunchAction && window.handleLaunchAction("
+                    + JSONObject.quote(action) + ");");
+        }
     }
 
     @Override

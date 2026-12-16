@@ -9,7 +9,7 @@ untuk notifikasi pembaruan bila kamu mengizinkannya.
 
 build with 💕 by Aliffatur
 
-**Versi 1.3.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
+**Versi 1.4.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
 
 ## Fitur
 
@@ -35,6 +35,17 @@ build with 💕 by Aliffatur
   memeriksa release terbaru di GitHub, menampilkan catatan rilis dan ukuran
   file, lalu mengunduh dan membuka installer Android langsung dari aplikasi
   tanpa membuka browser
+- **Widget layar utama** yang bisa diubah ukurannya (sekitar 2×2, 4×2,
+  dan 4×4): saldo saat ini, pemasukan/pengeluaran dan surplus/defisit
+  bulan ini, budget yang paling dekat habis beserta sisa dan progresnya,
+  dan (ukuran besar) target tabungan terdekat dengan progresnya. Tombol
+  **+ Masuk** dan **+ Keluar** langsung membuka form catat transaksi
+  dengan jenis terpilih; mengetuk saldo membuka Ringkasan, bagian budget
+  membuka tab Budget, dan target tabungan membuka tab Tabungan. Teks
+  widget mengikuti bahasa dan tema aplikasi; bila **Sembunyikan saldo**
+  aktif, semua nominal di widget disamarkan. Cara menambahkannya:
+  tekan lama area kosong layar utama → **Widget** → **DompetQ** → seret
+  ke layar utama, lalu ubah ukurannya sesuai kebutuhan
 - **Notifikasi lokal** (Pengaturan → Notifikasi, saklar per jenis):
   pembaruan aplikasi, peringatan budget saat mencapai 80% dan saat
   terlampaui, dan pengingat tenggat target tabungan. Ini **bukan push
@@ -61,7 +72,8 @@ build with 💕 by Aliffatur
 │   ├── java/com/dompetq/app/NotificationHelper.java  # Notifikasi lokal & penjadwalan berkala
 │   ├── java/com/dompetq/app/NotificationJobService.java  # Job 12 jam: cek update & pengingat
 │   ├── java/com/dompetq/app/ShareFileProvider.java  # Provider file backup/CSV/APK update
-│   └── res/                       # Ikon launcher, nama aplikasi, tema
+│   ├── java/com/dompetq/app/DompetQWidgetProvider.java  # Widget layar utama
+│   └── res/                       # Ikon, tema, layout & metadata widget
 ├── build.sh                       # Skrip build APK (tanpa Gradle)
 ├── test/                          # Tes logika aplikasi (Node.js + jsdom)
 └── .github/workflows/build-apk.yml  # Build APK otomatis di GitHub Actions
@@ -105,7 +117,9 @@ tabungan (buat target, setor, tarik, riwayat, dan penolakan penarikan
 melebihi terkumpul), tambah/ubah/hapus transaksi dan kategori, serta
 logika pembaruan dalam aplikasi (perbandingan versi dan panel update
 dengan bridge Android tiruan), serta saklar notifikasi dan payload
-sinkronisasi notifikasi ke native, memakai data contoh.
+sinkronisasi notifikasi dan widget ke native (saldo, bulan ini, budget,
+target terdekat, sembunyikan saldo, keadaan kosong, bahasa) serta aksi
+peluncuran dari widget, memakai data contoh.
 
 ## Catatan keystore
 

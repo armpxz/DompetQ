@@ -31,6 +31,17 @@
             android:name=".NotificationJobService"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver
+            android:name=".DompetQWidgetProvider"
+            android:exported="true"
+            android:label="DompetQ">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/dompetq_widget_info" />
+        </receiver>
         <provider
             android:name=".ShareFileProvider"
             android:authorities="com.dompetq.app.fileprovider"
