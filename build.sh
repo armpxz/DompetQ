@@ -53,14 +53,16 @@ echo "== aapt2 link"
   -I "$ANDROID_JAR" \
   --manifest "$APP/AndroidManifest.xml" \
   -A "$APP/assets" \
-  --version-code 4 --version-name "1.1.1" \
+  --version-code 5 --version-name "1.2.0" \
   --min-sdk-version 24 --target-sdk-version 34 \
   "$OUT/res.zip"
 
 echo "== javac"
-javac -source 17 -target 17 -cp "$ANDROID_JAR" -d "$OUT/classes" \
+javac -encoding UTF-8 -source 17 -target 17 -cp "$ANDROID_JAR" -d "$OUT/classes" \
   "$APP/java/com/dompetq/app/MainActivity.java" \
-  "$APP/java/com/dompetq/app/ShareFileProvider.java"
+  "$APP/java/com/dompetq/app/ShareFileProvider.java" \
+  "$APP/java/com/dompetq/app/NotificationHelper.java" \
+  "$APP/java/com/dompetq/app/NotificationJobService.java"
 
 echo "== d8"
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 24 --output "$OUT/dex" \

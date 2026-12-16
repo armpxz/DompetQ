@@ -3,13 +3,13 @@
 Aplikasi Android pencatatan keuangan pribadi dalam Rupiah, tersedia dalam
 6 bahasa (Indonesia, English, Melayu, Español, 中文， 日本語）. Ringan,
 data keuangan tersimpan lokal di HP dan tetap bisa dipakai offline —
-tanpa server dan tanpa akun. Internet hanya dipakai saat kamu mengetuk
-**Cek pembaruan**, untuk memeriksa dan mengunduh versi terbaru dari
-GitHub Releases langsung di dalam aplikasi.
+tanpa server dan tanpa akun. Internet hanya dipakai untuk memeriksa dan mengunduh versi terbaru dari
+GitHub Releases langsung di dalam aplikasi, termasuk pemeriksaan berkala
+untuk notifikasi pembaruan bila kamu mengizinkannya.
 
 build with 💕 by Aliffatur
 
-**Versi 1.1.1** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
+**Versi 1.2.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
 
 ## Fitur
 
@@ -31,9 +31,19 @@ build with 💕 by Aliffatur
 - **Pembaruan dalam aplikasi**: Pengaturan → Tentang → **Cek pembaruan**
   memeriksa release terbaru di GitHub, menampilkan catatan rilis dan ukuran
   file, lalu mengunduh dan membuka installer Android langsung dari aplikasi
-  tanpa membuka browser. Ini satu-satunya fitur yang memakai internet
-  (izin `INTERNET`, `ACCESS_NETWORK_STATE`, dan
-  `REQUEST_INSTALL_PACKAGES`); data keuangan tidak pernah dikirim ke mana pun
+  tanpa membuka browser
+- **Notifikasi lokal** (Pengaturan → Notifikasi, saklar per jenis):
+  pembaruan aplikasi, peringatan budget saat mencapai 80% dan saat
+  terlampaui, dan pengingat tenggat target tabungan. Ini **bukan push
+  server/FCM**: aplikasi sendiri memeriksa secara berkala tiap ±12 jam
+  memakai JobScheduler Android (job pembaruan butuh jaringan, pengingat
+  budget/tabungan dievaluasi lokal dari data di HP). Izin notifikasi
+  Android 13+ hanya diminta saat kamu mengaktifkan saklarnya. Izin yang
+  dipakai: `INTERNET` dan `ACCESS_NETWORK_STATE` (cek/unduh pembaruan),
+  `REQUEST_INSTALL_PACKAGES` (install pembaruan), `POST_NOTIFICATIONS`
+  (menampilkan notifikasi), dan `RECEIVE_BOOT_COMPLETED` (jadwal
+  pemeriksaan bertahan setelah HP restart). Data keuangan tetap lokal dan
+  tidak pernah dikirim ke mana pun; internet hanya untuk cek/unduh update
 
 ## Struktur proyek
 
@@ -43,6 +53,8 @@ build with 💕 by Aliffatur
 │   ├── AndroidManifest.xml
 │   ├── assets/index.html          # Seluruh tampilan & logika aplikasi (HTML/CSS/JS)
 │   ├── java/com/dompetq/app/MainActivity.java   # WebView + jembatan berbagi file & pembaruan
+│   ├── java/com/dompetq/app/NotificationHelper.java  # Notifikasi lokal & penjadwalan berkala
+│   ├── java/com/dompetq/app/NotificationJobService.java  # Job 12 jam: cek update & pengingat
 │   ├── java/com/dompetq/app/ShareFileProvider.java  # Provider file backup/CSV/APK update
 │   └── res/                       # Ikon launcher, nama aplikasi, tema
 ├── build.sh                       # Skrip build APK (tanpa Gradle)
@@ -87,7 +99,8 @@ Tes memeriksa perhitungan saldo, total bulanan, grafik, budget, target
 tabungan (buat target, setor, tarik, riwayat, dan penolakan penarikan
 melebihi terkumpul), tambah/ubah/hapus transaksi dan kategori, serta
 logika pembaruan dalam aplikasi (perbandingan versi dan panel update
-dengan bridge Android tiruan) memakai data contoh.
+dengan bridge Android tiruan), serta saklar notifikasi dan payload
+sinkronisasi notifikasi ke native, memakai data contoh.
 
 ## Catatan keystore
 

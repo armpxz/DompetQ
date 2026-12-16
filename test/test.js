@@ -193,7 +193,7 @@ check('cek pembaruan memanggil bridge, bukan browser', checkCalls === 1);
 check('status memeriksa tampil',
   d.getElementById('updateStatus').textContent.includes('Memeriksa pembaruan'));
 dom.window.onUpdateCheckResult(JSON.stringify({
-  status: 'update_available', currentVersion: '1.1.1', latestVersion: '1.2.0',
+  status: 'update_available', currentVersion: '1.2.0', latestVersion: '1.2.0',
   releaseName: 'DompetQ v1.2.0', notes: 'Fitur <b>baru</b> & aman',
   size: 123456,
   downloadUrl: 'https://github.com/armpxz/DompetQ/releases/download/v1.2.0/DompetQ.apk'
@@ -223,12 +223,12 @@ check('error unduhan tampil dan tombol unduh aktif lagi',
   d.getElementById('updateStatus').textContent.includes('Gagal mengunduh') &&
   d.getElementById('updateDownloadBtn').disabled === false);
 dom.window.onUpdateCheckResult(JSON.stringify({
-  status: 'up_to_date', currentVersion: '1.1.1', latestVersion: '1.1.1'
+  status: 'up_to_date', currentVersion: '1.2.0', latestVersion: '1.2.0'
 }));
 check('status sudah versi terbaru tampil',
-  d.getElementById('updateStatus').textContent.includes('Sudah versi terbaru (1.1.1)'));
+  d.getElementById('updateStatus').textContent.includes('Sudah versi terbaru (1.2.0)'));
 dom.window.onUpdateCheckResult(JSON.stringify({
-  status: 'error', currentVersion: '1.1.1', message: 'Tidak ada koneksi internet.'
+  status: 'error', currentVersion: '1.2.0', message: 'Tidak ada koneksi internet.'
 }));
 check('error cek pembaruan tampil dengan tombol coba lagi',
   d.getElementById('updateStatus').textContent.includes('Gagal memeriksa') &&
@@ -239,7 +239,75 @@ check('tanpa bridge Android tampil pesan fallback + tombol release',
   d.getElementById('updateStatus').textContent.includes('hanya tersedia di aplikasi Android') &&
   d.getElementById('updateOpenReleaseBtn').style.display === 'block');
 
-// --- bahasa Inggris: nama DompetQ & versi 1.1.1 tidak berubah ---
+
+// --- notifikasi: saklar & payload sinkronisasi ke native ---
+check('notifikasi: saklar utama & rincian tampil di Pengaturan',
+  !!d.getElementById('notifMasterSwitch') && !!d.getElementById('notifUpdateSwitch') &&
+  !!d.getElementById('notifBudgetSwitch') && !!d.getElementById('notifSavingsSwitch'));
+check('notifikasi: default semua aktif',
+  d.getElementById('notifMasterSwitch').classList.contains('on') &&
+  d.getElementById('notifUpdateSwitch').classList.contains('on') &&
+  d.getElementById('notifBudgetSwitch').classList.contains('on') &&
+  d.getElementById('notifSavingsSwitch').classList.contains('on'));
+let syncPayloads = [];
+let permissionRequests = 0;
+dom.window.AndroidBridge = {
+  syncNotificationData(json) { syncPayloads.push(JSON.parse(json)); },
+  notificationPermissionStatus() { return 'not_asked'; },
+  requestNotificationPermission() { permissionRequests++; },
+  openAppSettings() {}
+};
+dom.window.syncNotificationData();
+let payload = syncPayloads[syncPayloads.length - 1];
+check('notifikasi: payload sync memuat bahasa & saklar',
+  payload.language === 'id' && payload.notifications.master === true &&
+  payload.notifications.update === true && payload.notifications.budget === true &&
+  payload.notifications.savings === true, JSON.stringify(payload.notifications));
+check('notifikasi: payload sync memuat budget bulan berjalan',
+  Array.isArray(payload.budgets) && typeof payload.month === 'string' &&
+  payload.budgets.every(b => typeof b.limit === 'number' && typeof b.used === 'number'),
+  JSON.stringify(payload.budgets));
+check('notifikasi: payload sync memuat target tabungan',
+  Array.isArray(payload.goals) && payload.goals.length === 1 &&
+  payload.goals[0].name === 'Motor baru' && payload.goals[0].collected === 10000000 &&
+  payload.goals[0].target === 10000000, JSON.stringify(payload.goals));
+// matikan saklar budget: tersimpan, payload ikut berubah, tanpa minta izin
+d.getElementById('notifBudgetSwitch').click();
+saved = JSON.parse(dom.window.localStorage.getItem('dompetq_v1'));
+check('notifikasi: saklar budget mati tersimpan',
+  saved.settings.notifications.budget === false);
+payload = syncPayloads[syncPayloads.length - 1];
+check('notifikasi: payload sync mencerminkan saklar budget mati',
+  payload.notifications.budget === false);
+check('notifikasi: mematikan saklar tidak meminta izin', permissionRequests === 0);
+// hidupkan lagi: izin diminta karena status belum diberikan
+d.getElementById('notifBudgetSwitch').click();
+saved = JSON.parse(dom.window.localStorage.getItem('dompetq_v1'));
+check('notifikasi: saklar budget hidup lagi & izin diminta',
+  saved.settings.notifications.budget === true && permissionRequests === 1,
+  'requests=' + permissionRequests);
+// saklar utama mati mengaburkan saklar rincian
+d.getElementById('notifMasterSwitch').click();
+check('notifikasi: saklar utama mati tersimpan & rincian redup',
+  JSON.parse(dom.window.localStorage.getItem('dompetq_v1')).settings.notifications.master === false &&
+  d.getElementById('notifUpdateSwitch').style.opacity === '0.4');
+d.getElementById('notifMasterSwitch').click();
+check('notifikasi: saklar utama hidup lagi',
+  JSON.parse(dom.window.localStorage.getItem('dompetq_v1')).settings.notifications.master === true);
+// status izin tampil & tombol izinkan bekerja
+dom.window.refreshNotificationPermission();
+check('notifikasi: status izin belum diberikan tampil',
+  d.getElementById('notifPermissionStatus').textContent.includes('belum diberikan') &&
+  d.getElementById('notifPermissionBtn').style.display === 'block');
+const beforeBtn = permissionRequests;
+d.getElementById('notifPermissionBtn').click();
+check('notifikasi: tombol izinkan meminta izin', permissionRequests === beforeBtn + 1);
+delete dom.window.AndroidBridge;
+dom.window.refreshNotificationPermission();
+check('notifikasi: tanpa bridge tampil pesan khusus Android',
+  d.getElementById('notifPermissionStatus').textContent.includes('hanya tersedia di aplikasi Android'));
+
+// --- bahasa Inggris: nama DompetQ & versi 1.2.0 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -249,7 +317,7 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 1.1.1', dEn.body.textContent.includes('Version 1.1.1'));
+check('EN: versi Version 1.2.0', dEn.body.textContent.includes('Version 1.2.0'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
 

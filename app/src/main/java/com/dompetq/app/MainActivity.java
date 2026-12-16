@@ -1,10 +1,12 @@
 package com.dompetq.app;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -38,6 +40,9 @@ public class MainActivity extends Activity {
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
     private static final int FILE_CHOOSER_REQUEST = 1001;
+    private static final int NOTIFICATION_PERMISSION_REQUEST = 1002;
+    private String pendingOpenView = null;
+    private boolean pageLoaded = false;
     private static final String UPDATE_API_URL =
             "https://api.github.com/repos/armpxz/DompetQ/releases/latest";
     private static final String UPDATE_DOWNLOAD_PREFIX =
@@ -95,6 +100,57 @@ public class MainActivity extends Activity {
                 } catch (Exception e) {
                     Toast.makeText(MainActivity.this,
                             "Tidak bisa membuka tautan",
+                            Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+
+        /** Sinkronkan ringkasan budget/tabungan/pengaturan notifikasi ke native. */
+        @JavascriptInterface
+        public void syncNotificationData(String json) {
+            NotificationHelper.saveSnapshot(MainActivity.this, json);
+            NotificationHelper.scheduleJobs(MainActivity.this);
+            new Thread(() -> NotificationHelper.evaluateLocal(MainActivity.this),
+                    "dompetq-notification-sync").start();
+        }
+
+        /** "granted" | "not_asked" | "denied" */
+        @JavascriptInterface
+        public String notificationPermissionStatus() {
+            return NotificationHelper.permissionStatus(MainActivity.this);
+        }
+
+        /** Minta izin POST_NOTIFICATIONS (Android 13+); hasil via JS callback. */
+        @JavascriptInterface
+        public void requestNotificationPermission() {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT < 33
+                        || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                                == PackageManager.PERMISSION_GRANTED) {
+                    sendNotificationPermissionResult();
+                    return;
+                }
+                NotificationHelper.prefs(MainActivity.this).edit()
+                        .putBoolean(NotificationHelper.KEY_PERMISSION_ASKED, true)
+                        .apply();
+                requestPermissions(
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                        NOTIFICATION_PERMISSION_REQUEST);
+            });
+        }
+
+        @JavascriptInterface
+        public void openAppSettings() {
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.parse("package:" + getPackageName()));
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(intent);
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this,
+                            "Tidak bisa membuka pengaturan aplikasi",
                             Toast.LENGTH_LONG).show();
                 }
             });
@@ -524,6 +580,54 @@ public class MainActivity extends Activity {
         });
     }
 
+
+    private void sendNotificationPermissionResult() {
+        evalJs("window.onNotificationPermissionResult"
+                + " && window.onNotificationPermissionResult("
+                + JSONObject.quote(NotificationHelper.permissionStatus(this)) + ");");
+    }
+
+    private void handleOpenViewIntent(Intent intent) {
+        if (intent == null) {
+            return;
+        }
+        String view = intent.getStringExtra("open_view");
+        if (view == null || view.isEmpty()) {
+            return;
+        }
+        pendingOpenView = view;
+        if (pageLoaded) {
+            deliverPendingOpenView();
+        }
+    }
+
+    private void deliverPendingOpenView() {
+        if (pendingOpenView == null) {
+            return;
+        }
+        String view = pendingOpenView;
+        pendingOpenView = null;
+        evalJs("window.openFromNotification && window.openFromNotification("
+                + JSONObject.quote(view) + ");");
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleOpenViewIntent(intent);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions,
+                                           int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == NOTIFICATION_PERMISSION_REQUEST) {
+            sendNotificationPermissionResult();
+            NotificationHelper.scheduleJobs(this);
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -538,7 +642,13 @@ public class MainActivity extends Activity {
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
         settings.setSupportZoom(false);
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                pageLoaded = true;
+                deliverPendingOpenView();
+            }
+        });
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onShowFileChooser(WebView view,
@@ -564,6 +674,8 @@ public class MainActivity extends Activity {
         });
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
         setContentView(webView);
+        NotificationHelper.scheduleJobs(this);
+        handleOpenViewIntent(getIntent());
         webView.loadUrl("file:///android_asset/index.html");
     }
 
@@ -599,5 +711,6 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (webView != null) webView.onResume();
+        if (pageLoaded) sendNotificationPermissionResult();
     }
 }
