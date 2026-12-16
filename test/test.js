@@ -193,7 +193,7 @@ check('cek pembaruan memanggil bridge, bukan browser', checkCalls === 1);
 check('status memeriksa tampil',
   d.getElementById('updateStatus').textContent.includes('Memeriksa pembaruan'));
 dom.window.onUpdateCheckResult(JSON.stringify({
-  status: 'update_available', currentVersion: '1.1.0', latestVersion: '1.2.0',
+  status: 'update_available', currentVersion: '1.1.1', latestVersion: '1.2.0',
   releaseName: 'DompetQ v1.2.0', notes: 'Fitur <b>baru</b> & aman',
   size: 123456,
   downloadUrl: 'https://github.com/armpxz/DompetQ/releases/download/v1.2.0/DompetQ.apk'
@@ -223,12 +223,12 @@ check('error unduhan tampil dan tombol unduh aktif lagi',
   d.getElementById('updateStatus').textContent.includes('Gagal mengunduh') &&
   d.getElementById('updateDownloadBtn').disabled === false);
 dom.window.onUpdateCheckResult(JSON.stringify({
-  status: 'up_to_date', currentVersion: '1.1.0', latestVersion: '1.1.0'
+  status: 'up_to_date', currentVersion: '1.1.1', latestVersion: '1.1.1'
 }));
 check('status sudah versi terbaru tampil',
-  d.getElementById('updateStatus').textContent.includes('Sudah versi terbaru (1.1.0)'));
+  d.getElementById('updateStatus').textContent.includes('Sudah versi terbaru (1.1.1)'));
 dom.window.onUpdateCheckResult(JSON.stringify({
-  status: 'error', currentVersion: '1.1.0', message: 'Tidak ada koneksi internet.'
+  status: 'error', currentVersion: '1.1.1', message: 'Tidak ada koneksi internet.'
 }));
 check('error cek pembaruan tampil dengan tombol coba lagi',
   d.getElementById('updateStatus').textContent.includes('Gagal memeriksa') &&
@@ -239,7 +239,7 @@ check('tanpa bridge Android tampil pesan fallback + tombol release',
   d.getElementById('updateStatus').textContent.includes('hanya tersedia di aplikasi Android') &&
   d.getElementById('updateOpenReleaseBtn').style.display === 'block');
 
-// --- bahasa Inggris: nama DompetQ & versi 1.1.0 tidak berubah ---
+// --- bahasa Inggris: nama DompetQ & versi 1.1.1 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -249,7 +249,7 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 1.1.0', dEn.body.textContent.includes('Version 1.1.0'));
+check('EN: versi Version 1.1.1', dEn.body.textContent.includes('Version 1.1.1'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
 
@@ -291,6 +291,66 @@ check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textCon
     d2.getElementById('balanceNow').textContent);
   check('restore backup lama: tab Tabungan kosong tampil',
     d2.getElementById('savingsList').textContent.includes('Belum ada target tabungan'));
+
+
+  // --- terjemahan label dinamis ringkasan: surplus & defisit di 6 bahasa ---
+  const nowD = new Date();
+  const mkNow = nowD.getFullYear() + '-' + String(nowD.getMonth()+1).padStart(2,'0');
+  const todayIso = mkNow + '-' + String(nowD.getDate()).padStart(2,'0');
+  function langSeed(lang, expenseAmount) {
+    return {
+      initialBalance: 0,
+      categories: seed.categories,
+      transactions: [
+        {id:'li',type:'income',amount:5000000,categoryId:'inc-gaji',date:todayIso,note:'',createdAt:1},
+        {id:'le1',type:'expense',amount:750000,categoryId:'exp-makanan',date:todayIso,note:'',createdAt:2},
+        {id:'le2',type:'expense',amount:expenseAmount,categoryId:'exp-transportasi',date:todayIso,note:'',createdAt:3}],
+      budgets: {[mkNow]: {'exp-makanan': 500000, 'exp-transportasi': 600000}},
+      savingsGoals: [],
+      settings: {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:lang}
+    };
+  }
+  const surplusLabel = {
+    id:'Surplus bulan ini: ', en:'Surplus this month: ', ms:'Lebihan bulan ini: ',
+    es:'Superávit de este mes: ', zh:'本月盈余：', ja:'今月の黒字：'};
+  const deficitLabel = {
+    id:'Defisit bulan ini: ', en:'Deficit this month: ', ms:'Defisit bulan ini: ',
+    es:'Déficit de este mes: ', zh:'本月赤字：', ja:'今月の赤字：'};
+  for (const lang of Object.keys(surplusLabel)) {
+    // surplus: 5jt - (750rb + 540rb) > 0; budget makanan lewat, transportasi 90% (mendekati batas)
+    const domS = makeDom(true, langSeed(lang, 540000));
+    const dS = domS.window.document;
+    check(lang + ': label surplus terjemah',
+      dS.getElementById('surplusMonth').textContent.startsWith(surplusLabel[lang]),
+      dS.getElementById('surplusMonth').textContent);
+    // defisit: 5jt - (750rb + 6jt) < 0
+    const domD = makeDom(true, langSeed(lang, 6000000));
+    const dD = domD.window.document;
+    check(lang + ': label defisit terjemah',
+      dD.getElementById('surplusMonth').textContent.startsWith(deficitLabel[lang]),
+      dD.getElementById('surplusMonth').textContent);
+    if (lang === 'en' || lang === 'zh') {
+      const budgetTxt = dS.getElementById('budgetSummary').textContent;
+      const overTxt = lang === 'en' ? 'Over budget' : '超出预算';
+      const nearTxt = lang === 'en' ? 'Near the limit' : '接近上限';
+      const totalTxt = lang === 'en' ? 'Total' : '总计';
+      check(lang + ': status budget lewat/mendekati terjemah',
+        budgetTxt.includes(overTxt) && budgetTxt.includes(nearTxt), budgetTxt.slice(0,240));
+      check(lang + ': total donut terjemah',
+        dS.getElementById('donutBox').textContent.includes(totalTxt),
+        dS.getElementById('donutBox').textContent.slice(0,120));
+      check(lang + ': label statis ringkasan terjemah',
+        !dS.getElementById('view-ringkasan').textContent.includes('Saldo saat ini'));
+    }
+    if (lang === 'en') {
+      // render ulang menulis label Indonesia lagi; observer harus menerjemahkan kembali
+      domS.window.render();
+      await new Promise(r => setTimeout(r, 120));
+      check('en: label surplus tetap Inggris setelah render ulang',
+        dS.getElementById('surplusMonth').textContent.startsWith('Surplus this month: '),
+        dS.getElementById('surplusMonth').textContent);
+    }
+  }
 
   console.log(fails === 0 ? '\nSEMUA TES LULUS' : '\n' + fails + ' TES GAGAL');
   process.exit(fails ? 1 : 0);
