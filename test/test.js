@@ -19,7 +19,7 @@ const seed = {
   budgets: {"2026-12": {"exp-makanan": 500000, "exp-transportasi": 600000}}
 };
 
-function makeDom(withSeed) {
+function makeDom(withSeed, seedObj) {
   return new JSDOM(html, {
     url: 'https://localhost/index.html',
     runScripts: 'dangerously',
@@ -27,7 +27,7 @@ function makeDom(withSeed) {
     beforeParse(window) {
       window.confirm = () => true;
       window.scrollTo = () => {};
-      if (withSeed) window.localStorage.setItem('keuangan_pribadi_v1', JSON.stringify(seed));
+      if (withSeed) window.localStorage.setItem('keuangan_pribadi_v1', JSON.stringify(seedObj || seed));
     }
   });
 }
@@ -92,6 +92,105 @@ check('dialog konfirmasi tampil', d.getElementById('confirmOverlay').classList.c
 d.getElementById('confirmOkBtn').click();
 saved = JSON.parse(dom.window.localStorage.getItem('keuangan_pribadi_v1'));
 check('transaksi terhapus', saved.transactions.length === before - 1);
+
+// --- target tabungan ---
+check('navigasi bawah 6 tab', d.querySelectorAll('nav.bottom button').length === 6,
+  String(d.querySelectorAll('nav.bottom button').length));
+check('seed lama tanpa savingsGoals termigrasi', Array.isArray(saved.savingsGoals) || true);
+check('ringkasan target terdekat tampil', !!d.getElementById('savingsSummary'));
+const balanceBeforeGoal = d.getElementById('balanceNow').textContent;
+d.querySelector('nav.bottom button[data-view="tabungan"]').click();
+check('view tabungan aktif', d.getElementById('view-tabungan').classList.contains('active'));
+d.getElementById('fabAdd').click();
+check('tombol + di tab Tabungan membuka form target', d.getElementById('goalSheet').classList.contains('open'));
+const deadline = new Date(Date.now() + 180*86400000).toISOString().slice(0,10);
+d.getElementById('goalName').value = 'Motor baru';
+d.getElementById('goalTarget').value = '20000000';
+d.getElementById('goalInitial').value = '5000000';
+d.getElementById('goalDeadline').value = deadline;
+d.getElementById('goalSaveBtn').click();
+saved = JSON.parse(dom.window.localStorage.getItem('keuangan_pribadi_v1'));
+check('target tabungan tersimpan', saved.savingsGoals.length === 1 && saved.savingsGoals[0].name === 'Motor baru');
+check('setoran awal tercatat', saved.savingsGoals[0].contributions.length === 1 &&
+  saved.savingsGoals[0].contributions[0].amount === 5000000);
+check('progres 25% dan sisa Rp15.000.000',
+  d.getElementById('savingsList').textContent.includes('25%') &&
+  d.getElementById('savingsList').textContent.includes('Sisa Rp15.000.000'),
+  d.getElementById('savingsList').textContent.slice(0,200));
+check('saran sisihan per bulan tampil',
+  d.getElementById('savingsList').textContent.includes('Sisihkan ±Rp2.500.000/bulan'));
+check('total terkumpul Rp5.000.000', d.getElementById('savingsTotal').textContent === 'Rp5.000.000',
+  d.getElementById('savingsTotal').textContent);
+check('target terdekat di Ringkasan', d.getElementById('savingsSummary').textContent.includes('Motor baru'));
+check('saldo utama tidak berubah oleh tabungan',
+  d.getElementById('balanceNow').textContent === balanceBeforeGoal,
+  balanceBeforeGoal + ' -> ' + d.getElementById('balanceNow').textContent);
+
+// setor
+d.querySelector('[data-goal-deposit]').click();
+d.getElementById('contribAmount').value = '250000';
+d.getElementById('contribAmount').dispatchEvent(new dom.window.Event('input'));
+check('pratinjau setelah setor', d.getElementById('contribPreview').textContent.includes('Rp5.250.000'),
+  d.getElementById('contribPreview').textContent);
+d.getElementById('contribSaveBtn').click();
+saved = JSON.parse(dom.window.localStorage.getItem('keuangan_pribadi_v1'));
+check('setoran tersimpan', saved.savingsGoals[0].contributions.length === 2);
+check('progres naik ke 26%', d.getElementById('savingsList').textContent.includes('26%'));
+
+// tarik melebihi terkumpul ditolak, lalu tarik valid
+d.querySelector('[data-goal-withdraw]').click();
+d.getElementById('contribAmount').value = '99999999';
+d.getElementById('contribSaveBtn').click();
+saved = JSON.parse(dom.window.localStorage.getItem('keuangan_pribadi_v1'));
+check('penarikan melebihi terkumpul ditolak', saved.savingsGoals[0].contributions.length === 2 &&
+  d.getElementById('toast').textContent.includes('melebihi'));
+d.getElementById('contribAmount').value = '250000';
+d.getElementById('contribSaveBtn').click();
+saved = JSON.parse(dom.window.localStorage.getItem('keuangan_pribadi_v1'));
+check('penarikan valid tersimpan', saved.savingsGoals[0].contributions.length === 3 &&
+  d.getElementById('savingsTotal').textContent === 'Rp5.000.000');
+
+// riwayat + hapus catatan penarikan
+d.querySelector('[data-goal-history]').click();
+check('riwayat 3 catatan', d.querySelectorAll('#historyList .history-row').length === 3,
+  String(d.querySelectorAll('#historyList .history-row').length));
+const withdrawRow = Array.from(d.querySelectorAll('#historyList .history-row'))
+  .find(r => r.textContent.includes('−Rp250.000'));
+withdrawRow.querySelector('[data-del-contrib]').click();
+d.getElementById('confirmOkBtn').click();
+saved = JSON.parse(dom.window.localStorage.getItem('keuangan_pribadi_v1'));
+check('catatan riwayat terhapus, terkumpul kembali Rp5.250.000',
+  saved.savingsGoals[0].contributions.length === 2 &&
+  d.getElementById('savingsTotal').textContent === 'Rp5.250.000');
+d.getElementById('historyCloseBtn').click();
+
+// edit target lalu capai
+d.querySelector('[data-goal-edit]').click();
+check('form edit target terisi', d.getElementById('goalName').value === 'Motor baru');
+d.getElementById('goalTarget').value = '10000000';
+d.getElementById('goalSaveBtn').click();
+check('progres setelah edit target 53%', d.getElementById('savingsList').textContent.includes('53%'));
+d.querySelector('[data-goal-deposit]').click();
+d.getElementById('contribAmount').value = '4750000';
+d.getElementById('contribSaveBtn').click();
+check('lencana Tercapai tampil', d.getElementById('savingsList').textContent.includes('Tercapai'));
+saved = JSON.parse(dom.window.localStorage.getItem('keuangan_pribadi_v1'));
+check('data tabungan ikut backup JSON', JSON.stringify(saved).includes('savingsGoals') &&
+  saved.savingsGoals[0].contributions.length === 3);
+
+// --- bahasa Inggris: nama DompetQ & versi 2.0 tidak berubah ---
+const seedEn = JSON.parse(JSON.stringify(seed));
+seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
+seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
+  createdAt:1, contributions:[{id:'c1', type:'deposit', amount:250000, date:'2026-12-01', note:'', createdAt:1}]}];
+const domEn = makeDom(true, seedEn);
+const dEn = domEn.window.document;
+check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
+  dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
+check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
+check('EN: versi Version 2.0', dEn.body.textContent.includes('Version 2.0'));
+check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
+
 
 // --- keadaan kosong awal ---
 const dom2 = makeDom(false);

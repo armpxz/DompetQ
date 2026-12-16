@@ -1,7 +1,8 @@
-# 💰 Keuangan Pribadi
+# DompetQ
 
-Aplikasi Android pencatatan keuangan pribadi dalam Bahasa Indonesia dan Rupiah.
-Ringan (APK ±53 KB), bekerja sepenuhnya offline, dan data tersimpan lokal di HP —
+Aplikasi Android pencatatan keuangan pribadi dalam Rupiah, tersedia dalam
+6 bahasa (Indonesia, English, Melayu, Español, 中文， 日本語）. Ringan,
+bekerja sepenuhnya offline, dan data tersimpan lokal di HP —
 tanpa server, tanpa akun, tanpa izin internet.
 
 build with 💕 by Aliffatur
@@ -18,7 +19,11 @@ build with 💕 by Aliffatur
 - **Grafik batang** pemasukan vs pengeluaran 6 bulan terakhir
 - **Pencarian dan filter** transaksi berdasarkan jenis atau kategori
 - **Navigasi antarbulan** untuk melihat riwayat bulan-bulan sebelumnya
-- **Ekspor CSV** dan **backup JSON** lewat menu berbagi Android
+- **Target tabungan** dengan setoran/penarikan dan riwayatnya, progres,
+  tenggat, saran sisihan per bulan, dan ringkasan target terdekat — setoran
+  tabungan dicatat terpisah dan tidak mengurangi saldo utama
+- **Ekspor CSV** dan **backup JSON** (termasuk data target tabungan) lewat
+  menu berbagi Android
 
 ## Struktur proyek
 
@@ -48,7 +53,7 @@ chmod +x build.sh
 ./build.sh
 ```
 
-Hasilnya `KeuanganPribadi.apk` di folder ini, sudah ditandatangani dan terverifikasi.
+Hasilnya `DompetQ.apk` di folder ini, sudah ditandatangani dan terverifikasi.
 Skrip otomatis mencari build-tools dan platform yang terpasang (mengutamakan
 build-tools 34.0.0 dan android-34).
 
@@ -56,7 +61,7 @@ build-tools 34.0.0 dan android-34).
 
 Setiap push ke branch `main`, GitHub Actions menjalankan workflow
 **Build APK** dan mengunggah hasilnya sebagai artifact bernama
-`KeuanganPribadi-apk`. Buka tab **Actions** di repo untuk mengunduhnya.
+`DompetQ-apk`. Buka tab **Actions** di repo untuk mengunduhnya.
 Workflow juga bisa dijalankan manual lewat tombol **Run workflow**.
 
 ## Tes
@@ -67,8 +72,10 @@ npm install
 npm test
 ```
 
-Tes memeriksa perhitungan saldo, total bulanan, grafik, budget, serta
-tambah/ubah/hapus transaksi dan kategori memakai data contoh.
+Tes memeriksa perhitungan saldo, total bulanan, grafik, budget, target
+tabungan (buat target, setor, tarik, riwayat, dan penolakan penarikan
+melebihi terkumpul), serta tambah/ubah/hapus transaksi dan kategori
+memakai data contoh.
 
 ## Catatan keystore
 

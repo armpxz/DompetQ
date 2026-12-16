@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build APK Keuangan Pribadi tanpa Gradle: aapt2 + javac + d8 + zipalign + apksigner
+# Build APK DompetQ tanpa Gradle: aapt2 + javac + d8 + zipalign + apksigner
 # Butuh: JDK 17 dan Android SDK (platform + build-tools).
 # Lokasi bisa diatur lewat variabel lingkungan JAVA_HOME dan ANDROID_HOME.
 set -euo pipefail
@@ -53,7 +53,7 @@ echo "== aapt2 link"
   -I "$ANDROID_JAR" \
   --manifest "$APP/AndroidManifest.xml" \
   -A "$APP/assets" \
-  --version-code 11 --version-name "1.8" \
+  --version-code 13 --version-name "2.0" \
   --min-sdk-version 24 --target-sdk-version 34 \
   "$OUT/res.zip"
 
@@ -79,16 +79,16 @@ if [ ! -f keystore.jks ]; then
   keytool -genkeypair -keystore keystore.jks -alias keuangan \
     -keyalg RSA -keysize 2048 -validity 10000 \
     -storepass "$KS_PASS" -keypass "$KS_PASS" \
-    -dname "CN=Keuangan Pribadi, OU=Personal, O=Personal, L=Indonesia, C=ID"
+    -dname "CN=DompetQ, OU=Personal, O=Personal, L=Indonesia, C=ID"
 fi
 
 echo "== apksigner"
 "$BT/apksigner" sign --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --ks keystore.jks --ks-pass "pass:$KS_PASS" \
   --key-pass "pass:$KS_PASS" --ks-key-alias keuangan \
-  --out "KeuanganPribadi.apk" "$OUT/app-aligned.apk"
+  --out "DompetQ.apk" "$OUT/app-aligned.apk"
 
 echo "== verifikasi"
-"$BT/apksigner" verify "KeuanganPribadi.apk" && echo "Tanda tangan APK valid"
-"$BT/aapt2" dump badging "KeuanganPribadi.apk" | head -4 || true
-ls -lh "KeuanganPribadi.apk"
-echo "SELESAI: KeuanganPribadi.apk"
+"$BT/apksigner" verify "DompetQ.apk" && echo "Tanda tangan APK valid"
+"$BT/aapt2" dump badging "DompetQ.apk" | head -4 || true
+ls -lh "DompetQ.apk"
+echo "SELESAI: DompetQ.apk"
