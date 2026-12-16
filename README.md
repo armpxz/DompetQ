@@ -32,14 +32,14 @@ build with 💕 by Aliffatur
 ├── app/src/main/
 │   ├── AndroidManifest.xml
 │   ├── assets/index.html          # Seluruh tampilan & logika aplikasi (HTML/CSS/JS)
-│   ├── java/com/keuanganpribadi/app/MainActivity.java   # WebView + jembatan berbagi file
+│   ├── java/com/dompetq/app/MainActivity.java   # WebView + jembatan berbagi file
 │   └── res/                       # Ikon launcher, nama aplikasi, tema
 ├── build.sh                       # Skrip build APK (tanpa Gradle)
 ├── test/                          # Tes logika aplikasi (Node.js + jsdom)
 └── .github/workflows/build-apk.yml  # Build APK otomatis di GitHub Actions
 ```
 
-Package: `com.keuanganpribadi.app` · minSdk 24 (Android 7.0) · targetSdk 34
+Package: `com.dompetq.app` · minSdk 24 (Android 7.0) · targetSdk 34
 
 ## Cara build
 

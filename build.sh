@@ -59,7 +59,7 @@ echo "== aapt2 link"
 
 echo "== javac"
 javac -source 17 -target 17 -cp "$ANDROID_JAR" -d "$OUT/classes" \
-  "$APP/java/com/keuanganpribadi/app/MainActivity.java"
+  "$APP/java/com/dompetq/app/MainActivity.java"
 
 echo "== d8"
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 24 --output "$OUT/dex" \
