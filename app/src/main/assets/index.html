@@ -256,6 +256,15 @@ nav.bottom button.active{color:var(--primary);font-weight:700}
     <div class="section-title">Tampilan</div>
     <div class="card">
       <div class="setting-row" style="border-bottom:0;padding-bottom:2px">
+        <span class="s-icon">🌐</span>
+        <span class="s-mid"><span class="s-title">Bahasa</span>
+        <span class="s-sub" style="display:block">Pilih bahasa aplikasi.</span></span>
+      </div>
+      <div class="segmented" id="languageSegmented">
+        <button data-lang-opt="id">🇮🇩 Indonesia</button>
+        <button data-lang-opt="en">🇬🇧 English</button>
+      </div>
+      <div class="setting-row" style="border-bottom:0;padding-bottom:2px">
         <span class="s-icon">🎨</span>
         <span class="s-mid"><span class="s-title">Tema</span>
         <span class="s-sub" style="display:block">Pilih tampilan terang, gelap, atau mengikuti sistem HP.</span></span>
@@ -333,7 +342,7 @@ nav.bottom button.active{color:var(--primary);font-weight:700}
       <div class="about-head">
         <div class="app-icon">💰</div>
         <div class="app-name">Keuangan Pribadi</div>
-        <div class="app-version">Versi 1.7</div>
+        <div class="app-version">Versi 1.8</div>
       </div>
       <button class="setting-row" id="checkUpdateBtn">
         <span class="s-icon">🔄</span>
@@ -355,7 +364,7 @@ nav.bottom button.active{color:var(--primary);font-weight:700}
         <span class="s-icon">ℹ️</span>
         <span class="s-mid"><span class="s-title">Versi aplikasi</span>
         <span class="s-sub" style="display:block">Keuangan Pribadi untuk Android 7.0 ke atas.</span></span>
-        <span class="s-value">1.7</span>
+        <span class="s-value">1.8</span>
       </div>
     </div>
   </section>
@@ -487,7 +496,7 @@ function defaultData(){
     ],
     transactions: [],
     budgets: {},
-    settings: {theme:"system", textSize:"normal", hideBalance:false, compactAmount:false}
+    settings: {theme:"system", textSize:"normal", hideBalance:false, compactAmount:false, language:"id"}
   };
 }
 function loadData(){
@@ -499,7 +508,7 @@ function loadData(){
     if(typeof d.initialBalance !== "number") d.initialBalance = 0;
     if(!d.budgets || typeof d.budgets !== "object") d.budgets = {};
     if(!d.settings || typeof d.settings !== "object") d.settings = {};
-    var defSet = {theme:"system", textSize:"normal", hideBalance:false, compactAmount:false};
+    var defSet = {theme:"system", textSize:"normal", hideBalance:false, compactAmount:false, language:"id"};
     for(var sk in defSet) if(d.settings[sk] === undefined) d.settings[sk] = defSet[sk];
     return d;
   }catch(e){ return defaultData(); }
@@ -1033,7 +1042,7 @@ document.getElementById("exportJsonBtn").addEventListener("click", function(){
 
 
 /* ---------- PENGATURAN ---------- */
-var APP_VERSION = "1.7";
+var APP_VERSION = "1.8";
 function applySettings(){
   var st = data.settings || {};
   var dark = st.theme === "dark" ||
@@ -1097,7 +1106,7 @@ document.getElementById("importFileInput").addEventListener("change", function()
         data = imported;
         if(typeof data.initialBalance !== "number") data.initialBalance = 0;
         if(!data.budgets) data.budgets = {};
-        if(!data.settings) data.settings = {theme:"system", textSize:"normal", hideBalance:false, compactAmount:false};
+        if(!data.settings) data.settings = {theme:"system", textSize:"normal", hideBalance:false, compactAmount:false, language:"id"};
         saveData(); applySettings(); renderFilterChips(); render();
         toast("Backup berhasil dipulihkan ✓");
       });
@@ -1123,10 +1132,171 @@ document.getElementById("checkUpdateBtn").addEventListener("click", function(){
   else window.open(url, "_blank");
 });
 
+
+/* ---------- MULTI BAHASA ---------- */
+var I18N_EN = {
+  "Pencatatan Keuangan":"Personal Finance","Keuangan Pribadi":"Personal Finance",
+  "Ringkasan":"Summary","Transaksi":"Transactions","Budget":"Budget","Kategori":"Categories",
+  "Pengaturan":"Settings","Saldo saat ini":"Current balance","Pemasukan bulan ini":"Income this month",
+  "Pengeluaran bulan ini":"Expenses this month","Pengeluaran per kategori":"Spending by category",
+  "Pemasukan vs pengeluaran · 6 bulan":"Income vs expenses · 6 months","Transaksi terbaru":"Recent transactions",
+  "Budget bulan ini":"This month's budget","Catat transaksi":"Add transaction","Ubah transaksi":"Edit transaction",
+  "Jumlah (Rp)":"Amount (Rp)","Tanggal":"Date","Catatan (opsional)":"Note (optional)","Simpan":"Save",
+  "Hapus":"Delete","Pemasukan":"Income","Pengeluaran":"Expense","Semua":"All","Ubah ›":"Edit ›",
+  "Cari catatan atau kategori…":"Search notes or categories…",
+  "Mis. makan siang, gaji bulan ini":"E.g. lunch, this month's salary",
+  "Mis. Kopi, Freelance":"E.g. Coffee, Freelance",
+  "Budget bulanan":"Monthly budget","Salin budget bulan lalu":"Copy last month's budget",
+  "Atur budget":"Set budget","Edit kategori":"Edit category","Simpan budget":"Save budget",
+  "Hapus budget":"Delete budget","Batas budget bulan ini (Rp)":"Budget limit this month (Rp)",
+  "Ketuk kategori atau tombol Atur budget untuk menetapkan batas bulan ini. Tombol Edit kategori untuk mengganti nama, ikon, atau warna kategori budget. Bar berubah kuning saat terpakai 80% dan merah saat melewati batas.":
+  "Tap a category or the Set budget button to set this month's limit. Use Edit category to change a budget category's name, icon, or color. The bar turns yellow at 80% used and red when over the limit.",
+  "Kategori pengeluaran":"Expense categories","Kategori pemasukan":"Income categories",
+  "+ Tambah kategori":"+ Add category","Tambah kategori":"Add category","Ubah kategori":"Edit category",
+  "Nama kategori":"Category name","Jenis":"Type","Ikon":"Icon","Warna":"Color","Simpan kategori":"Save category",
+  "Tampilan":"Display","Tema":"Theme","☀️ Terang":"☀️ Light","🌙 Gelap":"🌙 Dark","📱 Sistem":"📱 System",
+  "Pilih tampilan terang, gelap, atau mengikuti sistem HP.":"Choose a light or dark look, or follow your phone system.",
+  "Ukuran teks":"Text size","Kecil":"Small","Sedang":"Medium","Besar":"Large",
+  "Sesuaikan besar huruf di seluruh aplikasi.":"Adjust the text size across the whole app.",
+  "Sembunyikan saldo":"Hide balance",
+  "Saldo utama ditampilkan sebagai ••••••, aman saat dilihat orang lain.":
+  "Your main balance shows as ••••••, safe when others can see your screen.",
+  "Angka ringkas":"Compact amounts",
+  "Tampilkan Rp1,5 jt dan Rp250 rb, bukan angka penuh.":"Show Rp1.5 jt and Rp250 rb instead of full numbers.",
+  "Bahasa":"Language","Pilih bahasa aplikasi.":"Choose the app language.",
+  "Keuangan":"Finance","Saldo awal (Rp)":"Opening balance (Rp)","Simpan saldo awal":"Save opening balance",
+  "Data":"Data","Ekspor CSV":"Export CSV",
+  "Unduh semua transaksi untuk dibuka di spreadsheet.":"Download all transactions to open in a spreadsheet.",
+  "Backup JSON":"JSON backup","Simpan cadangan seluruh data aplikasi.":"Save a backup of all app data.",
+  "Pulihkan backup":"Restore backup",
+  "Impor file backup JSON, data saat ini akan diganti.":"Import a JSON backup file; current data will be replaced.",
+  "Reset semua data":"Reset all data",
+  "Hapus transaksi, budget, dan kategori. Kembali seperti baru.":
+  "Delete transactions, budgets, and categories. Start fresh.",
+  "Data tersimpan di HP ini saja dan tidak terkirim ke mana pun.":
+  "Data is stored only on this phone and is never sent anywhere.",
+  "Tentang":"About","Versi 1.8":"Version 1.8","Cek pembaruan":"Check for updates",
+  "Lihat versi terbaru di GitHub Release.":"See the latest version on GitHub Releases.",
+  "Privasi":"Privacy",
+  "Aplikasi bekerja offline. Tidak ada akun, tidak ada server, data keuanganmu tetap di HP ini.":
+  "The app works offline. No account, no server, your financial data stays on this phone.",
+  "Dibuat oleh":"Made by","Versi aplikasi":"App version",
+  "Keuangan Pribadi untuk Android 7.0 ke atas.":"Personal Finance for Android 7.0 and above.",
+  "Batal":"Cancel","Ya, hapus":"Yes, delete","Ya, pulihkan":"Yes, restore","Ya, reset":"Yes, reset",
+  "Yakin mau menghapus?":"Are you sure you want to delete?",
+  "Hapus transaksi ini?":"Delete this transaction?",
+  "Transaksi yang sudah dihapus tidak bisa dikembalikan. Saldo dan budget akan langsung menyesuaikan.":
+  "A deleted transaction cannot be restored. Your balance and budget will update right away.",
+  "Hapus kategori ini?":"Delete this category?",
+  "Kategori ini akan dihapus dari daftar. Kamu bisa menambahkannya lagi kapan saja.":
+  "This category will be removed from the list. You can add it again anytime.",
+  "Kategori ini masih dipakai transaksi. Tenang, transaksinya tidak hilang — akan dipindah ke kategori Lainnya, dan budget kategori ini ikut terhapus.":
+  "This category is still used by transactions. Don't worry, they won't be lost; they'll move to the Other category, and this category's budget will be deleted.",
+  "Pulihkan backup ini?":"Restore this backup?",
+  "Data saat ini akan diganti dengan isi file backup. Pastikan file-nya benar ya.":
+  "Current data will be replaced with the backup file. Make sure it's the right file.",
+  "Reset semua data?":"Reset all data?",
+  "Semua transaksi, budget, dan kategori akan dihapus permanen. Sebaiknya backup dulu sebelum lanjut.":
+  "All transactions, budgets, and categories will be permanently deleted. Best to back up first.",
+  "Belum ada transaksi.":"No transactions yet.",
+  "Ketuk tombol + untuk mencatat yang pertama.":"Tap the + button to record your first one.",
+  "Belum ada pengeluaran bulan ini.":"No expenses this month yet.",
+  "Belum ada budget ditetapkan bulan ini.":"No budget set for this month yet.",
+  "Buka tab Budget untuk mengaturnya.":"Open the Budget tab to set it up.",
+  "Tidak ada transaksi bulan ini yang cocok.":"No matching transactions this month.",
+  "Belum ada kategori.":"No categories yet.",
+  "Belum ada budget · ketuk untuk mengatur":"No budget yet · tap to set",
+  "Isi jumlahnya dulu ya":"Please enter an amount first",
+  "Pilih kategori dulu ya":"Please choose a category first",
+  "Transaksi diperbarui":"Transaction updated",
+  "Pemasukan tercatat ✓":"Income recorded ✓","Pengeluaran tercatat ✓":"Expense recorded ✓",
+  "Transaksi terhapus 🗑️":"Transaction deleted 🗑️",
+  "Isi batas budgetnya dulu ya":"Please enter a budget limit first",
+  "Budget tersimpan ✓":"Budget saved ✓","Budget dihapus":"Budget deleted",
+  "Bulan lalu belum ada budget untuk disalin":"No budget last month to copy",
+  "Budget bulan lalu tersalin ✓":"Last month's budget copied ✓",
+  "Isi nama kategorinya dulu ya":"Please enter a category name first",
+  "Kategori diperbarui":"Category updated","Kategori ditambahkan ✓":"Category added ✓",
+  "Tidak bisa dihapus, ini satu-satunya kategori":"Can't delete the only category",
+  "Kategori terhapus 🗑️":"Category deleted 🗑️",
+  "Saldo awal tersimpan ✓":"Opening balance saved ✓",
+  "Belum ada transaksi untuk diekspor":"No transactions to export yet",
+  "Tema diganti 🎨":"Theme changed 🎨",
+  "Saldo disembunyikan 🙈":"Balance hidden 🙈","Saldo ditampilkan lagi":"Balance shown again",
+  "File backup tidak valid":"Invalid backup file",
+  "Backup berhasil dipulihkan ✓":"Backup restored successfully ✓",
+  "Data sudah direset 🧹":"Data has been reset 🧹",
+  "Bahasa diganti 🌐":"Language changed 🌐",
+  "Makanan":"Food","Transportasi":"Transportation","Belanja":"Shopping","Tagihan":"Bills",
+  "Kesehatan":"Health","Hiburan":"Entertainment","Pendidikan":"Education","Lainnya":"Other",
+  "Gaji":"Salary","Usaha":"Business",
+  "Januari":"January","Februari":"February","Maret":"March","April":"April","Mei":"May",
+  "Juni":"June","Juli":"July","Agustus":"August","September":"September","Oktober":"October",
+  "November":"November","Desember":"December",
+  "Agu":"Aug","Okt":"Oct","Des":"Dec"
+};
+var I18N_SUB = [
+  [" terpakai"," used"],["Sisa ","Left "],["Defisit bulan ini: ","Deficit this month: "],
+  ["✏️ Atur budget","✏️ Set budget"],["🗂️ Edit kategori","🗂️ Edit category"],
+  ["Budget ","Budget "]
+];
+function translateText(s){
+  var trimmed = s.trim();
+  if(I18N_EN[trimmed]) return s.replace(trimmed, I18N_EN[trimmed]);
+  var out = s;
+  for(var k in I18N_EN){
+    if(k.length >= 4 && out.indexOf(k) !== -1) out = out.split(k).join(I18N_EN[k]);
+  }
+  for(var i=0;i<I18N_SUB.length;i++) out = out.split(I18N_SUB[i][0]).join(I18N_SUB[i][1]);
+  return out;
+}
+var i18nObserver = null;
+function applyLanguage(){
+  var lang = (data.settings && data.settings.language) || "id";
+  document.documentElement.setAttribute("lang", lang);
+  var lb = document.querySelectorAll("[data-lang-opt]");
+  for(var i=0;i<lb.length;i++)
+    lb[i].classList.toggle("active", lb[i].getAttribute("data-lang-opt") === lang);
+  if(i18nObserver) i18nObserver.disconnect();
+  if(lang === "en"){
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      if(n.parentNode && (n.parentNode.tagName === "SCRIPT" || n.parentNode.tagName === "STYLE")) return;
+      var t = translateText(n.nodeValue);
+      if(t !== n.nodeValue) n.nodeValue = t;
+    });
+    document.querySelectorAll("[placeholder]").forEach(function(el){
+      if(I18N_EN[el.placeholder]) el.placeholder = I18N_EN[el.placeholder];
+    });
+    if(!i18nObserver && window.MutationObserver){
+      var pending = false;
+      i18nObserver = new MutationObserver(function(){
+        if(pending) return; pending = true;
+        setTimeout(function(){ pending = false; applyLanguage(); }, 30);
+      });
+    }
+    if(i18nObserver) i18nObserver.observe(document.body,
+      {childList:true, subtree:true, characterData:true});
+  }
+}
+var langBtns = document.querySelectorAll("[data-lang-opt]");
+for(var li=0;li<langBtns.length;li++) langBtns[li].addEventListener("click", function(){
+  var lang = this.getAttribute("data-lang-opt");
+  if(data.settings.language === lang) return;
+  data.settings.language = lang;
+  saveData();
+  if(lang === "id"){ location.reload(); return; }
+  applyLanguage(); renderFilterChips(); render();
+  toast("Bahasa diganti 🌐");
+});
+
 /* ---------- MULAI ---------- */
 applySettings();
 renderFilterChips();
 render();
+applyLanguage();
 
 </script>
 </body>
