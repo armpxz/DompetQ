@@ -156,12 +156,19 @@ peluncuran dari widget, memakai data contoh.
 
 ## Catatan keystore
 
-`build.sh` membuat `keystore.jks` otomatis saat build pertama dan memakainya
-ulang untuk build berikutnya, supaya APK versi baru bisa menimpa (update)
-versi lama tanpa menghapus data. File keystore **tidak** disertakan di repo
-ini dan sudah masuk `.gitignore` — jangan pernah mengunggahnya ke GitHub.
-APK yang dibangun dengan keystore berbeda tidak bisa menimpa APK lama;
-aplikasi lama harus dihapus dulu.
+APK ditandatangani dengan **keystore permanen** yang sama untuk semua
+rilis, supaya versi baru bisa menimpa (update) versi lama tanpa menghapus
+data. Keystore-nya tersimpan terenkripsi (AES-256, PBKDF2) di
+`signing/keystore.jks.enc.b64`; kata sandinya hanya ada sebagai secret
+GitHub Actions `DOMPETQ_KEYSTORE_PASSWORD`, dan workflow mendekripsinya
+menjadi `keystore.jks` sebelum build. Bila secret belum diatur, build
+di CI sengaja digagalkan daripada membuat keystore baru. Untuk build
+lokal, `build.sh` membuat `keystore.jks` otomatis saat build pertama
+dan memakainya ulang berikutnya. File keystore mentah **tidak**
+disertakan di repo ini dan sudah masuk `.gitignore` — jangan pernah
+mengunggahnya ke GitHub; yang boleh ada di repo hanya versi terenkripsi. APK yang dibangun dengan keystore berbeda tidak
+bisa menimpa APK lama; aplikasi lama harus dihapus dulu (cadangkan data
+lewat Backup JSON sebelum menghapus).
 
 ## Lisensi
 

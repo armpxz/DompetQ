@@ -80,6 +80,13 @@ echo "== zipalign"
 # Keystore dibuat otomatis saat build pertama dan dipakai ulang untuk build berikutnya,
 # supaya APK versi baru bisa menimpa (update) versi lama. Jangan unggah keystore ke GitHub.
 KS_PASS="${KS_PASS:-keuangan123}"
+if [ ! -f keystore.jks ] && [ -n "${CI:-}" ]; then
+  # Di CI keystore permanen wajib datang dari secret GitHub Actions.
+  # Membuat keystore baru di sini = tanda tangan berubah = APK tidak bisa
+  # menimpa versi terpasang ("package conflicts"). Gagalkan build saja.
+  echo "ERROR: keystore.jks tidak ada di CI. Atur secret DOMPETQ_KEYSTORE_PASSWORD dan pastikan workflow mendekripsi signing/keystore.jks.enc.b64." >&2
+  exit 1
+fi
 if [ ! -f keystore.jks ]; then
   echo "== buat keystore baru"
   keytool -genkeypair -keystore keystore.jks -alias keuangan \
