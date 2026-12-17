@@ -9,7 +9,7 @@ untuk notifikasi pembaruan bila kamu mengizinkannya.
 
 build with 💕 by [Aliffatur](https://github.com/armpxz/DompetQ)
 
-**Versi 1.6.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
+**Versi 1.6.1** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
 
 ## Fitur
 
@@ -41,6 +41,10 @@ build with 💕 by [Aliffatur](https://github.com/armpxz/DompetQ)
   tempat termasuk formulir edit kategori, tanpa menimpa nama tersimpan saat
   disimpan tanpa diubah; nama kategori buatan pengguna tetap apa adanya
 - **Catat, ubah, hapus transaksi** pemasukan dan pengeluaran
+- **Titik ribuan di nominal** (v1.6.1): kolom jumlah transaksi, budget,
+  target/setoran tabungan, dan saldo awal tampil berformat saat diketik
+  (mis. `50000` menjadi `50.000`) dan saat dibuka untuk diubah; nilai
+  yang tersimpan tetap angka murni tanpa pemisah
 - **Budget bulanan per kategori** dengan progress bar, peringatan kuning saat
   terpakai ≥80% dan merah saat melewati batas, plus salin budget bulan lalu, dan edit kategori budget (nama, ikon, warna) langsung dari tab Budget
 - **Kategori** pemasukan & pengeluaran yang bisa ditambah/diubah/dihapus,

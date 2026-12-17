@@ -179,6 +179,77 @@ saved = JSON.parse(dom.window.localStorage.getItem('dompetq_v1'));
 check('data tabungan ikut backup JSON', JSON.stringify(saved).includes('savingsGoals') &&
   saved.savingsGoals[0].contributions.length === 3);
 
+// --- v1.6.1: titik ribuan di input nominal ---
+(function(){
+  const domAmt = makeDom(true);
+  const dAmt = domAmt.window.document;
+  const typeAmt = (id, v) => {
+    const el = dAmt.getElementById(id);
+    el.value = v;
+    el.dispatchEvent(new domAmt.window.Event('input'));
+    return el.value;
+  };
+  check('nominal: saldo awal tampil 1.000.000',
+    dAmt.getElementById('initialBalanceInput').value === '1.000.000',
+    dAmt.getElementById('initialBalanceInput').value);
+  dAmt.getElementById('fabAdd').click();
+  check('nominal: ketik 50000 tampil 50.000', typeAmt('txAmount','50000') === '50.000');
+  check('nominal: ketik 1234567 tampil 1.234.567', typeAmt('txAmount','1234567') === '1.234.567');
+  check('nominal: desimal koma tetap tampil 1.500,50', typeAmt('txAmount','1500,50') === '1.500,50');
+  typeAmt('txAmount','50000');
+  dAmt.getElementById('txNote').value = 'Tes titik';
+  dAmt.getElementById('txSaveBtn').click();
+  const savedAmt = JSON.parse(domAmt.window.localStorage.getItem('dompetq_v1'));
+  check('nominal: tersimpan sebagai angka 50000 tanpa titik',
+    savedAmt.transactions.some(t => t.note === 'Tes titik' && t.amount === 50000));
+  const rowAmt = Array.from(dAmt.querySelectorAll('#recentTx .tx'))
+    .find(r => r.textContent.includes('Tes titik'));
+  rowAmt.click();
+  check('nominal: form ubah transaksi tampil 50.000',
+    dAmt.getElementById('txAmount').value === '50.000',
+    dAmt.getElementById('txAmount').value);
+  dAmt.getElementById('txCancelBtn').click();
+  const budgetRowAmt = dAmt.querySelector('#budgetList [data-budget-cat="exp-makanan"]');
+  budgetRowAmt.click();
+  check('nominal: form budget tampil 500.000',
+    dAmt.getElementById('budgetAmount').value === '500.000',
+    dAmt.getElementById('budgetAmount').value);
+  check('nominal: budget ketik 750000 tampil 750.000',
+    typeAmt('budgetAmount','750000') === '750.000');
+  dAmt.getElementById('budgetSaveBtn').click();
+  const savedBudgetAmt = JSON.parse(domAmt.window.localStorage.getItem('dompetq_v1'));
+  check('nominal: budget tersimpan 750000',
+    Object.values(savedBudgetAmt.budgets).some(b => b['exp-makanan'] === 750000));
+  dAmt.querySelector('nav.bottom button[data-view="tabungan"]').click();
+  dAmt.getElementById('fabAdd').click();
+  dAmt.getElementById('goalName').value = 'Tes nominal';
+  check('nominal: target ketik 20000000 tampil 20.000.000',
+    typeAmt('goalTarget','20000000') === '20.000.000');
+  check('nominal: sudah terkumpul ketik 50000 tampil 50.000',
+    typeAmt('goalInitial','50000') === '50.000');
+  dAmt.getElementById('goalSaveBtn').click();
+  dAmt.querySelector('[data-goal-deposit]').click();
+  check('nominal: setor ketik 250000 tampil 250.000',
+    typeAmt('contribAmount','250000') === '250.000');
+  check('nominal: pratinjau setor membaca 250.000 sebagai 250000',
+    dAmt.getElementById('contribPreview').textContent.includes('Rp300.000'),
+    dAmt.getElementById('contribPreview').textContent);
+  dAmt.getElementById('contribSaveBtn').click();
+  const savedGoalAmt = JSON.parse(domAmt.window.localStorage.getItem('dompetq_v1'));
+  check('nominal: setoran tersimpan 250000',
+    savedGoalAmt.savingsGoals[0].contributions.some(c => c.amount === 250000));
+  // bahasa Inggris: pemisah ribuan koma
+  const seedAmtEn = JSON.parse(JSON.stringify(seed));
+  seedAmtEn.settings = {theme:'system',currency:'USD',textSize:'normal',
+    hideBalance:false,compactAmount:false,language:'en'};
+  const domAmtEn = makeDom(true, seedAmtEn);
+  const dAmtEn = domAmtEn.window.document;
+  const txEn = dAmtEn.getElementById('txAmount');
+  txEn.value = '50000';
+  txEn.dispatchEvent(new domAmtEn.window.Event('input'));
+  check('nominal EN: ketik 50000 tampil 50,000', txEn.value === '50,000', txEn.value);
+})();
+
 // --- pembaruan dalam aplikasi (bridge Android tiruan) ---
 check('compareVersion 1.10.0 > 1.9.9', d.defaultView.compareVersion('1.10.0','1.9.9') > 0);
 check('compareVersion v1.1.0 = 1.1.0', d.defaultView.compareVersion('v1.1.0','1.1.0') === 0);
@@ -308,7 +379,7 @@ dom.window.refreshNotificationPermission();
 check('notifikasi: tanpa bridge tampil pesan khusus Android',
   d.getElementById('notifPermissionStatus').textContent.includes('hanya tersedia di aplikasi Android'));
 
-// --- bahasa Inggris: nama DompetQ & versi 1.6.0 tidak berubah ---
+// --- bahasa Inggris: nama DompetQ & versi 1.6.1 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -318,7 +389,7 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 1.6.0', dEn.body.textContent.includes('Version 1.6.0'));
+check('EN: versi Version 1.6.1', dEn.body.textContent.includes('Version 1.6.1'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
 
@@ -967,12 +1038,12 @@ check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textCon
     const domIEn = makeDom(true, seedIcons('en','anime'));
     check('ikon tema: EN nama tema & versi 1.6.0 utuh',
       domIEn.window.document.body.textContent.includes('Anime') &&
-      domIEn.window.document.body.textContent.includes('Version 1.6.0') &&
+      domIEn.window.document.body.textContent.includes('Version 1.6.1') &&
       domIEn.window.document.documentElement.getAttribute('data-icon-style') === 'anime-star');
     const domIJa = makeDom(true, seedIcons('ja','galaxy'));
     check('ikon tema: JA nama tema & versi 1.6.0 utuh',
       domIJa.window.document.body.textContent.includes('銀河') &&
-      domIJa.window.document.body.textContent.includes('バージョン 1.6.0') &&
+      domIJa.window.document.body.textContent.includes('バージョン 1.6.1') &&
       domIJa.window.document.documentElement.getAttribute('data-icon-style') === 'galaxy-star');
     // kontras badge ikon semua tema dari CSS variables aktual
     function lum2(hex){
