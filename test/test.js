@@ -308,7 +308,7 @@ dom.window.refreshNotificationPermission();
 check('notifikasi: tanpa bridge tampil pesan khusus Android',
   d.getElementById('notifPermissionStatus').textContent.includes('hanya tersedia di aplikasi Android'));
 
-// --- bahasa Inggris: nama DompetQ & versi 1.5.0 tidak berubah ---
+// --- bahasa Inggris: nama DompetQ & versi 1.5.1 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -318,7 +318,7 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 1.5.0', dEn.body.textContent.includes('Version 1.5.0'));
+check('EN: versi Version 1.5.1', dEn.body.textContent.includes('Version 1.5.1'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
 
@@ -424,7 +424,7 @@ check('kosong: kategori bawaan tampil', d2.querySelectorAll('#catExpenseList .ca
 check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textContent.includes('Belum ada transaksi'));
 
 
-// --- v1.5.0: tema, mata uang, bahasa kategori, tautan repo, privasi ---
+// --- v1.5.1: tema, mata uang, bahasa kategori, tautan repo, privasi ---
 (function(){
   function seedV150(lang, theme, currency, extra) {
     const s = JSON.parse(JSON.stringify(seed));
@@ -892,6 +892,56 @@ check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textCon
     domFLEn.window.document.getElementById('firstLaunchSkipBtn').textContent.includes('Skip') &&
     domFLEn.window.document.getElementById('firstLaunchAllowBtn').textContent.trim() === 'Allow',
     domFLEn.window.document.getElementById('firstLaunchTitle').textContent);
+
+
+  // palet v1.5.1: kontras WCAG semua tema dari CSS variables aktual
+  (function(){
+    function lum(hex){
+      const c=[1,3,5].map(i=>parseInt(hex.substr(i,2),16)/255)
+        .map(u=>u<=0.03928?u/12.92:Math.pow((u+0.055)/1.055,2.4));
+      return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];
+    }
+    function ratio(a,b){
+      const l=[lum(a),lum(b)].sort((x,y)=>y-x);
+      return (l[0]+0.05)/(l[1]+0.05);
+    }
+    const themeVars={};
+    let m;
+    const re=/data-theme-resolved="(\w+)"\]\{([^}]*)\}/g;
+    while((m=re.exec(html))!==null){
+      const vars={};
+      m[2].split(';').forEach(part=>{
+        const i=part.indexOf(':');
+        if(i>0) vars[part.slice(0,i).trim()]=part.slice(i+1).trim();
+      });
+      themeVars[m[1]]=vars;
+    }
+    const textPairs=[['--text','--card'],['--muted','--card'],['--muted','--bg'],
+      ['--muted','--nav-bg'],['--primary-strong','--nav-bg'],['--on-primary','--primary'],
+      ['--primary-strong','--primary-soft'],['--income','--card'],['--expense','--card'],
+      ['--income','--bg'],['--expense','--bg'],['--warn','--card'],
+      ['--on-income','--income'],['--on-expense','--expense'],['--toast-text','--toast-bg'],
+      ['--muted','--input-bg']];
+    let minText=99, minHeader=99, minGraphic=99, themesSeen=0;
+    Object.keys(themeVars).forEach(name=>{
+      themesSeen++;
+      const v=themeVars[name];
+      textPairs.forEach(pr=>{ minText=Math.min(minText,ratio(v[pr[0]],v[pr[1]])); });
+      ['--header-bg','--balance-bg'].forEach(bg=>{
+        (v[bg].match(/#[0-9a-f]{6}/gi)||[]).forEach(stop=>{
+          const fg=bg==='--header-bg'?v['--header-text']:v['--on-balance'];
+          minHeader=Math.min(minHeader,ratio(fg,stop));
+        });
+      });
+      ['--progress','--warn','--danger'].forEach(fg=>{
+        minGraphic=Math.min(minGraphic,ratio(v[fg],v['--track']));
+      });
+    });
+    check('palet: 9 palet tema terparse', themesSeen===9, String(themesSeen));
+    check('palet: kontras teks semua tema >= 5.5', minText>=5.5, minText.toFixed(2));
+    check('palet: kontras header/saldo semua tema >= 6.4', minHeader>=6.4, minHeader.toFixed(2));
+    check('palet: kontras grafik/progress semua tema >= 4.0', minGraphic>=4.0, minGraphic.toFixed(2));
+  })();
 
   console.log(fails === 0 ? '\nSEMUA TES LULUS' : '\n' + fails + ' TES GAGAL');
   process.exit(fails ? 1 : 0);

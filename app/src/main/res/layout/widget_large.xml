@@ -93,7 +93,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:textColor="#0E7A5F"
+                    android:textColor="#0A6B50"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -117,7 +117,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:textColor="#C0392B"
+                    android:textColor="#B42318"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -141,7 +141,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:textColor="#0E7A5F"
+                    android:textColor="#0A6B50"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -301,7 +301,7 @@
             android:maxLines="1"
             android:paddingTop="10dp"
             android:paddingBottom="10dp"
-            android:textColor="#0E5A46"
+            android:textColor="#074733"
             android:textSize="13sp"
             android:textStyle="bold" />
     </LinearLayout>

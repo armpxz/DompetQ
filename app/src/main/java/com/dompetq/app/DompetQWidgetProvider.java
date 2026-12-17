@@ -40,14 +40,14 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
     private static final int SIZE_MEDIUM = 1;
     private static final int SIZE_LARGE = 2;
 
-    private static final int COLOR_TEXT_LIGHT = 0xFF14201B;
-    private static final int COLOR_MUTED_LIGHT = 0xFF5B6B62;
-    private static final int COLOR_TEXT_DARK = 0xFFF2F7F4;
-    private static final int COLOR_MUTED_DARK = 0xFFA7B8AE;
-    private static final int COLOR_INCOME = 0xFF0E7A5F;
-    private static final int COLOR_INCOME_DARK = 0xFF2BE3A7;
-    private static final int COLOR_EXPENSE = 0xFFC0392B;
-    private static final int COLOR_EXPENSE_DARK = 0xFFFF8A7A;
+    private static final int COLOR_TEXT_LIGHT = 0xFF14201A;
+    private static final int COLOR_MUTED_LIGHT = 0xFF42564A;
+    private static final int COLOR_TEXT_DARK = 0xFFF0F6F1;
+    private static final int COLOR_MUTED_DARK = 0xFFB3C4B8;
+    private static final int COLOR_INCOME = 0xFF0A6B50;
+    private static final int COLOR_INCOME_DARK = 0xFF3ECF97;
+    private static final int COLOR_EXPENSE = 0xFFB42318;
+    private static final int COLOR_EXPENSE_DARK = 0xFFFFA08F;
 
     /** Panggil setelah snapshot baru tersimpan agar semua widget mutakhir. */
     static void updateAll(Context context) {
@@ -162,6 +162,7 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
 
     private static int neutralDrawableFor(String resolved) {
         switch (resolved) {
+            case "dark": return R.drawable.widget_button_neutral_dark;
             case "anime": return R.drawable.widget_button_neutral_anime;
             case "sakura": return R.drawable.widget_button_neutral_sakura;
             case "cyberpunk": return R.drawable.widget_button_neutral_cyberpunk;
@@ -325,7 +326,11 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
         int primary = parseColor(colors, "primary", COLOR_INCOME);
         int primaryStrong = parseColor(colors, "primaryStrong", primary);
         int onPrimary = parseColor(colors, "onPrimary", 0xFFFFFFFF);
-        int warn = parseColor(colors, "warn", 0xFFE07B39);
+        int onIncome = parseColor(colors, "onIncome", onPrimary);
+        int onExpense = parseColor(colors, "onExpense", onPrimary);
+        int progress = parseColor(colors, "progress", primary);
+        int track = parseColor(colors, "track", dark ? 0xFF334239 : 0xFFC8D8CE);
+        int warn = parseColor(colors, "warn", 0xFF8F4706);
         int[] textIds = {
                 R.id.widget_title, R.id.widget_balance, R.id.widget_income,
                 R.id.widget_expense, R.id.widget_empty
@@ -342,8 +347,8 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
         }
         views.setTextColor(R.id.widget_income, income);
         views.setTextColor(R.id.widget_expense, expense);
-        views.setTextColor(R.id.widget_btn_income, onPrimary);
-        views.setTextColor(R.id.widget_btn_expense, onPrimary);
+        views.setTextColor(R.id.widget_btn_income, onIncome);
+        views.setTextColor(R.id.widget_btn_expense, onExpense);
         if (size != SIZE_SMALL) {
             views.setInt(R.id.widget_btn_open, "setBackgroundResource",
                     neutralDrawableFor(resolved));
@@ -360,10 +365,14 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
                 if (size != SIZE_SMALL) {
                     views.setColorStateList(R.id.widget_budget_progress,
                             "setProgressTintList", ColorStateList.valueOf(warn));
+                    views.setColorStateList(R.id.widget_budget_progress,
+                            "setProgressBackgroundTintList", ColorStateList.valueOf(track));
                 }
                 if (size == SIZE_LARGE) {
                     views.setColorStateList(R.id.widget_goal_progress,
-                            "setProgressTintList", ColorStateList.valueOf(primary));
+                            "setProgressTintList", ColorStateList.valueOf(progress));
+                    views.setColorStateList(R.id.widget_goal_progress,
+                            "setProgressBackgroundTintList", ColorStateList.valueOf(track));
                 }
             } catch (Exception ignored) {
             }
