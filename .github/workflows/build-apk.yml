@@ -21,7 +21,19 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Dekripsi keystore permanen
+        env:
+          KS_PASS: ${{ secrets.DOMPETQ_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS_PASS" ]; then
+            echo "::error::Secret DOMPETQ_KEYSTORE_PASSWORD belum diatur"
+            exit 1
+          fi
+          base64 -d signing/keystore.jks.enc.b64 | openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass pass:"$KS_PASS" -out keystore.jks
+
       - name: Build APK
+        env:
+          KS_PASS: ${{ secrets.DOMPETQ_KEYSTORE_PASSWORD }}
         run: |
           chmod +x build.sh
           ./build.sh
