@@ -130,9 +130,12 @@ build-tools 34.0.0 dan android-34).
 ### Build otomatis di GitHub
 
 Setiap push ke branch `main`, GitHub Actions menjalankan workflow
-**Build APK** dan mengunggah hasilnya sebagai artifact bernama
-`DompetQ-apk`. Buka tab **Actions** di repo untuk mengunduhnya.
-Workflow juga bisa dijalankan manual lewat tombol **Run workflow**.
+**Build APK**, mengunggah hasilnya sebagai artifact bernama
+`DompetQ-apk`, lalu mempublikasikan **release** sesuai versi di
+`build.sh` (mis. `v1.6.1`) dengan `DompetQ.apk` terlampir — release
+inilah yang dibaca fitur **Cek pembaruan** di aplikasi. Bila release
+versi itu sudah ada, APK-nya diperbarui. Workflow juga bisa dijalankan
+manual lewat tombol **Run workflow**.
 
 ## Tes
 
