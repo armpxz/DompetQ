@@ -174,6 +174,40 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
         }
     }
 
+    /** Ikon header widget mengikuti tema terpilih (vektor orisinal per tema). */
+    private static int iconDrawableFor(String resolved) {
+        switch (resolved) {
+            case "dark": return R.drawable.widget_icon_dark;
+            case "anime": return R.drawable.widget_icon_anime;
+            case "sakura": return R.drawable.widget_icon_sakura;
+            case "cyberpunk": return R.drawable.widget_icon_cyberpunk;
+            case "ocean": return R.drawable.widget_icon_ocean;
+            case "forest": return R.drawable.widget_icon_forest;
+            case "sunset": return R.drawable.widget_icon_sunset;
+            case "galaxy": return R.drawable.widget_icon_galaxy;
+            default: return R.drawable.widget_icon_light;
+        }
+    }
+
+    /** Ornamen badge tema dari payload sync; fallback dari tema terpilih. */
+    private static String ornamentFor(Context context, JSONObject widget) {
+        String ornament = widget != null ? widget.optString("iconOrnament", "") : "";
+        if (!ornament.isEmpty()) {
+            return ornament;
+        }
+        switch (resolvedTheme(context, widget)) {
+            case "dark": return "\u263e";
+            case "anime": return "\u2605";
+            case "sakura": return "\u273f";
+            case "cyberpunk": return "\u2301";
+            case "ocean": return "\u2248";
+            case "forest": return "\u2767";
+            case "sunset": return "\u2600";
+            case "galaxy": return "\u2726";
+            default: return "\u25cb";
+        }
+    }
+
     private static PendingIntent actionIntent(Context context, String action, int requestCode) {
         Intent intent = new Intent(context, MainActivity.class);
         intent.setData(Uri.parse("dompetq://widget/" + action));
@@ -220,10 +254,15 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
                     actionIntent(context, "tabungan", 2007));
         }
 
-        views.setTextViewText(R.id.widget_btn_income, text(lang, "add_income"));
-        views.setTextViewText(R.id.widget_btn_expense, text(lang, "add_expense"));
+        String ornament = ornamentFor(context, w);
+        views.setTextViewText(R.id.widget_title, "DompetQ " + ornament);
+        views.setTextViewText(R.id.widget_btn_income,
+                text(lang, "add_income") + " " + ornament);
+        views.setTextViewText(R.id.widget_btn_expense,
+                text(lang, "add_expense") + " " + ornament);
         if (size != SIZE_SMALL) {
-            views.setTextViewText(R.id.widget_btn_open, text(lang, "open"));
+            views.setTextViewText(R.id.widget_btn_open,
+                    text(lang, "open") + " " + ornament);
         }
 
         if (w == null) {
@@ -258,17 +297,18 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
             views.setTextColor(R.id.widget_surplus, positive
                     ? parseColor(tc, "income", dark ? COLOR_INCOME_DARK : COLOR_INCOME)
                     : parseColor(tc, "expense", dark ? COLOR_EXPENSE_DARK : COLOR_EXPENSE));
-            fillBudget(views, lang, w.optJSONObject("budget"), size == SIZE_LARGE);
+            fillBudget(views, lang, w.optJSONObject("budget"), size == SIZE_LARGE, ornament);
         }
         if (size == SIZE_LARGE) {
-            fillGoal(views, lang, w.optJSONObject("goal"));
+            fillGoal(views, lang, w.optJSONObject("goal"), ornament);
         }
         manager.updateAppWidget(widgetId, views);
     }
 
     private static void fillBudget(RemoteViews views, String lang,
-                                   JSONObject budget, boolean large) {
-        views.setTextViewText(R.id.widget_budget_label, text(lang, "budget"));
+                                   JSONObject budget, boolean large, String ornament) {
+        views.setTextViewText(R.id.widget_budget_label,
+                ornament + " " + text(lang, "budget"));
         if (budget == null || !budget.optBoolean("has", false)) {
             views.setTextViewText(R.id.widget_budget_category, text(lang, "no_budget"));
             views.setTextViewText(R.id.widget_budget_remaining, "");
@@ -295,8 +335,10 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    private static void fillGoal(RemoteViews views, String lang, JSONObject goal) {
-        views.setTextViewText(R.id.widget_goal_label, text(lang, "goal"));
+    private static void fillGoal(RemoteViews views, String lang, JSONObject goal,
+                                 String ornament) {
+        views.setTextViewText(R.id.widget_goal_label,
+                ornament + " " + text(lang, "goal"));
         if (goal == null || !goal.optBoolean("has", false)) {
             views.setTextViewText(R.id.widget_goal_name, text(lang, "no_goal"));
             views.setTextViewText(R.id.widget_goal_amounts, "");
@@ -319,6 +361,7 @@ public class DompetQWidgetProvider extends AppWidgetProvider {
         String resolved = resolvedTheme(context, widget);
         JSONObject colors = widget != null ? widget.optJSONObject("themeColors") : null;
         views.setInt(R.id.widget_root, "setBackgroundResource", bgDrawableFor(resolved));
+        views.setImageViewResource(R.id.widget_theme_icon, iconDrawableFor(resolved));
         int text = parseColor(colors, "text", dark ? COLOR_TEXT_DARK : COLOR_TEXT_LIGHT);
         int muted = parseColor(colors, "muted", dark ? COLOR_MUTED_DARK : COLOR_MUTED_LIGHT);
         int income = parseColor(colors, "income", dark ? COLOR_INCOME_DARK : COLOR_INCOME);

@@ -9,7 +9,7 @@ untuk notifikasi pembaruan bila kamu mengizinkannya.
 
 build with 💕 by [Aliffatur](https://github.com/armpxz/DompetQ)
 
-**Versi 1.5.1** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
+**Versi 1.6.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
 
 ## Fitur
 
@@ -22,6 +22,14 @@ build with 💕 by [Aliffatur](https://github.com/armpxz/DompetQ)
 - **Palet tema mudah dibaca** (v1.5.1): kartu solid berbatas jelas, teks
   sekunder lebih tegas, gradasi header/saldo diperdalam, dan warna
   pemasukan vs pengeluaran dipisahkan tegas di semua tema dan widget
+- **Ikon menyesuaikan tema** (v1.6.0): tiap tema punya gaya ikon sendiri
+  sesuai namanya — Anime bintang/awan, Sakura bunga sakura, Cyberpunk neon,
+  Samudra ombak, Hutan daun, Senja matahari, Galaksi planet/bintang, dan
+  Terang/Gelap/Sistem bersih netral. Gaya itu tampil di pemilih tema, tab
+  bawah, bingkai/badge ikon kategori & target tabungan, ikon pengaturan,
+  tombol +, dan ikon header/label widget. Ikon kategori/target pilihanmu
+  tidak diganti jenisnya; hanya bingkai, latar, badge, dan warnanya yang
+  mengikuti tema
 - **Pilihan mata uang** di Pengaturan → Keuangan: IDR (Rp), USD ($), EUR (€),
   GBP (£), JPY (¥), SGD (S$), MYR (RM), CNY (¥), dan AUD (A$), dengan format
   simbol/pemisah/desimal mengikuti mata uang dan bahasa aplikasi. Mengganti

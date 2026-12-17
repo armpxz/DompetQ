@@ -308,7 +308,7 @@ dom.window.refreshNotificationPermission();
 check('notifikasi: tanpa bridge tampil pesan khusus Android',
   d.getElementById('notifPermissionStatus').textContent.includes('hanya tersedia di aplikasi Android'));
 
-// --- bahasa Inggris: nama DompetQ & versi 1.5.1 tidak berubah ---
+// --- bahasa Inggris: nama DompetQ & versi 1.6.0 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -318,7 +318,7 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 1.5.1', dEn.body.textContent.includes('Version 1.5.1'));
+check('EN: versi Version 1.6.0', dEn.body.textContent.includes('Version 1.6.0'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
 
@@ -893,6 +893,111 @@ check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textCon
     domFLEn.window.document.getElementById('firstLaunchAllowBtn').textContent.trim() === 'Allow',
     domFLEn.window.document.getElementById('firstLaunchTitle').textContent);
 
+
+
+  // --- v1.6.0: ikon menyesuaikan tema ---
+  (function(){
+    function seedIcons(lang, theme){
+      const s = JSON.parse(JSON.stringify(seed));
+      s.savingsGoals = [{id:'g1',name:'Motor baru',target:20000000,deadline:'',icon:'🏍️',
+        color:'#0e7a5f',createdAt:1,contributions:[{id:'c1',type:'deposit',amount:5000000,
+        date:'2026-12-01',note:'',createdAt:1}]}];
+      s.settings = {theme:theme||'system',currency:'IDR',textSize:'normal',
+        hideBalance:false,compactAmount:false,language:lang||'id',
+        notifPermissionAsked:true,compareRange:'6months',
+        notifications:{master:true,update:true,budget:true,savings:true}};
+      return s;
+    }
+    const expectedStyle = {light:'clean-light',dark:'clean-dark',anime:'anime-star',
+      sakura:'sakura-blossom',cyberpunk:'cyberpunk-neon',ocean:'ocean-wave',
+      forest:'forest-leaf',sunset:'sunset-sun',galaxy:'galaxy-star'};
+    const expectedOrnament = {light:'○',dark:'☾',anime:'★',sakura:'✿',
+      cyberpunk:'⌁',ocean:'≈',forest:'❧',sunset:'☀',galaxy:'✦'};
+    let payloads = [];
+    const bridge = { syncNotificationData(json){ payloads.push(JSON.parse(json)); },
+      notificationPermissionStatus(){ return 'granted'; } };
+    const domI = makeDom(true, seedIcons('id','system'), bridge);
+    const dI = domI.window.document;
+    // pemilih tema: tiap kartu punya ikon khas temanya sendiri (SVG orisinal)
+    const themeBtns = Array.from(dI.querySelectorAll('[data-theme-opt]'));
+    check('ikon tema: pemilih tema 10 ikon khas', themeBtns.length === 10 &&
+      themeBtns.every(b => {
+        const ic = b.querySelector('[data-theme-icon="' + b.getAttribute('data-theme-opt') + '"]');
+        return !!ic && !!ic.querySelector('svg');
+      }));
+    check('ikon tema: tab bawah 6 ikon SVG fungsi',
+      dI.querySelectorAll('nav.bottom [data-nav-icon] svg').length === 6);
+    const catIconsBefore = Array.from(dI.querySelectorAll('#catExpenseList [data-user-icon], #catIncomeList [data-user-icon]'))
+      .map(el => el.getAttribute('data-user-icon'));
+    const goalIconBefore = dI.querySelector('#savingsList [data-user-icon]').getAttribute('data-user-icon');
+    let stylesOk = true, userIconsOk = true, payloadOk = true;
+    Object.keys(expectedStyle).forEach(function(tid){
+      dI.querySelector('[data-theme-opt="' + tid + '"]').click();
+      if(dI.documentElement.getAttribute('data-theme-resolved') !== tid) stylesOk = false;
+      if(dI.documentElement.getAttribute('data-icon-style') !== expectedStyle[tid]) stylesOk = false;
+      const st = domI.window.__themeIconStyle;
+      if(!st || st.style !== expectedStyle[tid] || st.ornament !== expectedOrnament[tid]) stylesOk = false;
+      const catIconsNow = Array.from(dI.querySelectorAll('#catExpenseList [data-user-icon], #catIncomeList [data-user-icon]'))
+        .map(el => el.getAttribute('data-user-icon'));
+      if(JSON.stringify(catIconsNow) !== JSON.stringify(catIconsBefore)) userIconsOk = false;
+      const goalNow = dI.querySelector('#savingsList [data-user-icon]');
+      if(!goalNow || goalNow.getAttribute('data-user-icon') !== goalIconBefore) userIconsOk = false;
+      const savedI = JSON.parse(domI.window.localStorage.getItem('dompetq_v1'));
+      if(savedI.categories.map(c=>c.icon).join('|') !== seed.categories.map(c=>c.icon).join('|')) userIconsOk = false;
+      if(savedI.savingsGoals[0].icon !== '🏍️') userIconsOk = false;
+      const wp = payloads[payloads.length-1].widget;
+      if(!wp || wp.iconStyle !== expectedStyle[tid] ||
+         wp.iconOrnament !== expectedOrnament[tid] ||
+         !wp.themeIcon || wp.themeIcon.style !== expectedStyle[tid] ||
+         wp.themeIcon.resolvedTheme !== tid) payloadOk = false;
+      if(wp.goal.icon !== '🏍️') payloadOk = false;
+    });
+    check('ikon tema: tiap tema menerapkan gaya ikon yang benar', stylesOk);
+    check('ikon tema: ikon kategori/target pilihan pengguna tidak berubah jenisnya', userIconsOk,
+      catIconsBefore.join(' ') + ' / ' + goalIconBefore);
+    check('ikon tema: payload widget membawa gaya ikon tema', payloadOk);
+    // sistem mengikuti terang/gelap untuk gaya ikon
+    dI.querySelector('[data-theme-opt="system"]').click();
+    const sysResolved = dI.documentElement.getAttribute('data-theme-resolved');
+    check('ikon tema: Sistem mengikuti terang/gelap',
+      (sysResolved === 'light' || sysResolved === 'dark') &&
+      dI.documentElement.getAttribute('data-icon-style') === expectedStyle[sysResolved],
+      sysResolved);
+    // bahasa tidak rusak oleh ikon/nama tema
+    const domIEn = makeDom(true, seedIcons('en','anime'));
+    check('ikon tema: EN nama tema & versi 1.6.0 utuh',
+      domIEn.window.document.body.textContent.includes('Anime') &&
+      domIEn.window.document.body.textContent.includes('Version 1.6.0') &&
+      domIEn.window.document.documentElement.getAttribute('data-icon-style') === 'anime-star');
+    const domIJa = makeDom(true, seedIcons('ja','galaxy'));
+    check('ikon tema: JA nama tema & versi 1.6.0 utuh',
+      domIJa.window.document.body.textContent.includes('銀河') &&
+      domIJa.window.document.body.textContent.includes('バージョン 1.6.0') &&
+      domIJa.window.document.documentElement.getAttribute('data-icon-style') === 'galaxy-star');
+    // kontras badge ikon semua tema dari CSS variables aktual
+    function lum2(hex){
+      const c=[1,3,5].map(i=>parseInt(hex.substr(i,2),16)/255)
+        .map(u=>u<=0.03928?u/12.92:Math.pow((u+0.055)/1.055,2.4));
+      return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];
+    }
+    let minBadge = 99, iconThemes = 0;
+    const re2 = /data-theme-resolved="(\w+)"\]\{([^}]*)\}/g; let m2;
+    while((m2 = re2.exec(html)) !== null){
+      const vars = {};
+      m2[2].split(';').forEach(part=>{
+        const i = part.indexOf(':');
+        if(i > 0) vars[part.slice(0,i).trim()] = part.slice(i+1).trim();
+      });
+      if(vars['--icon-badge-bg'] && vars['--icon-badge-fg'] && vars['--icon-ornament']){
+        iconThemes++;
+        const l = [lum2(vars['--icon-badge-bg']), lum2(vars['--icon-badge-fg'])]
+          .sort((x,y)=>y-x);
+        minBadge = Math.min(minBadge, (l[0]+0.05)/(l[1]+0.05));
+      }
+    }
+    check('ikon tema: 9 palet punya variabel ikon', iconThemes === 9, String(iconThemes));
+    check('ikon tema: kontras badge semua tema >= 4.5', minBadge >= 4.5, minBadge.toFixed(2));
+  })();
 
   // palet v1.5.1: kontras WCAG semua tema dari CSS variables aktual
   (function(){
