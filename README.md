@@ -11,7 +11,7 @@ privat milikmu sendiri.
 
 build with 💕 by [Aliffatur](https://github.com/armpxz/DompetQ)
 
-**Versi 1.7.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
+**Versi 1.7.1** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
 
 ## Fitur
 
