@@ -2,7 +2,7 @@
 
 ## Bahasa Indonesia — Kebijakan Privasi
 
-_Terakhir diperbarui: 16 Desember 2026_
+_Terakhir diperbarui: 18 Desember 2026_
 
 ### Data yang tersimpan
 
@@ -20,6 +20,18 @@ Internet hanya dipakai untuk memeriksa dan mengunduh pembaruan aplikasi dari Git
 
 Notifikasi pembaruan, peringatan budget, dan pengingat target tabungan dibuat secara lokal di perangkat ini. Izin notifikasi hanya dipakai untuk menampilkan notifikasi tersebut, dan kamu bisa mengubah saklarnya kapan saja di Pengaturan.
 
+### Sinkron otomatis (opsional)
+
+Sinkron otomatis mati secara bawaan. Bila kamu mengaktifkannya, data
+keuanganmu dienkripsi di perangkat ini dengan kata sandi sinkron
+pilihanmu (PBKDF2 + AES-GCM), lalu salinan terenkripsinya disimpan di
+repo GitHub privat milikmu sendiri. Token GitHub dan kata sandi sinkron
+hanya tersimpan di perangkat ini, tidak ikut terenkripsi ke cloud, dan
+tidak masuk file Backup JSON. Tanpa kata sandi itu, isi salinan di
+cloud tidak bisa dibaca. Memutuskan sinkron menghapus token dan kata
+sandi dari perangkat ini; salinan terenkripsi di repo privatmu tetap
+ada sampai kamu menghapusnya sendiri.
+
 ### Backup dan ekspor
 
 File backup JSON dan ekspor CSV hanya dibuat dan dibagikan atas tindakanmu, ke aplikasi atau tujuan yang kamu pilih. File yang sudah kamu bagikan berada dalam kendalimu.
@@ -34,7 +46,7 @@ Pertanyaan tentang kebijakan ini bisa disampaikan lewat repo DompetQ di https://
 
 ## English — Privacy Policy
 
-_Last updated: December 16, 2026_
+_Last updated: December 18, 2026_
 
 ### Data stored
 
@@ -51,6 +63,18 @@ The internet is used only to check for and download app updates from GitHub, whe
 ### Notifications
 
 Update notifications, budget warnings, and savings-goal reminders are created locally on this device. The notification permission is used only to show those notifications, and you can change the switches anytime in Settings.
+
+### Automatic sync (optional)
+
+Automatic sync is off by default. If you enable it, your financial data
+is encrypted on this device with a sync passphrase you choose
+(PBKDF2 + AES-GCM), and the encrypted copy is stored in your own
+private GitHub repository. The GitHub token and sync passphrase are
+stored only on this device; they are never uploaded to the cloud and
+never included in JSON backup files. Without that passphrase, the cloud
+copy cannot be read. Disconnecting sync removes the token and
+passphrase from this device; the encrypted copy in your private
+repository remains until you delete it yourself.
 
 ### Backup and export
 

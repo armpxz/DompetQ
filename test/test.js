@@ -379,7 +379,7 @@ dom.window.refreshNotificationPermission();
 check('notifikasi: tanpa bridge tampil pesan khusus Android',
   d.getElementById('notifPermissionStatus').textContent.includes('hanya tersedia di aplikasi Android'));
 
-// --- bahasa Inggris: nama DompetQ & versi 1.6.1 tidak berubah ---
+// --- bahasa Inggris: nama DompetQ & versi 1.7.0 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -389,7 +389,7 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 1.6.1', dEn.body.textContent.includes('Version 1.6.1'));
+check('EN: versi Version 1.7.0', dEn.body.textContent.includes('Version 1.7.0'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
 
@@ -671,17 +671,20 @@ check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textCon
   dPriv.getElementById('privacyBtn').click();
   check('privasi ID: sheet terbuka, tanggal & poin kunci ada',
     dPriv.getElementById('privacySheet').classList.contains('open') &&
-    dPriv.getElementById('privacyBody').textContent.includes('16 Desember 2026') &&
+    dPriv.getElementById('privacyBody').textContent.includes('18 Desember 2026') &&
     dPriv.getElementById('privacyBody').textContent.includes('secara lokal') &&
     dPriv.getElementById('privacyBody').textContent.includes('tidak memakai analitik') &&
+    dPriv.getElementById('privacyBody').textContent.includes('Sinkron otomatis (opsional)') &&
+    dPriv.getElementById('privacyBody').textContent.includes('repo GitHub privat') &&
     dPriv.getElementById('privacyBody').textContent.includes('https://github.com/armpxz/DompetQ'));
   const domPrivEn = makeDom(true, seedV150('en','light','USD'));
   const dPrivEn = domPrivEn.window.document;
   dPrivEn.getElementById('privacyBtn').click();
   check('privasi EN: Privacy Policy tanpa sisa Indonesia',
     dPrivEn.getElementById('privacyTitle').textContent === 'Privacy Policy' &&
-    dPrivEn.getElementById('privacyBody').textContent.includes('December 16, 2026') &&
+    dPrivEn.getElementById('privacyBody').textContent.includes('December 18, 2026') &&
     dPrivEn.getElementById('privacyBody').textContent.includes('locally on this device') &&
+    dPrivEn.getElementById('privacyBody').textContent.includes('Automatic sync (optional)') &&
     !dPrivEn.getElementById('privacyBody').textContent.includes('Terakhir diperbarui') &&
     !dPrivEn.getElementById('privacyBody').textContent.includes('Kebijakan'));
 })();
@@ -1038,12 +1041,12 @@ check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textCon
     const domIEn = makeDom(true, seedIcons('en','anime'));
     check('ikon tema: EN nama tema & versi 1.6.0 utuh',
       domIEn.window.document.body.textContent.includes('Anime') &&
-      domIEn.window.document.body.textContent.includes('Version 1.6.1') &&
+      domIEn.window.document.body.textContent.includes('Version 1.7.0') &&
       domIEn.window.document.documentElement.getAttribute('data-icon-style') === 'anime-star');
     const domIJa = makeDom(true, seedIcons('ja','galaxy'));
     check('ikon tema: JA nama tema & versi 1.6.0 utuh',
       domIJa.window.document.body.textContent.includes('銀河') &&
-      domIJa.window.document.body.textContent.includes('バージョン 1.6.1') &&
+      domIJa.window.document.body.textContent.includes('バージョン 1.7.0') &&
       domIJa.window.document.documentElement.getAttribute('data-icon-style') === 'galaxy-star');
     // kontras badge ikon semua tema dari CSS variables aktual
     function lum2(hex){
@@ -1118,6 +1121,251 @@ check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textCon
     check('palet: kontras header/saldo semua tema >= 6.4', minHeader>=6.4, minHeader.toFixed(2));
     check('palet: kontras grafik/progress semua tema >= 4.0', minGraphic>=4.0, minGraphic.toFixed(2));
   })();
+
+  // --- v1.7.0: Sinkron otomatis terenkripsi (fetch + WebCrypto tiruan) ---
+  const nodeCrypto = require('crypto');
+  const nodeUtil = require('util');
+  function makeSyncDom(seedObj, cfg, meta, fetchImpl, confirmImpl) {
+    return new JSDOM(html, {
+      url: 'https://localhost/index.html',
+      runScripts: 'dangerously',
+      pretendToBeVisual: true,
+      beforeParse(window) {
+        window.confirm = confirmImpl || (() => true);
+        window.scrollTo = () => {};
+        Object.defineProperty(window, 'crypto',
+          {value: nodeCrypto.webcrypto, configurable: true});
+        window.TextEncoder = nodeUtil.TextEncoder;
+        window.TextDecoder = nodeUtil.TextDecoder;
+        window.fetch = fetchImpl;
+        window.localStorage.setItem('dompetq_v1', JSON.stringify(seedObj));
+        if (cfg) window.localStorage.setItem('dompetq_sync_v1', JSON.stringify(cfg));
+        if (meta) window.localStorage.setItem('dompetq_sync_meta_v1', JSON.stringify(meta));
+      }
+    });
+  }
+  function mockGithubServer(initialEnvelope, initialSha) {
+    const server = {
+      file: initialEnvelope ? {envelope: initialEnvelope, sha: initialSha || 'sha-awal'} : null,
+      calls: [], putCount: 0,
+      fetch(url, opts) {
+        opts = opts || {};
+        const method = opts.method || 'GET';
+        server.calls.push({url, method, headers: opts.headers || {},
+          body: opts.body ? JSON.parse(opts.body) : null});
+        const respond = (status, obj) => Promise.resolve({
+          ok: status >= 200 && status < 300, status,
+          json: () => Promise.resolve(obj)});
+        if (!String(url).includes('/repos/armpxz/DompetQ-data/contents/data.enc.json'))
+          return respond(404, {message: 'Not Found'});
+        if (method === 'GET') {
+          if (!server.file) return respond(404, {message: 'Not Found'});
+          return respond(200, {sha: server.file.sha,
+            content: Buffer.from(JSON.stringify(server.file.envelope), 'utf8').toString('base64'),
+            encoding: 'base64'});
+        }
+        if (method === 'PUT') {
+          const body = JSON.parse(opts.body);
+          if (server.file && body.sha !== server.file.sha)
+            return respond(422, {message: 'sha mismatch'});
+          if (!server.file && body.sha)
+            return respond(422, {message: 'unexpected sha'});
+          server.putCount++;
+          server.file = {
+            envelope: JSON.parse(Buffer.from(body.content, 'base64').toString('utf8')),
+            sha: 'sha-' + server.putCount};
+          return respond(server.putCount === 1 && !initialEnvelope ? 201 : 200,
+            {content: {sha: server.file.sha}});
+        }
+        return respond(405, {});
+      }
+    };
+    return server;
+  }
+  async function waitFor(fn, label, timeoutMs) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < (timeoutMs || 8000)) {
+      if (fn()) return true;
+      await new Promise(r => setTimeout(r, 50));
+    }
+    console.log('waitFor timeout: ' + label);
+    return false;
+  }
+  const syncCfg = {token: 'token-tes', passphrase: 'kata-sandi-tes',
+    deviceId: 'dev-tes', owner: 'armpxz', repo: 'DompetQ-data'};
+  const syncSeed = () => JSON.parse(JSON.stringify(seed));
+
+  // UI sinkron tampil, belum aktif
+  const domSyncUi = makeSyncDom(syncSeed(), null, null,
+    () => Promise.reject(new Error('offline')));
+  const dSyncUi = domSyncUi.window.document;
+  check('sinkron: baris Sinkron otomatis ada, status Belum aktif',
+    !!dSyncUi.getElementById('syncRowBtn') &&
+    dSyncUi.getElementById('syncRowSub').textContent.includes('Belum aktif'));
+  dSyncUi.getElementById('syncRowBtn').click();
+  check('sinkron: sheet terbuka, tombol aktifkan tampil, input password',
+    dSyncUi.getElementById('syncSheet').classList.contains('open') &&
+    dSyncUi.getElementById('syncEnableBtn').style.display !== 'none' &&
+    dSyncUi.getElementById('syncTokenInput').type === 'password' &&
+    dSyncUi.getElementById('syncPassInput').type === 'password');
+
+  // enkripsi -> dekripsi bolak-balik; envelope tanpa plaintext
+  const Sync = domSyncUi.window.DompetQSync;
+  check('sinkron: API DompetQSync tersedia', !!Sync && typeof Sync.encryptData === 'function');
+  const plainData = syncSeed();
+  const envelope = await Sync.encryptData(plainData, 'kata-sandi-tes', 'dev-tes', 2000);
+  check('sinkron: envelope v1 + salt/iv/ciphertext',
+    envelope.v === 1 && envelope.updatedAt === 2000 &&
+    envelope.deviceId === 'dev-tes' && !!envelope.salt && !!envelope.iv &&
+    !!envelope.ciphertext);
+  const envelopeJson = JSON.stringify(envelope);
+  check('sinkron: envelope tidak mengandung plaintext transaksi',
+    !envelopeJson.includes('Gaji Desember') && !envelopeJson.includes('Makan siang') &&
+    !envelopeJson.includes('5000000') && !envelopeJson.includes('kata-sandi-tes'));
+  const roundtrip = await Sync.decryptEnvelope(envelope, 'kata-sandi-tes');
+  check('sinkron: dekripsi menghasilkan data sama persis',
+    JSON.stringify(roundtrip) === JSON.stringify(plainData));
+  let wrongPassMsg = '';
+  try { await Sync.decryptEnvelope(envelope, 'salah-total'); }
+  catch (e) { wrongPassMsg = e.message; }
+  check('sinkron: kata sandi salah -> error jelas',
+    wrongPassMsg.includes('Kata sandi sinkron salah'), wrongPassMsg);
+
+  // pull: remote lebih baru mengganti data lokal saat aplikasi dibuka
+  const remoteData = syncSeed();
+  remoteData.transactions.push({id: 't-cloud', type: 'expense', amount: 12345,
+    categoryId: 'exp-makanan', date: '2026-12-16', note: 'Dari cloud', createdAt: 99});
+  const remoteEnvelope = await Sync.encryptData(remoteData, 'kata-sandi-tes', 'dev-lain', 2000);
+  const serverPull = mockGithubServer(remoteEnvelope, 'sha-cloud');
+  const domPull = makeSyncDom(syncSeed(), syncCfg,
+    {lastRemoteUpdatedAt: 1000, lastSyncedAt: 1000, dirty: false},
+    serverPull.fetch);
+  const pulled = await waitFor(() => {
+    const cur = JSON.parse(domPull.window.localStorage.getItem('dompetq_v1'));
+    return cur.transactions.some(t => t.note === 'Dari cloud');
+  }, 'pull remote');
+  check('sinkron: pull remote lebih baru mengganti data lokal', pulled);
+  const pullMeta = JSON.parse(domPull.window.localStorage.getItem('dompetq_sync_meta_v1'));
+  check('sinkron: meta setelah pull bersih & lastRemote=2000',
+    pullMeta.dirty === false && pullMeta.lastRemoteUpdatedAt === 2000 &&
+    pullMeta.lastSyncedAt > 1000, JSON.stringify(pullMeta));
+  check('sinkron: toast data tersinkron tampil',
+    domPull.window.document.getElementById('toast').textContent
+      .includes('Data tersinkron dari perangkat lain'),
+    domPull.window.document.getElementById('toast').textContent);
+  check('sinkron: token/kata sandi tidak masuk data utama',
+    !domPull.window.localStorage.getItem('dompetq_v1').includes('token-tes') &&
+    !domPull.window.localStorage.getItem('dompetq_v1').includes('kata-sandi-tes'));
+
+  // push: saveData menandai dirty, debounce mengunggah PUT dengan sha
+  const serverPush = mockGithubServer(remoteEnvelope, 'sha-awal');
+  const domPush = makeSyncDom(syncSeed(), syncCfg,
+    {lastRemoteUpdatedAt: 2000, lastSyncedAt: 2000, dirty: false},
+    serverPush.fetch);
+  await waitFor(() => serverPush.calls.some(c => c.method === 'GET'), 'GET awal push');
+  await new Promise(r => setTimeout(r, 200)); // pull awal selesai (up-to-date)
+  const dPush = domPush.window.document;
+  dPush.getElementById('fabAdd').click();
+  dPush.getElementById('txAmount').value = '31000';
+  dPush.getElementById('txNote').value = 'Kopi sinkron';
+  dPush.getElementById('txSaveBtn').click();
+  const dirtyMeta = JSON.parse(domPush.window.localStorage.getItem('dompetq_sync_meta_v1'));
+  check('sinkron: saveData menandai dirty', dirtyMeta.dirty === true,
+    JSON.stringify(dirtyMeta));
+  const pushed = await waitFor(() => serverPush.putCount === 1, 'PUT debounce', 9000);
+  check('sinkron: push otomatis setelah saveData (debounce)', pushed);
+  const putCall = serverPush.calls.find(c => c.method === 'PUT');
+  check('sinkron: PUT memakai sha dari GET + header Authorization',
+    !!putCall && putCall.body.sha === 'sha-awal' &&
+    putCall.headers.Authorization === 'Bearer token-tes' &&
+    putCall.headers.Accept === 'application/vnd.github+json',
+    putCall ? JSON.stringify(putCall.body).slice(0, 120) : 'tidak ada PUT');
+  const pushedData = await Sync.decryptEnvelope(serverPush.file.envelope, 'kata-sandi-tes');
+  check('sinkron: isi cloud terdekripsi memuat transaksi baru',
+    pushedData.transactions.some(t => t.note === 'Kopi sinkron' && t.amount === 31000));
+  const pushMeta = JSON.parse(domPush.window.localStorage.getItem('dompetq_sync_meta_v1'));
+  check('sinkron: meta setelah push bersih',
+    pushMeta.dirty === false && pushMeta.lastRemoteUpdatedAt === serverPush.file.envelope.updatedAt,
+    JSON.stringify(pushMeta));
+
+  // konflik: lokal dirty + remote berubah -> confirm, pilih cloud
+  let conflictMsg = '';
+  const serverConflict = mockGithubServer(remoteEnvelope, 'sha-konflik');
+  const domConflict = makeSyncDom(syncSeed(), syncCfg,
+    {lastRemoteUpdatedAt: 1000, lastSyncedAt: 1000, dirty: true},
+    serverConflict.fetch,
+    (msg) => { conflictMsg = msg; return false; });
+  const conflictResolved = await waitFor(() => {
+    const cur = JSON.parse(domConflict.window.localStorage.getItem('dompetq_v1'));
+    return cur.transactions.some(t => t.note === 'Dari cloud');
+  }, 'konflik pilih cloud');
+  check('sinkron: konflik memicu confirm dengan dua pilihan jelas',
+    conflictMsg.includes('timpa cloud dengan data perangkat ini') &&
+    conflictMsg.includes('pakai data dari cloud'), conflictMsg.slice(0, 80));
+  check('sinkron: konflik pilih cloud -> tidak ada PUT, data cloud dipakai',
+    conflictResolved && serverConflict.putCount === 0);
+
+  // konflik: pilih timpa dengan data perangkat ini -> PUT dengan sha remote
+  const serverOverwrite = mockGithubServer(remoteEnvelope, 'sha-konflik2');
+  const domOverwrite = makeSyncDom(syncSeed(), syncCfg,
+    {lastRemoteUpdatedAt: 1000, lastSyncedAt: 1000, dirty: true},
+    serverOverwrite.fetch, () => true);
+  const overwritten = await waitFor(() => serverOverwrite.putCount === 1,
+    'konflik timpa cloud');
+  const owPut = serverOverwrite.calls.find(c => c.method === 'PUT');
+  check('sinkron: konflik pilih perangkat ini -> PUT dengan sha remote',
+    overwritten && !!owPut && owPut.body.sha === 'sha-konflik2');
+  check('sinkron: konflik timpa -> data lokal tidak diganti cloud',
+    !JSON.parse(domOverwrite.window.localStorage.getItem('dompetq_v1'))
+      .transactions.some(t => t.note === 'Dari cloud'));
+
+  // kata sandi salah saat pull: data lokal utuh, status error jelas
+  const serverWrong = mockGithubServer(remoteEnvelope, 'sha-salah');
+  const domWrong = makeSyncDom(syncSeed(),
+    Object.assign({}, syncCfg, {passphrase: 'bukan-ini'}),
+    {lastRemoteUpdatedAt: 1000, lastSyncedAt: 1000, dirty: false},
+    serverWrong.fetch);
+  const wrongShown = await waitFor(() =>
+    domWrong.window.document.getElementById('syncRowSub').textContent
+      .includes('Kata sandi sinkron salah'), 'status kata sandi salah');
+  check('sinkron: kata sandi salah tampil di status', wrongShown,
+    domWrong.window.document.getElementById('syncRowSub').textContent);
+  check('sinkron: kata sandi salah tidak mengubah data lokal',
+    !JSON.parse(domWrong.window.localStorage.getItem('dompetq_v1'))
+      .transactions.some(t => t.note === 'Dari cloud') &&
+    serverWrong.putCount === 0);
+
+
+  // aktivasi pertama: cloud kosong -> PUT tanpa sha, config tersimpan terpisah
+  const serverEnable = mockGithubServer(null);
+  const domEnable = makeSyncDom(syncSeed(), null, null, serverEnable.fetch);
+  const dEnable = domEnable.window.document;
+  dEnable.getElementById('syncRowBtn').click();
+  dEnable.getElementById('syncTokenInput').value = 'token-tes';
+  dEnable.getElementById('syncPassInput').value = 'kata-sandi-tes';
+  dEnable.getElementById('syncEnableBtn').click();
+  const enabled = await waitFor(() => serverEnable.putCount === 1, 'PUT aktivasi');
+  const enablePut = serverEnable.calls.find(c => c.method === 'PUT');
+  check('sinkron: aktivasi pertama mengunggah tanpa sha',
+    enabled && !!enablePut && !('sha' in enablePut.body));
+  const savedCfg = JSON.parse(domEnable.window.localStorage.getItem('dompetq_sync_v1'));
+  check('sinkron: config tersimpan terpisah dengan deviceId',
+    savedCfg.token === 'token-tes' && !!savedCfg.deviceId &&
+    savedCfg.owner === 'armpxz' && savedCfg.repo === 'DompetQ-data');
+  check('sinkron: setelah aktif tombol Sinkron sekarang + Putuskan tampil',
+    dEnable.getElementById('syncNowBtn').style.display !== 'none' &&
+    dEnable.getElementById('syncDisableBtn').style.display !== 'none' &&
+    dEnable.getElementById('syncEnableBtn').style.display === 'none');
+  // putuskan sinkron: config+meta hilang, data lokal tetap
+  dEnable.getElementById('syncDisableBtn').click();
+  check('sinkron: putuskan meminta konfirmasi',
+    dEnable.getElementById('confirmOverlay').classList.contains('open'));
+  dEnable.getElementById('confirmOkBtn').click();
+  check('sinkron: setelah putuskan config hilang, data lokal tetap',
+    domEnable.window.localStorage.getItem('dompetq_sync_v1') === null &&
+    JSON.parse(domEnable.window.localStorage.getItem('dompetq_v1')).transactions.length ===
+      seed.transactions.length &&
+    dEnable.getElementById('syncRowSub').textContent.includes('Belum aktif'));
 
   console.log(fails === 0 ? '\nSEMUA TES LULUS' : '\n' + fails + ' TES GAGAL');
   process.exit(fails ? 1 : 0);

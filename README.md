@@ -3,13 +3,15 @@
 Aplikasi Android pencatatan keuangan pribadi dengan pilihan mata uang tampilan, tersedia dalam
 6 bahasa (Indonesia, English, Melayu, Español, 中文， 日本語）. Ringan,
 data keuangan tersimpan lokal di HP dan tetap bisa dipakai offline —
-tanpa server dan tanpa akun. Internet hanya dipakai untuk memeriksa dan mengunduh versi terbaru dari
+tanpa server DompetQ dan tanpa akun DompetQ. Internet dipakai untuk memeriksa dan mengunduh versi terbaru dari
 GitHub Releases langsung di dalam aplikasi, termasuk pemeriksaan berkala
-untuk notifikasi pembaruan bila kamu mengizinkannya.
+untuk notifikasi pembaruan bila kamu mengizinkannya, dan — hanya bila
+kamu mengaktifkannya — untuk Sinkron otomatis terenkripsi ke repo GitHub
+privat milikmu sendiri.
 
 build with 💕 by [Aliffatur](https://github.com/armpxz/DompetQ)
 
-**Versi 1.6.1** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
+**Versi 1.7.0** — DompetQ adalah aplikasi baru (package `com.dompetq.app`).
 
 ## Fitur
 
@@ -36,7 +38,20 @@ build with 💕 by [Aliffatur](https://github.com/armpxz/DompetQ)
   mata uang **hanya mengubah simbol dan format tampilan** — nominal tersimpan
   tidak berubah dan **tidak dikonversi dengan kurs** (tidak ada pengambilan
   kurs dari internet)
-- **Kebijakan Privasi** di Pengaturan → Tentang dan di [PRIVACY.md](PRIVACY.md): data lokal di perangkat, tanpa akun/iklan/pelacakan, internet hanya untuk pembaruan dari GitHub
+- **Sinkron otomatis** (v1.7.0, opsional, mati secara bawaan) di
+  Pengaturan → Data: data dienkripsi di perangkat dengan kata sandi
+  sinkron pilihanmu (PBKDF2-SHA256 210.000 iterasi → AES-GCM 256), lalu
+  salinan terenkripsinya (`data.enc.json`) disimpan di repo GitHub
+  **privat** milikmu (`armpxz/DompetQ-data`) lewat GitHub Contents API
+  memakai token khusus repo itu. Saat aplikasi dibuka data terbaru
+  ditarik; setiap perubahan diunggah otomatis (debounce ±3 detik).
+  Bila data berubah di dua perangkat bersamaan, aplikasi meminta kamu
+  memilih data mana yang menang — tidak pernah menimpa diam-diam.
+  Token dan kata sandi sinkron hanya tersimpan di perangkat
+  (`dompetq_sync_v1`, terpisah dari data utama), tidak ikut terenkripsi
+  ke cloud, dan tidak masuk Backup JSON. Tanpa kata sandi itu isi
+  salinan di cloud tidak bisa dibaca siapa pun
+- **Kebijakan Privasi** di Pengaturan → Tentang dan di [PRIVACY.md](PRIVACY.md): data lokal di perangkat, tanpa akun/iklan/pelacakan, internet untuk pembaruan dari GitHub dan sinkron terenkripsi opsional ke repo privat milikmu
 - **Bahasa menyeluruh** 6 bahasa: nama kategori bawaan diterjemahkan di semua
   tempat termasuk formulir edit kategori, tanpa menimpa nama tersimpan saat
   disimpan tanpa diubah; nama kategori buatan pengguna tetap apa adanya
@@ -88,8 +103,9 @@ build with 💕 by [Aliffatur](https://github.com/armpxz/DompetQ)
   dipakai: `INTERNET` dan `ACCESS_NETWORK_STATE` (cek/unduh pembaruan),
   `REQUEST_INSTALL_PACKAGES` (install pembaruan), `POST_NOTIFICATIONS`
   (menampilkan notifikasi), dan `RECEIVE_BOOT_COMPLETED` (jadwal
-  pemeriksaan bertahan setelah HP restart). Data keuangan tetap lokal dan
-  tidak pernah dikirim ke mana pun; internet hanya untuk cek/unduh update
+  pemeriksaan bertahan setelah HP restart). Data keuangan tetap lokal;
+  internet hanya untuk cek/unduh update dan, bila kamu mengaktifkannya,
+  sinkron terenkripsi ke repo GitHub privat milikmu sendiri
 
 ## Struktur proyek
 
@@ -132,7 +148,7 @@ build-tools 34.0.0 dan android-34).
 Setiap push ke branch `main`, GitHub Actions menjalankan workflow
 **Build APK**, mengunggah hasilnya sebagai artifact bernama
 `DompetQ-apk`, lalu mempublikasikan **release** sesuai versi di
-`build.sh` (mis. `v1.6.1`) dengan `DompetQ.apk` terlampir — release
+`build.sh` (mis. `v1.7.0`) dengan `DompetQ.apk` terlampir — release
 inilah yang dibaca fitur **Cek pembaruan** di aplikasi. Bila release
 versi itu sudah ada, APK-nya diperbarui. Workflow juga bisa dijalankan
 manual lewat tombol **Run workflow**.
@@ -151,8 +167,10 @@ melebihi terkumpul), tambah/ubah/hapus transaksi dan kategori, serta
 logika pembaruan dalam aplikasi (perbandingan versi dan panel update
 dengan bridge Android tiruan), serta saklar notifikasi dan payload
 sinkronisasi notifikasi dan widget ke native (saldo, bulan ini, budget,
-target terdekat, sembunyikan saldo, keadaan kosong, bahasa) serta aksi
-peluncuran dari widget, memakai data contoh.
+target terdekat, sembunyikan saldo, keadaan kosong, bahasa), aksi
+peluncuran dari widget, serta Sinkron otomatis (enkripsi/dekripsi
+bolak-balik, pull data cloud lebih baru, push dengan sha, konflik, dan
+kata sandi salah, dengan fetch + WebCrypto tiruan), memakai data contoh.
 
 ## Catatan keystore
 
