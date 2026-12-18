@@ -379,7 +379,7 @@ dom.window.refreshNotificationPermission();
 check('notifikasi: tanpa bridge tampil pesan khusus Android',
   d.getElementById('notifPermissionStatus').textContent.includes('hanya tersedia di aplikasi Android'));
 
-// --- bahasa Inggris: nama DompetQ & versi 1.7.1 tidak berubah ---
+// --- bahasa Inggris: nama DompetQ & versi 1.7.2 tidak berubah ---
 const seedEn = JSON.parse(JSON.stringify(seed));
 seedEn.settings = {theme:'system', textSize:'normal', hideBalance:false, compactAmount:false, language:'en'};
 seedEn.savingsGoals = [{id:'g1', name:'Emergency', target:1000000, deadline:'', icon:'🎯', color:'#0e7a5f',
@@ -389,7 +389,7 @@ const dEn = domEn.window.document;
 check('EN: tab Savings', dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent.includes('Savings'),
   dEn.querySelector('nav.bottom button[data-view="tabungan"]').textContent);
 check('EN: nama tetap DompetQ', dEn.querySelector('header h1').textContent.includes('DompetQ'));
-check('EN: versi Version 1.7.1', dEn.body.textContent.includes('Version 1.7.1'));
+check('EN: versi Version 1.7.2', dEn.body.textContent.includes('Version 1.7.2'));
 check('EN: target dari backup tampil 25%', dEn.getElementById('savingsList').textContent.includes('25%'));
 
 
@@ -1041,12 +1041,12 @@ check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textCon
     const domIEn = makeDom(true, seedIcons('en','anime'));
     check('ikon tema: EN nama tema & versi 1.6.0 utuh',
       domIEn.window.document.body.textContent.includes('Anime') &&
-      domIEn.window.document.body.textContent.includes('Version 1.7.1') &&
+      domIEn.window.document.body.textContent.includes('Version 1.7.2') &&
       domIEn.window.document.documentElement.getAttribute('data-icon-style') === 'anime-star');
     const domIJa = makeDom(true, seedIcons('ja','galaxy'));
     check('ikon tema: JA nama tema & versi 1.6.0 utuh',
       domIJa.window.document.body.textContent.includes('銀河') &&
-      domIJa.window.document.body.textContent.includes('バージョン 1.7.1') &&
+      domIJa.window.document.body.textContent.includes('バージョン 1.7.2') &&
       domIJa.window.document.documentElement.getAttribute('data-icon-style') === 'galaxy-star');
     // kontras badge ikon semua tema dari CSS variables aktual
     function lum2(hex){
@@ -1249,8 +1249,8 @@ check('kosong: pesan belum ada transaksi', d2.getElementById('recentTx').textCon
   check('sinkron: meta setelah pull bersih & lastRemote=2000',
     pullMeta.dirty === false && pullMeta.lastRemoteUpdatedAt === 2000 &&
     pullMeta.lastSyncedAt > 1000, JSON.stringify(pullMeta));
-  check('sinkron: toast data tersinkron tampil',
-    domPull.window.document.getElementById('toast').textContent
+  check('sinkron: tanpa notifikasi sukses sinkron',
+    !domPull.window.document.getElementById('toast').textContent
       .includes('Data tersinkron dari perangkat lain'),
     domPull.window.document.getElementById('toast').textContent);
   check('sinkron: token/kata sandi tidak masuk data utama',
